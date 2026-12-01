@@ -169,7 +169,7 @@ def map_component_mpn(board: str, comp: dict) -> tuple[str, str, str, str, str]:
     if val == "TL072":
         return ("TL072CDR (TI)", "IC - OpAmp", "Dual JFET OpAmp SOIC-8, 30V", "DigiKey/Mouser Active", "Local PDF (TI_TL07x.pdf) + KiCad Native FP")
     if val == "NJM4556A":
-        return ("NJM4556AD (Nisshinbo)", "IC - HP Amp", "Dual High-Current OpAmp DIP-8 (700mW)", "DigiKey/Mouser Active", "Local PDF (NJM4556A.pdf) + KiCad Native FP")
+        return ("NJM4556AD (Nisshinbo)", "IC - HP Amp", "Dual High-Current OpAmp DIP-8 (700mW)", "DigiKey Active (NRND - User Approved)", "Local PDF (NJM4556A.pdf) + KiCad Native FP")
     if val == "PAM8302AAD":
         return ("PAM8302AADCR (Diodes Inc)", "IC - Class-D Amp", "2.5W Mono Filterless SOIC-8", "DigiKey/Mouser Active", "Local PDF (PAM8302A.pdf) + KiCad Native FP")
     if "L78M12" in val:
@@ -238,6 +238,8 @@ def map_component_mpn(board: str, comp: dict) -> tuple[str, str, str, str, str]:
 
     # Capacitors
     if fp == "Capacitor_SMD:CP_Elec_8x10":
+        if val == "100uF":
+            return ("UWT1H101MNL1GS (Nichicon)", "Cap - Electrolytic", "100uF 50V 20% SMD Al-Elec 8x10mm (+15V Rail)", "DigiKey 493-2226-1-ND Active", "DigiKey Stock Verified + KiCad Native FP")
         return ("UWT1E221MNL1GS (Nichicon)", "Cap - Electrolytic", "220uF 25V 20% SMD Al-Elec 8x10mm", "DigiKey 493-2192-1-ND (~35.8k)", "DigiKey Stock Verified + KiCad Native FP")
     if fp == "Capacitor_SMD:CP_Elec_6.3x7.7":
         return ("UWT1V101MCL1GS (Nichicon)", "Cap - Electrolytic", "100uF 35V 20% SMD Al-Elec 6.3x7.7mm", "DigiKey 493-2203-1-ND (~708k)", "DigiKey Stock Verified + KiCad Native FP")
@@ -248,10 +250,12 @@ def map_component_mpn(board: str, comp: dict) -> tuple[str, str, str, str, str]:
             return ("UWT1H2R2MCL1GB (Nichicon)", "Cap - Electrolytic", "2.2uF 50V 20% SMD Al-Elec 4x5.4mm", "DigiKey 493-2218-1-ND (~18.4k)", "DigiKey Stock Verified + KiCad Native FP")
         return ("UWT1H010MCL1GB (Nichicon)", "Cap - Electrolytic", "1.0uF 50V 20% SMD Al-Elec 4x5.4mm", "DigiKey 493-2216-1-ND (~48.6k)", "DigiKey Stock Verified + KiCad Native FP")
     if fp == "Capacitor_SMD:C_1210_3225Metric":
-        return ("CL32B226KAJNFNE (Samsung)", "Cap - MLCC 1210", "22uF 25V +/-10% X7R 1210", "DigiKey Active", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("10uF", "10u"):
+            return ("CC1210KKX7R9BB106 (Yageo)", "Cap - MLCC 1210", "10uF 50V +/-10% X7R 1210 (+15V Rail)", "DigiKey Active (~60k-80k+)", "DigiKey Stock Verified + KiCad Native FP")
+        return ("CL32B226KAJNFNE (Samsung)", "Cap - MLCC 1210", "22uF 25V +/-10% X7R 1210 (+3.3V/+5V Rails)", "DigiKey Active", "DigiKey Stock Verified + KiCad Native FP")
     if fp == "Capacitor_SMD:C_1206_3216Metric":
         if val in ("100n", "100nF"):
-            return ("GRM31C5C1H104JA01L (Murata)", "Cap - C0G 1206", "100nF 50V +/-5% C0G/NP0 1206 (Precision LPF)", "DigiKey Active", "DigiKey Stock Verified + KiCad Native FP")
+            return ("GRM31C5C1H104JA01L (Murata)", "Cap - C0G 1206", "100nF 50V +/-5% C0G/NP0 1206 (Voice Signal Path)", "DigiKey Active (~19.2k)", "DigiKey Stock Verified + KiCad Native FP")
         if val in ("68n", "68nF"):
             return ("C1206C683J5GACTU (KEMET)", "Cap - C0G 1206", "68nF 50V +/-5% C0G/NP0 1206 (Kick Tank)", "DigiKey Active", "DigiKey Stock Verified + KiCad Native FP")
         if val in ("47n", "47nF"):
@@ -262,9 +266,19 @@ def map_component_mpn(board: str, comp: dict) -> tuple[str, str, str, str, str]:
         if val in ("10uF", "10u"):
             return ("CL21B106KOQNNNE (Samsung)", "Cap - MLCC 0805", "10uF 16V +/-10% X7R 0805 (+5V Rail)", "DigiKey 1276-2872-1-ND Active", "DigiKey Stock Verified + KiCad Native FP")
         if val in ("1.0uF", "1uF"):
-            return ("CL21B105KOFNNNE (Samsung)", "Cap - MLCC 0805", "1.0uF 16V +/-10% X7R 0805", "DigiKey 1276-1026-1-ND Active", "DigiKey Stock Verified + KiCad Native FP")
+            return ("C0805C105K5RACTU (KEMET)", "Cap - MLCC 0805", "1.0uF 50V +/-10% X7R 0805", "DigiKey Active (~80k-120k+)", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("470nF", "470n"):
+            return ("C0805C474K5RACTU (KEMET)", "Cap - MLCC 0805", "470nF 50V +/-10% X7R 0805 (HH Env RC)", "DigiKey Active (~88k-110k+)", "DigiKey Stock Verified + KiCad Native FP")
         if val in ("330nF", "330n"):
             return ("CL21B334KBFNNNE (Samsung)", "Cap - MLCC 0805", "330nF 50V +/-10% X7R 0805", "DigiKey 1276-1123-1-ND Active", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("10nF", "10n"):
+            return ("GRM2195C1H103JA01D (Murata)", "Cap - C0G 0805", "10nF 50V +/-5% C0G/NP0 0805 (Voice Signal Path)", "DigiKey Active (230k+)", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("4.7nF", "4.7n"):
+            return ("C0805C472J5GACTU (KEMET)", "Cap - C0G 0805", "4.7nF 50V +/-5% C0G/NP0 0805 (Snare HPF)", "DigiKey Active (~15.2k+)", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("3.3nF", "3.3n"):
+            return ("C0805C332J5GACTU (KEMET)", "Cap - C0G 0805", "3.3nF 50V +/-5% C0G/NP0 0805 (Cymbal HPF)", "DigiKey Active (~24.6k+)", "DigiKey Stock Verified + KiCad Native FP")
+        if val in ("2.2nF", "2.2n"):
+            return ("C0805C222J5GACTU (KEMET)", "Cap - C0G 0805", "2.2nF 50V +/-5% C0G/NP0 0805 (Hi-Hat HPF)", "DigiKey Active (~33.6k+)", "DigiKey Stock Verified + KiCad Native FP")
         return (f"Std 0805 {val} 50V C0G/X7R MLCC", "Cap - MLCC 0805", f"{val} >=50V +/-5%/10% 0805", "DigiKey/Mouser Commodity", "Commodity 0805 MLCC + KiCad Native FP")
 
     # Resistors
@@ -442,7 +456,7 @@ def main() -> int:
         "6. **USB-A Host Footprint Alignment (`J3`):** Switched to DigiKey-stocked **Wuerth `614004134726`** (`Connector_USB:USB_A_Wuerth_614004134726_Horizontal`).",
         "7. **UI Pots Replacement + CW Taper Fix (`RV1..RV3`):** Replaced unstocked Alpha `RD901F` with upright **Bourns `PTV09A-4015F-A103 / -B103`** (`MT40:Potentiometer_Bourns_PTV09A-4_Vertical` from `Bourns_PTV09.pdf`). Flipped `Pin 1` (CCW -> `GND`) and `Pin 3` (CW -> signal / `+3.3V_DIG`) after checking the `Bourns_PTV09.pdf` p.4 taper curves so clockwise rotation increases volume and tempo.",
         "8. **Tactile Switches + Custom Rectangular Keycaps (`SW2..SW18`):** Replaced flat-plunger `B3F-1000` with projected-plunger **Omron `B3F-4050`** (`Button_Switch_THT:SW_SPST_Omron_B3F-40xx`) paired with custom watertight SLA keycaps (`MT40_Keycap_White_18x24.stl` x9 Ivory, `MT40_Keycap_Black_13.5x18.stl` x6 Black, `MT40_Keycap_Transport_16x11.stl` x1 Orange + x1 White) sitting at `10.0 mm` total H above UI PCB (`+1.5 mm` proud of faceplate).",
-        "9. **Obsolete Electrolytics & MLCC Derating:** Replaced obsolete Panasonic `EEV-FK` / Nichicon `UWX` parts with active DigiKey-stocked **Nichicon `UWT`** (`4x5.4`, `5x5.4`, `6.3x7.7`, `8x10`), upgraded `22uF` (`C4, C6, C7, C14`) to **Samsung `CL32B226KAJNFNE`** (`1210 25V X7R`), and placed all precision filter caps (`Voice C7=100nF, C8=47nF, C11/C12=68nF`) on `1206 50V C0G/NP0` (`Murata GRM31C5C1H104JA01L`, `KEMET C1206C473J5GACTU`, `KEMET C1206C683J5GACTU`).",
+        "9. **Electrolytic & MLCC Voltage Derating (`>=3x` X7R, `50V` `+15V` Rail, `100% C0G` Voice Signal Path):** Replaced obsolete Panasonic `EEV-FK` / Nichicon `UWX` parts with active DigiKey-stocked **Nichicon `UWT`** (`4x5.4`, `5x5.4`, `6.3x7.7`, `8x10`), upgraded Baseboard `C8` (`+15V_FILT`) to **`UWT1H101MNL1GS` (`100uF 50V 8x10mm`)**, split Baseboard `C7` (`+15V_RAW`) into parallel **`C7 + C36` (`Yageo CC1210KKX7R9BB106`, `10uF 50V X7R 1210`, `3.33x` margin)**, upgraded all `1.0uF` MLCCs (`C16, C32, C33, C35`) to **`C0805C105K5RACTU` (`50V X7R 0805`)** (`100%` of X7R MLCCs `>= 3.05x–3.20x` or better), and locked explicit **`50V C0G/NP0`** MPNs across all `18` Voice Card signal-path ceramic caps (`Murata GRM31C5C1H104JA01L` 1206 for `100nF`, `KEMET C1206C683J5GACTU` / `C1206C473J5GACTU` 1206 for `68nF`/`47nF`, `Murata GRM2195C1H103JA01D` 0805 for `10nF`, and `KEMET C0805C472J5GACTU`/`332`/`222` 0805 for `4.7nF`/`3.3nF`/`2.2nF`). (`NJM4556AD` `DIP-8` NRND status explicitly reviewed and approved by user.)",
         "10. **Shallow 50 mm Speaker (`SPK1`):** Verified **PUI Audio `AS05008MR-4-R`** (`7.2 mm` frame depth / `10.6 mm` total depth) stocked at Mouser for desktop enclosure clearance.",
         "",
         "## 3. Signed Polarized Capacitor Table",

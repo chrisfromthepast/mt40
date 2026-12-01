@@ -471,7 +471,8 @@ def run_audit() -> None:
     bad_elec = [e for e in elec_audit if e["status"] != "PASS"]
     print(f"Electrolytics: {len(elec_audit)} checked, {len(bad_elec)} flagged, min margin = {min(e['margin_x'] for e in elec_audit):.2f}x")
     low_mlcc = [c for c in mlcc_audit if c["margin_x"] < 2.0]
-    print(f"MLCCs: {len(mlcc_audit)} checked, {len(low_mlcc)} <2x margin, {len(audio_class2_flags)} Class-II audio flags")
+    low_mlcc_3x = [c for c in mlcc_audit if c["diel"] != "C0G" and c["margin_x"] < 3.0]
+    print(f"MLCCs: {len(mlcc_audit)} checked, {len(low_mlcc)} <2x margin, {len(low_mlcc_3x)} X7R <3x margin, {len(audio_class2_flags)} Class-II audio flags")
     for f in audio_class2_flags:
         print(f"  FLAG [{f['kind']}]: {f['board']} {f['ref']} ({f['val']}, {f['diel']}) {f['n1']} <-> {f['n2']}")
     print(f"J10 SPDT isolated from AGND: {isolation_audit['J10_SPDT_isolated_from_AGND']}")

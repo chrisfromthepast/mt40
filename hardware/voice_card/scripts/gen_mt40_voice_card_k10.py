@@ -326,8 +326,9 @@ def place_c(
     spice_val: str | None = None,
     exclude_sim: str = "no",
     fp: str | None = None,
+    ref_override: str | None = None,
 ) -> str:
-    ref = next_ref("C")
+    ref = ref_override or next_ref("C")
     lib_id = "Device:C_Polarized" if polarized else "Device:C"
     if fp is None:
         if polarized:
@@ -559,7 +560,8 @@ place_q("Bass short clamp NPN", "MMBT3904", 320.04, 68.58, "Q2_B", "AGND", "Q2_C
 place_r("Bass VCA pullup", "10k", 337.82, 48.26, "V_ENV", "Q1_C")
 place_r("Bass pitch base R", "47k", 325.12, 81.28, "BASS_PITCH", "Q1_B", rot=90)
 place_q("Bass VCA NPN", "MMBT3904", 342.90, 68.58, "Q1_B", "AGND", "Q1_C")
-place_c("Bass VCA AC coupling", "470n", 355.60, 58.42, "Q1_C", "LPF_IN", rot=90)
+place_c("Bass VCA AC coupling A (C0G)", "100n", 355.60, 58.42, "Q1_C", "LPF_IN", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
+place_c("Bass VCA AC coupling B (C0G, parallel 200nF)", "100n", 355.60, 48.26, "Q1_C", "LPF_IN", rot=90, fp="Capacitor_SMD:C_1206_3216Metric", ref_override="C29")
 
 # Sallen-Key LPF (U1B) + R_LPF_BIAS fix (C3)
 place_r("Bass LPF DC bias to VREF (C3 fix)", "100k", 254.00, 109.22, "LPF_IN", "VREF")
@@ -574,7 +576,7 @@ place_r("Bass out DC bleed", "100k", 383.54, 109.22, "BASS_OUT", "AGND")
 
 # --- BLOCK 4: TWIN-T KICK RESONATOR (~59.2 Hz, M1 fixed) ---
 add_text("4. BRIDGED-T KICK RESONATOR (~59.2 Hz via 68nF C0G, U1C)", 20.32, 114.30)
-place_c("Kick trig diff cap", "10n", 33.02, 134.62, "TRIG_KICK", "K_IN", rot=90)
+place_c("Kick trig diff cap (C0G)", "10n", 33.02, 134.62, "TRIG_KICK", "K_IN", rot=90)
 place_r("Kick trig series R", "10k", 50.80, 134.62, "K_IN", "K_SUM", rot=90)
 place_c("Kick tank C1 (C0G, M1 fix)", "68n", 71.12, 127.00, "K_SUM", "K_MID", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
 place_c("Kick tank C2 (C0G, M1 fix)", "68n", 91.44, 127.00, "K_MID", "KICK_OUT", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
@@ -586,13 +588,13 @@ place_opamp("Bridged-T Kick Resonator", 3, 116.84, 134.62, "VREF", "K_SUM", "KIC
 add_text("5. AVALANCHE WHITE NOISE GENERATOR (R_N1=68k ~50uA; Exclude Q3/Q4 in SPICE)", 20.32, 175.26)
 place_r("Avalanche bias (~50uA)", "68k", 33.02, 193.04, "+12V_ANA", "N_AVAL", exclude_sim="yes")
 place_q("Avalanche diode NPN (C=NC)", "MMBT3904", 50.80, 198.12, "AGND", "N_AVAL", None, exclude_sim="yes")
-place_c("Avalanche AC coupling", "100n", 68.58, 198.12, "N_AVAL", "Q4_B", rot=90, exclude_sim="yes")
+place_c("Avalanche AC coupling (C0G)", "100n", 68.58, 198.12, "N_AVAL", "Q4_B", rot=90, exclude_sim="yes", fp="Capacitor_SMD:C_1206_3216Metric")
 place_r("Noise buffer base top", "220k", 83.82, 187.96, "+12V_ANA", "Q4_B", exclude_sim="yes")
 place_r("Noise buffer base bot", "33k", 83.82, 208.28, "Q4_B", "AGND", exclude_sim="yes")
 place_q("Noise CE buffer NPN", "MMBT3904", 106.68, 198.12, "Q4_B", "Q4_E", "Q4_C", exclude_sim="yes")
 place_r("Noise buffer collector R", "10k", 121.92, 187.96, "+12V_ANA", "Q4_C", exclude_sim="yes")
 place_r("Noise buffer emitter R", "1k", 121.92, 208.28, "Q4_E", "AGND", exclude_sim="yes")
-place_c("NOISE_BUS AC coupling", "100n", 139.70, 193.04, "Q4_C", "NOISE_BUS", rot=90, exclude_sim="yes")
+place_c("NOISE_BUS AC coupling (C0G)", "100n", 139.70, 193.04, "Q4_C", "NOISE_BUS", rot=90, exclude_sim="yes", fp="Capacitor_SMD:C_1206_3216Metric")
 
 # --- BLOCK 6: SNARE, HI-HAT & CYMBAL (Biased CE Noise VCAs + 2-Pole Filters, C7 fixed) ---
 def place_noise_voice(title: str, y0: float, pfx: str, c_env: str, r_dec: str, trig_net: str, filter_fn, env_pol: bool = True) -> None:
@@ -603,7 +605,7 @@ def place_noise_voice(title: str, y0: float, pfx: str, c_env: str, r_dec: str, t
     place_r(f"{pfx} env decay", r_dec, 208.28, y0 + 10.16, f"{pfx}_ENV", "AGND")
     place_r(f"{pfx} VCA env-to-base bias", "220k", 220.98, y0 + 2.54, f"{pfx}_ENV", f"Q_{pfx}_B")
     place_r(f"{pfx} VCA base-to-GND bias", "100k", 220.98, y0 + 17.78, f"Q_{pfx}_B", "AGND")
-    place_c(f"{pfx} noise input cap", "100n", 236.22, y0 + 22.86, "NOISE_BUS", f"{pfx}_B1", rot=90)
+    place_c(f"{pfx} noise input cap (C0G)", "100n", 236.22, y0 + 22.86, "NOISE_BUS", f"{pfx}_B1", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
     place_r(f"{pfx} noise input R", "10k", 251.46, y0 + 22.86, f"{pfx}_B1", f"Q_{pfx}_B", rot=90)
     place_r(f"{pfx} VCA collector load", "10k", 271.78, y0 - 2.54, "+12V_ANA", f"Q_{pfx}_C")
     place_r(f"{pfx} VCA emitter degen", "470", 271.78, y0 + 25.40, f"Q_{pfx}_E", "AGND")
@@ -612,23 +614,23 @@ def place_noise_voice(title: str, y0: float, pfx: str, c_env: str, r_dec: str, t
 
 
 def snare_flt(y0: float) -> None:
-    place_c("Snare HPF C1", "4.7n", 287.02, y0 + 7.62, "Q_SN_C", "SN_M1", rot=90)
+    place_c("Snare HPF C1 (C0G)", "4.7n", 287.02, y0 + 7.62, "Q_SN_C", "SN_M1", rot=90)
     place_r("Snare HPF R1", "15k", 299.72, y0 + 17.78, "SN_M1", "AGND")
-    place_c("Snare HPF C2 (AC iso)", "4.7n", 312.42, y0 + 7.62, "SN_M1", "SN_M2", rot=90)
+    place_c("Snare HPF C2 (AC iso, C0G)", "4.7n", 312.42, y0 + 7.62, "SN_M1", "SN_M2", rot=90)
     place_r("Snare LPF R2", "4.7k", 327.66, y0 + 7.62, "SN_M2", "SN_OUT", rot=90)
-    place_c("Snare LPF C3", "10n", 340.36, y0 + 17.78, "SN_OUT", "AGND")
+    place_c("Snare LPF C3 (C0G)", "10n", 340.36, y0 + 17.78, "SN_OUT", "AGND")
 
 
 def hat_flt(y0: float) -> None:
-    place_c("Hi-Hat HPF C1", "2.2n", 287.02, y0 + 7.62, "Q_HH_C", "HH_MID", rot=90)
+    place_c("Hi-Hat HPF C1 (C0G)", "2.2n", 287.02, y0 + 7.62, "Q_HH_C", "HH_MID", rot=90)
     place_r("Hi-Hat HPF R1", "4.7k", 299.72, y0 + 17.78, "HH_MID", "AGND")
-    place_c("Hi-Hat HPF C2", "2.2n", 312.42, y0 + 7.62, "HH_MID", "HH_OUT", rot=90)
+    place_c("Hi-Hat HPF C2 (C0G)", "2.2n", 312.42, y0 + 7.62, "HH_MID", "HH_OUT", rot=90)
 
 
 def cym_flt(y0: float) -> None:
-    place_c("Cymbal HPF C1", "3.3n", 287.02, y0 + 7.62, "Q_CY_C", "CY_MID", rot=90)
+    place_c("Cymbal HPF C1 (C0G)", "3.3n", 287.02, y0 + 7.62, "Q_CY_C", "CY_MID", rot=90)
     place_r("Cymbal HPF R1", "6.8k", 299.72, y0 + 17.78, "CY_MID", "AGND")
-    place_c("Cymbal HPF C2", "3.3n", 312.42, y0 + 7.62, "CY_MID", "CY_OUT", rot=90)
+    place_c("Cymbal HPF C2 (C0G)", "3.3n", 312.42, y0 + 7.62, "CY_MID", "CY_OUT", rot=90)
 
 
 place_noise_voice("6A. SNARE (~120ms, Biased VCA + BPF)", 137.16, "SN", "1u/25V", "120k", "TRIG_SNARE", snare_flt, env_pol=True)

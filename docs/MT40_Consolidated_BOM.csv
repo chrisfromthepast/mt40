@@ -1,16 +1,16 @@
 Board,Category,RefDes,Qty,MPN / Part Description,Package / Footprint,Specs,Distributor / Status,Verification Basis
-Voice Card,Cap - C0G 1206,C7,1,GRM31C5C1H104JA01L (Murata),Capacitor_SMD:C_1206_3216Metric,100nF 50V +/-5% C0G/NP0 1206 (Precision LPF),DigiKey Active,DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - C0G 0805,"C10,C19",2,GRM2195C1H103JA01D (Murata),Capacitor_SMD:C_0805_2012Metric,10nF 50V +/-5% C0G/NP0 0805 (Voice Signal Path),DigiKey Active (230k+),DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - C0G 0805,"C17,C18",2,C0805C472J5GACTU (KEMET),Capacitor_SMD:C_0805_2012Metric,4.7nF 50V +/-5% C0G/NP0 0805 (Snare HPF),DigiKey Active (~15.2k+),DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - C0G 0805,"C22,C23",2,C0805C222J5GACTU (KEMET),Capacitor_SMD:C_0805_2012Metric,2.2nF 50V +/-5% C0G/NP0 0805 (Hi-Hat HPF),DigiKey Active (~33.6k+),DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - C0G 0805,"C26,C27",2,C0805C332J5GACTU (KEMET),Capacitor_SMD:C_0805_2012Metric,3.3nF 50V +/-5% C0G/NP0 0805 (Cymbal HPF),DigiKey Active (~24.6k+),DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - C0G 1206,"C6,C7,C13,C14,C16,C21,C25,C29",8,GRM31C5C1H104JA01L (Murata),Capacitor_SMD:C_1206_3216Metric,100nF 50V +/-5% C0G/NP0 1206 (Voice Signal Path),DigiKey Active (~19.2k),DigiKey Stock Verified + KiCad Native FP
 Voice Card,Cap - C0G 1206,C8,1,C1206C473J5GACTU (KEMET),Capacitor_SMD:C_1206_3216Metric,47nF 50V +/-5% C0G/NP0 1206 (Precision LPF),DigiKey Active,DigiKey Stock Verified + KiCad Native FP
 Voice Card,Cap - C0G 1206,"C11,C12",2,C1206C683J5GACTU (KEMET),Capacitor_SMD:C_1206_3216Metric,68nF 50V +/-5% C0G/NP0 1206 (Kick Tank),DigiKey Active,DigiKey Stock Verified + KiCad Native FP
 Voice Card,Cap - Electrolytic,"C2,C4,C9,C28",4,UWT1V100MCL1GB (Nichicon),Capacitor_SMD:CP_Elec_5x5.4,10uF 35V 20% SMD Al-Elec 5x5.4mm,DigiKey 493-2198-1-ND (~78.6k),DigiKey Stock Verified + KiCad Native FP
 Voice Card,Cap - Electrolytic,"C5,C24",2,UWT1H2R2MCL1GB (Nichicon),Capacitor_SMD:CP_Elec_4x5.4,2.2uF 50V 20% SMD Al-Elec 4x5.4mm,DigiKey 493-2218-1-ND (~18.4k),DigiKey Stock Verified + KiCad Native FP
 Voice Card,Cap - Electrolytic,C15,1,UWT1H010MCL1GB (Nichicon),Capacitor_SMD:CP_Elec_4x5.4,1.0uF 50V 20% SMD Al-Elec 4x5.4mm,DigiKey 493-2216-1-ND (~48.6k),DigiKey Stock Verified + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C1,C3,C13,C14,C16,C21,C25",7,CL21B104KBCNNNC (Samsung),Capacitor_SMD:C_0805_2012Metric,100nF 50V +/-10% X7R 0805,DigiKey 1276-1003-1-ND Active,DigiKey Stock Verified + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C6,C20",2,Std 0805 470n 50V C0G/X7R MLCC,Capacitor_SMD:C_0805_2012Metric,470n >=50V +/-5%/10% 0805,DigiKey/Mouser Commodity,Commodity 0805 MLCC + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C10,C19",2,Std 0805 10n 50V C0G/X7R MLCC,Capacitor_SMD:C_0805_2012Metric,10n >=50V +/-5%/10% 0805,DigiKey/Mouser Commodity,Commodity 0805 MLCC + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C17,C18",2,Std 0805 4.7n 50V C0G/X7R MLCC,Capacitor_SMD:C_0805_2012Metric,4.7n >=50V +/-5%/10% 0805,DigiKey/Mouser Commodity,Commodity 0805 MLCC + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C22,C23",2,Std 0805 2.2n 50V C0G/X7R MLCC,Capacitor_SMD:C_0805_2012Metric,2.2n >=50V +/-5%/10% 0805,DigiKey/Mouser Commodity,Commodity 0805 MLCC + KiCad Native FP
-Voice Card,Cap - MLCC 0805,"C26,C27",2,Std 0805 3.3n 50V C0G/X7R MLCC,Capacitor_SMD:C_0805_2012Metric,3.3n >=50V +/-5%/10% 0805,DigiKey/Mouser Commodity,Commodity 0805 MLCC + KiCad Native FP
+Voice Card,Cap - MLCC 0805,"C1,C3",2,CL21B104KBCNNNC (Samsung),Capacitor_SMD:C_0805_2012Metric,100nF 50V +/-10% X7R 0805,DigiKey 1276-1003-1-ND Active,DigiKey Stock Verified + KiCad Native FP
+Voice Card,Cap - MLCC 0805,C20,1,C0805C474K5RACTU (KEMET),Capacitor_SMD:C_0805_2012Metric,470nF 50V +/-10% X7R 0805 (HH Env RC),DigiKey Active (~88k-110k+),DigiKey Stock Verified + KiCad Native FP
 Voice Card,Connector - IDC,J1,1,Std 2x08 (16P) Box Header 2.54mm,Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical,Shrouded 2.54mm 2x8 Vertical IDC Header,DigiKey/Mouser Commodity,Commodity Header + KiCad Native FP
 Voice Card,Diode - Switching,"D1,D2,D3,D4",4,1N4148W (Diotec / TSC),Diode_SMD:D_SOD-123,100V 150mA Fast Switching SOD-123,DigiKey Active,Local PDF (Diotec_1N4148W.pdf) + KiCad Native FP
 Voice Card,IC - Buffer,U2,1,SN74AHCT541PWR (TI),Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"Octal Bus Buffer TSSOP-20, VIH>=2.0V, 5V",DigiKey/Mouser Active,Local PDF (TI_SN74AHCT541.pdf) + KiCad Native FP
@@ -35,14 +35,16 @@ Voice Card,Resistor - 0805,R46,1,Std 0805 6.8k (1% Thick Film),Resistor_SMD:R_08
 Voice Card,Resistor - 0805,R50,1,Std 0805 56k (1% Thick Film),Resistor_SMD:R_0805_2012Metric,56k 1/8W 1% Thick Film 0805,DigiKey/Yageo Commodity,Commodity 0805 Resistor + KiCad Native FP
 Voice Card,Resistor - 0805,R51,1,Std 0805 22k (1% Thick Film),Resistor_SMD:R_0805_2012Metric,22k 1/8W 1% Thick Film 0805,DigiKey/Yageo Commodity,Commodity 0805 Resistor + KiCad Native FP
 Voice Card,Transistor,"Q1,Q2,Q3,Q4,Q5,Q6,Q7",7,MMBT3904-7-F (Diodes Inc),Package_TO_SOT_SMD:SOT-23,40V 200mA NPN SOT-23-3,DigiKey Active,Local PDF (Diodes_MMBT3904.pdf) + KiCad Native FP
-Baseboard,Cap - Electrolytic,"C8,C11,C13",3,UWT1V101MCL1GS (Nichicon),Capacitor_SMD:CP_Elec_6.3x7.7,100uF 35V 20% SMD Al-Elec 6.3x7.7mm,DigiKey 493-2203-1-ND (~708k),DigiKey Stock Verified + KiCad Native FP
+Baseboard,Cap - Electrolytic,C8,1,UWT1H101MNL1GS (Nichicon),Capacitor_SMD:CP_Elec_8x10,100uF 50V 20% SMD Al-Elec 8x10mm (+15V Rail),DigiKey 493-2226-1-ND Active,DigiKey Stock Verified + KiCad Native FP
+Baseboard,Cap - Electrolytic,"C11,C13",2,UWT1V101MCL1GS (Nichicon),Capacitor_SMD:CP_Elec_6.3x7.7,100uF 35V 20% SMD Al-Elec 6.3x7.7mm,DigiKey 493-2203-1-ND (~708k),DigiKey Stock Verified + KiCad Native FP
 Baseboard,Cap - Electrolytic,"C20,C23,C24,C25,C26,C27,C29",7,UWT1V100MCL1GB (Nichicon),Capacitor_SMD:CP_Elec_5x5.4,10uF 35V 20% SMD Al-Elec 5x5.4mm,DigiKey 493-2198-1-ND (~78.6k),DigiKey Stock Verified + KiCad Native FP
 Baseboard,Cap - Electrolytic,"C30,C31",2,UWT1E221MNL1GS (Nichicon),Capacitor_SMD:CP_Elec_8x10,220uF 25V 20% SMD Al-Elec 8x10mm,DigiKey 493-2192-1-ND (~35.8k),DigiKey Stock Verified + KiCad Native FP
 Baseboard,Cap - MLCC 0805,"C1,C2,C5,C10,C15,C17,C18,C19,C21,C22,C28",11,CL21B104KBCNNNC (Samsung),Capacitor_SMD:C_0805_2012Metric,100nF 50V +/-10% X7R 0805,DigiKey 1276-1003-1-ND Active,DigiKey Stock Verified + KiCad Native FP
 Baseboard,Cap - MLCC 0805,"C3,C12,C34",3,CL21B106KOQNNNE (Samsung),Capacitor_SMD:C_0805_2012Metric,10uF 16V +/-10% X7R 0805 (+5V Rail),DigiKey 1276-2872-1-ND Active,DigiKey Stock Verified + KiCad Native FP
 Baseboard,Cap - MLCC 0805,C9,1,CL21B334KBFNNNE (Samsung),Capacitor_SMD:C_0805_2012Metric,330nF 50V +/-10% X7R 0805,DigiKey 1276-1123-1-ND Active,DigiKey Stock Verified + KiCad Native FP
-Baseboard,Cap - MLCC 0805,"C16,C32,C33,C35",4,CL21B105KOFNNNE (Samsung),Capacitor_SMD:C_0805_2012Metric,1.0uF 16V +/-10% X7R 0805,DigiKey 1276-1026-1-ND Active,DigiKey Stock Verified + KiCad Native FP
-Baseboard,Cap - MLCC 1210,"C4,C6,C7,C14",4,CL32B226KAJNFNE (Samsung),Capacitor_SMD:C_1210_3225Metric,22uF 25V +/-10% X7R 1210,DigiKey Active,DigiKey Stock Verified + KiCad Native FP
+Baseboard,Cap - MLCC 0805,"C16,C32,C33,C35",4,C0805C105K5RACTU (KEMET),Capacitor_SMD:C_0805_2012Metric,1.0uF 50V +/-10% X7R 0805,DigiKey Active (~80k-120k+),DigiKey Stock Verified + KiCad Native FP
+Baseboard,Cap - MLCC 1210,"C4,C6,C14",3,CL32B226KAJNFNE (Samsung),Capacitor_SMD:C_1210_3225Metric,22uF 25V +/-10% X7R 1210 (+3.3V/+5V Rails),DigiKey Active,DigiKey Stock Verified + KiCad Native FP
+Baseboard,Cap - MLCC 1210,"C7,C36",2,CC1210KKX7R9BB106 (Yageo),Capacitor_SMD:C_1210_3225Metric,10uF 50V +/-10% X7R 1210 (+15V Rail),DigiKey Active (~60k-80k+),DigiKey Stock Verified + KiCad Native FP
 Baseboard,Connector - 3.5mm,"J4,J5",2,SJ1-3523N (Same Sky / CUI),Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal,3.5mm TRS Audio Jack Horiz Non-Switched,DigiKey Active,Local PDF (SameSky_SJ1-352XN.pdf) + KiCad Native FP
 Baseboard,Connector - 3.5mm SW,J10,1,SJ-3566AN (Same Sky),MT40:Jack_3.5mm_SameSky_SJ-3566AN,3.5mm TRS + Isolated SPDT Detect Switch,DigiKey Active,Local PDF (SameSky_SJ-3566AN.pdf) + Custom MT40 FP
 Baseboard,Connector - 6.35mm,J9,1,NMJ4HCD2 (Neutrik),Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal,1/4in Mono TS Switched Jack Horizontal,DigiKey Active,DigiKey + KiCad Native FP (No local standalone PDF)
@@ -60,7 +62,7 @@ Baseboard,Fuse - PTC,F1,1,MF-NSMF150-2 (Bourns),Fuse:Fuse_1206_3216Metric,1.5A H
 Baseboard,IC - Boost,U4,1,MT3608 / B628x (Aerosemi),Package_TO_SOT_SMD:SOT-23-6,1.2MHz Step-Up SOT-23-6 (Vout=15.0V),LCSC/DigiKey Active,Local PDF (Aerosemi_MT3608.pdf) + KiCad Native FP
 Baseboard,IC - Class-D Amp,U12,1,PAM8302AADCR (Diodes Inc),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,2.5W Mono Filterless SOIC-8,DigiKey/Mouser Active,Local PDF (PAM8302A.pdf) + KiCad Native FP
 Baseboard,IC - ESD Array,"U1,U7",2,USBLC6-2SC6 (ST),Package_TO_SOT_SMD:SOT-23-6,USB 2.0 ESD Protection SOT-23-6,DigiKey/Mouser Active,Local PDF (ST_USBLC6-2.pdf) + KiCad Native FP
-Baseboard,IC - HP Amp,U11,1,NJM4556AD (Nisshinbo),Package_DIP:DIP-8_W7.62mm,Dual High-Current OpAmp DIP-8 (700mW),DigiKey/Mouser Active,Local PDF (NJM4556A.pdf) + KiCad Native FP
+Baseboard,IC - HP Amp,U11,1,NJM4556AD (Nisshinbo),Package_DIP:DIP-8_W7.62mm,Dual High-Current OpAmp DIP-8 (700mW),DigiKey Active (NRND - User Approved),Local PDF (NJM4556A.pdf) + KiCad Native FP
 Baseboard,IC - LDO,U3,1,AMS1117-3.3 (AMS),Package_TO_SOT_SMD:SOT-223-3_TabPin2,+3.3V 1A Linear Reg SOT-223,DigiKey/LCSC Active,Local PDF (AMS1117.pdf) + KiCad Native FP
 Baseboard,IC - LDO,U5,1,L78M12CDT-TR (ST),Package_TO_SOT_SMD:TO-252-2,+12V 500mA Linear Reg TO-252 (DPAK),DigiKey/Mouser Active,Local PDF (ST_L78M12.pdf) + KiCad Native FP
 Baseboard,IC - Load Switch,U6,1,SY6280AAC (Silergy),Package_TO_SOT_SMD:SOT-23-5,USB Host Switch 523mA SOT-23-5,LCSC Active,Local PDF (Silergy_SY6280.pdf) + KiCad Native FP

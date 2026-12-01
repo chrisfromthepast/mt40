@@ -1,19 +1,19 @@
 # Seadubs MT-40 Desktop Synth — Phase 6 Hostile Pre-Tapeout Audit
 
-**Audit Date:** 2026-12-01 | **Verdict:** **CONDITIONAL GO** *(0 electrical, pinout, signed-polarity, headroom, or DRC blockers; 4 pre-order BOM/PCBA refinements flagged below for user sign-off before Gerber/PCBA order)*
+**Audit Date:** 2026-12-01 | **Verdict:** **CONDITIONAL GO — SCHEMATICS & BOM UPGRADED (Awaiting User `F8` Forward-Annotation -> Re-Route & Final Gerber Zip)**
 
-This report executes all 6 verification gates from [pcb-pre-tapeout-audit](file:///C:/Users/Chris%20Williams/.gemini/config/skills/pcb-pre-tapeout-audit/SKILL.md) and [AGENTS.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/AGENTS.md) directly against the **routed KiCad 10 PCBs**, **exported schematic SPICE netlists**, **local manufacturer PDFs** under [docs/datasheets/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets), and **exported CPL CSVs** under [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit). Reproducible scripts: [run_phase6_pre_tapeout_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_phase6_pre_tapeout_audit.py) and [run_mt40_ngspice_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_mt40_ngspice_audit.py).
+This report executes all 6 verification gates from [pcb-pre-tapeout-audit](file:///C:/Users/Chris%20Williams/.gemini/config/skills/pcb-pre-tapeout-audit/SKILL.md) and [AGENTS.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/AGENTS.md) directly against the **KiCad 10 schematics & routed PCBs**, **exported schematic SPICE netlists**, **local manufacturer PDFs** under [docs/datasheets/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets), and **exported CPL CSVs** under [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit). Hands-on user verification & `F8` checklist: [USER_PREFAB_CHECKLIST.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/USER_PREFAB_CHECKLIST.md). Reproducible scripts: [run_phase6_pre_tapeout_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_phase6_pre_tapeout_audit.py) and [run_mt40_ngspice_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_mt40_ngspice_audit.py).
 
 ---
 
-## Executive Action Items (No Silent Swaps — User Sign-Off Required)
+## Executive Sign-Off & Action Items
 
-| Severity | Item | Finding & Engineering Impact | Recommended Action Before Order |
+| Severity | Item | Resolution / Engineering Impact | Remaining Action Before Order |
 | :---: | :--- | :--- | :--- |
-| **Action** | **Baseboard `U11` (`NJM4556AD`)** | DigiKey shows `~1,400+` active units, marked **NRND** (*Not Recommended for New Designs*) on manufacturer lifecycle. | Confirm manual DigiKey sourcing of `NJM4556AD` (`DIP-8`, socketed or THT) or explicitly approve SOIC-8 `NJM4556AM` / alternate if assembling SMT. |
-| **Action** | **Baseboard `C7` (`22 µF 25 V` `1210` `X7R`)** | Rated `25 V` on `/+15V_RAW` gives **`1.67×`** voltage margin (`< 2.0×` gate target) plus DC-bias capacitance roll-off. Mitigated downstream by `L2` + `C8` (`100 µF 35 V`, `2.33×`). | Optionally upgrade `C7` to a `35 V` or `50 V` `1210` X7R MLCC (same footprint) or parallel `25 V` X7R for `>= 2×` margin. |
-| **Action** | **Voice Card Drum Timing/Filter `0805` MLCCs** | BOM lists `C10`, `C19` (`10n`), `C17..C18` (`4.7n`), `C22..C23` (`2.2n`), `C26..C27` (`3.3n`), `C6` (`470n`) as `"Std 0805 ... C0G/X7R"`. *(Note: Sallen-Key `C7, C8` & Kick `C11, C12` are already locked `50 V C0G`.)* | Lock explicit **`50 V C0G/NP0` MPNs** on `C10`, `C17..C19`, `C22..C23`, `C26..C27` (and `>= 25 V` film/`C0G` on `C6`, `C32`, `C33` if avoiding Class-II `X7R` in audio paths). |
-| **Warning** | **JLCPCB Visual CPL Check** | KiCad CAD `0°` rotations differ by `+90° / -90° / 180°` from JLC tape-and-reel `0°` on several polarized parts (`D2 SS34`, `C11/C13/C24/C25/C26/C27/C30/C31`, `U3/U4/U5/U8/U9..U12`). | Visually verify **every** red dot / cathode bar / `+` chamfer in JLCPCB's 3D PCBA preview before submitting any assembly order (offset table in Section 5). |
+| **Approved** | **Baseboard `U11` (`NJM4556AD`)** | **User-Approved (`DIP-8`, `~1,400+` DigiKey stock)** despite `NRND` status; `0` electrical/thermal blockers (`191.6 mW` vs `700 mW` limit). | Order `NJM4556AD` directly in DigiKey cart. |
+| **Upgraded** | **`+15 V` Rail All `50 V` & `>= 3×` X7R MLCCs** | Split Baseboard `C7` (`22 µF 25 V`) into parallel **`C7 + C36` (`10 µF 50 V X7R 1210` `CC1210KKX7R9BB106`, `3.33×`)**; upgraded `C8` to **`UWT1H101MNL1GS` (`100 µF 50 V 8×10mm`, `3.33×`)**; upgraded `C16, C32, C33, C35` to **`C0805C105K5RACTU` (`1.0 µF 50 V X7R`, `>= 10×`)**. *(All X7R MLCCs `>= 3.05×–3.20×`.)* | Press **`F8`** -> **Save** in `MT40_Baseboard.kicad_pcb` (see [USER_PREFAB_CHECKLIST.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/USER_PREFAB_CHECKLIST.md)), then re-route & re-export Gerbers/CPL. |
+| **Upgraded** | **Voice Card `100% 50 V C0G/NP0` Signal Path (`19` Caps)** | All `19` Voice Card signal-path ceramic caps locked to explicit **`50 V C0G/NP0`** MPNs (`Murata GRM31C5C1H104JA01L` 1206 for `100 nF`, `KEMET C1206C683J5GACTU`/`C1206C473J5GACTU` 1206, `Murata GRM2195C1H103JA01D` `10 nF`, `KEMET C0805C472`/`332`/`222`). Bass VCA coupling uses parallel **`C6 || C29` (`200 nF C0G`)** after `ngspice` caught `-2.55 dB` drop at `100 nF`. Non-signal `C20` (`/HH_ENV`) locked to `C0805C474K5RACTU` (`50 V X7R`). | Press **`F8`** -> **Save** in `MT40_Analog_Voice_Card.kicad_pcb` (`0805 -> 1206` pads + new `C29`), then re-route & re-export Gerbers/CPL. |
+| **Warning** | **JLCPCB Visual CPL Check** | KiCad CAD `0°` rotations differ by `+90° / -90° / 180°` from JLC tape-and-reel `0°` on several polarized parts (`D2 SS34`, `C11/C13/C24/C25/C26/C27/C30/C31`, `U3/U4/U5/U8/U9..U12`). | Visually verify **every** red dot / cathode bar / `+` chamfer in JLCPCB's 3D PCBA preview after final post-`F8` export. |
 
 ---
 
@@ -49,11 +49,11 @@ Automated verification against all `14` ICs (`133` checked pins), `9` `MMBT3904`
 
 All `19` SMD aluminum electrolytics, `25` diodes/LEDs, and `44` MLCCs were extracted directly from the routed `.kicad_pcb` files and verified against real DC operating points.
 
-### 2.1 Aluminum Electrolytic Capacitors (`19/19 PASS`, Min Margin `2.33×`)
+### 2.1 Aluminum Electrolytic Capacitors (`19/19 PASS`, Min Margin `2.92×`)
 
 | Board | RefDes | MPN | Pad 1 (`+`) Net (`V_DC`) | Pad 2 (`-`) Net (`V_DC`) | `V(1)-V(2)` (Simulated) | Rated (`V`) | Margin | Status |
 | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| Baseboard | `C8` | `UWT1V101MCL1GS` (`100µ`) | `/+15V_FILT` (`15.00 V`) | `/AGND` (`0 V`) | **`+15.00 V`** | `35 V` | `2.33×` | **PASS** |
+| Baseboard | `C8` | `UWT1H101MNL1GS` (`100µ`) | `/+15V_FILT` (`15.00 V`) | `/AGND` (`0 V`) | **`+15.00 V`** | `50 V` | `3.33×` | **PASS** |
 | Baseboard | `C11, C23, C29` | `UWT1V101 / 100` | `/+12V_ANA` (`12.00 V`) | `/AGND` (`0 V`) | **`+12.00 V`** | `35 V` | `2.92×` | **PASS** |
 | Baseboard | `C13` | `UWT1V101MCL1GS` (`100µ`) | `/+5V_HOST_VBUS` (`5.00 V`) | `/DGND` (`0 V`) | **`+5.00 V`** | `35 V` | `7.00×` | **PASS** |
 | Baseboard | `C20` | `UWT1V100MCL1GB` (`10µ`) | `/VREF_DIV` (`6.00 V`) | `/AGND` (`0 V`) | **`+6.00 V`** | `35 V` | `5.83×` | **PASS** |
@@ -70,9 +70,10 @@ All `19` SMD aluminum electrolytics, `25` diodes/LEDs, and `44` MLCCs were extra
 | Voice Card | `C28` | `UWT1V100MCL1GB` (`10µ`) | `/DM_RAW` (`6.00 V`) | `/DRUM_AC` (`0 V`) | **`+6.00 V`** | `35 V` | `5.83×` | **PASS** |
 
 - **Diodes (`25/25 PASS`):** Baseboard `D1 SMBJ5.0A` (`1/K=/+5V_MAIN`, `2/A=/DGND`), `D2 SS34` (`1/K=/+15V_RAW`, `2/A=/BOOST_SW`), `D3 1N4148W` (`1/K=/MIDI_LED_A`, `2/A=/MIDI_LED_K` antiparallel across `6N137` pins `2-3`); Voice Card `D1..D4` (`1/K` -> envelope RC, `2/A` <- `U2` triggers); UI Panel `D1..D17` (`1/K=/MAT_Cx`, `2/A=/KEY_*`) and `D18` LED (`1/K=/DGND`, `2/A=/BEAT_LED_CONN`).
-- **MLCC Derating & Dielectric Flags (`44` MLCCs):**
-  - `C7` (`CL32B226KAJNFNE`, `22 µF 25 V` `1210` `X7R`) on `/+15V_RAW` = **`1.67×`** (`< 2.0×`). All other `43` MLCCs are `>= 2.0×`.
-  - Audio Class-II flags: Baseboard `C32, C33` (`1.0 µF 16 V` `0805` `X7R` on `PAM_INP`/`PAM_INM`) and Voice Card `C10, C17..C19, C22..C23, C26..C27, C6` (listed generically as `C0G/X7R` in BOM; `C17..C27` & `C10` should be explicitly ordered as `50 V C0G/NP0`). `C7, C8, C11, C12` are already explicit `1206 50 V C0G/NP0`.
+- **MLCC Derating & Dielectric Gate (`>= 3×` X7R & `100% C0G` Voice Signal Path):**
+  - **Zero X7R `< 3×`:** Baseboard `C7 + C36` (`CC1210KKX7R9BB106`, dual `10 µF 50 V X7R 1210` on `/+15V_RAW`) = **`3.33×`**; `C9` (`330 nF 50 V`) = **`3.33×`**; `C16, C32, C33, C35` (`C0805C105K5RACTU`, `1.0 µF 50 V X7R`) = **`10×–20×`**; `C3, C12, C34` (`10 µF 16 V X7R` on `+5V_MAIN`) = **`3.20×`** (`3.05×` at `5.25 V`); `C4, C6, C14` (`22 µF 25 V`) = `7.58× / 5.00×`.
+  - **Voice Card `100% 50 V C0G/NP0` Signal Path (`19` caps):** `C6, C7, C13, C14, C16, C21, C25, C29` (`100 nF C0G 1206` `GRM31C5C1H104JA01L`), `C11, C12` (`68 nF C0G 1206`), `C8` (`47 nF C0G 1206`), `C10, C19` (`10 nF C0G 0805` `GRM2195C1H103JA01D`), `C17, C18` (`4.7 nF C0G 0805` `C0805C472J5GACTU`), `C26, C27` (`3.3 nF C0G 0805` `C0805C332J5GACTU`), `C22, C23` (`2.2 nF C0G 0805` `C0805C222J5GACTU`). Non-signal `C20` (`/HH_ENV` DC envelope cap) = `C0805C474K5RACTU` (`470 nF 50 V X7R`, `13.16×`).
+  - **Baseboard Speaker Class-II Note:** `C32, C33` (`1.0 µF 50 V X7R` `0805` on `PAM_INP`/`PAM_INM`) have `20×` DC rating margin against `2.5 V` common-mode bias (`0` distortion flags in Voice Card).
 
 ---
 
@@ -83,10 +84,10 @@ Netlists were exported directly via `kicad-cli.exe sch export netlist --format s
 ### 3.1 Analog Voice Card (`ngspice` `.op` + `.tran 50u 420m`)
 
 - **DC `.op`:** `VREF_RAW = 6.000 V`, `VREF = 6.000 V`, `BASS_FILT = 5.999 V`, `DM_RAW = 5.999 V`, `BASS_OUT = 0.000 V`, `DRUM_OUT = 0.000 V`, `N_AVAL = 8.610 V`, `Q4_B = 1.453 V`, `Q4_C = 3.999 V`.
-- **Transient Outputs (`110 Hz` Bass, Bridged-T Kick, & Snare/Hat/Cymbal Triggers):**
-  - **Bass (`BASS_OUT`):** `4.606 Vpp` (`+6.19 dBu`), unclipped Sallen-Key LPF (`~232 Hz`).
+- **Transient Outputs (`110 Hz` Bass w/ `C6 || C29 = 200 nF C0G`, Bridged-T Kick, & Snare/Hat/Cymbal Triggers):**
+  - **Bass (`BASS_OUT`):** `4.153 Vpp` (`+5.27 dBu`) at `110 Hz` (`-0.92 dB` vs original `470 nF`), `4.391 Vpp` (`+5.94 dBu`) at `65.4 Hz` (`C2`) — unclipped Sallen-Key LPF (`~232 Hz`). *(Single `100 nF` tested first dropped `-2.55 dB` to `3.333 Vpp` and was rejected.)*
   - **Kick Resonator (`KICK_OUT` / `DRUM_OUT`):** Oscillates cleanly at **`59.2 Hz`** (exact `68 nF` + `3.3 kΩ` / `470 kΩ` target), delivering **`3.058 Vpp`** (`-3.62 dBu`) at `DRUM_OUT`.
-  - **Noise Drums (`DRUM_OUT`):** Snare `0.781 Vpp`, Hi-Hat `0.898 Vpp`, Cymbal `0.717 Vpp`. *(Note: absolute noise-drum Vpp scales directly with actual `Q3` avalanche noise RMS on the selected `MMBT3904` production lot — bench-trim in Phase 6.)*
+  - **Noise Drums (`DRUM_OUT`):** Snare `0.783 Vpp`, Hi-Hat `0.898 Vpp`, Cymbal `0.716 Vpp`. *(Note: absolute noise-drum Vpp scales directly with actual `Q3` avalanche noise RMS on the selected `MMBT3904` production lot — bench-trim in Phase 6.)*
 
 ### 3.2 Baseboard Audio Chain (`ngspice` `.op` + `.tran 25u 50m`)
 
@@ -144,7 +145,7 @@ Exported files in [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/
 
 - **Active / Strong Stock:** `ESP32-S3-WROOM-1-N16R8` (DigiKey/Mouser), `TL074CDR` (~9.4k DigiKey), `PAM8302AADCR` (>53k DigiKey), `L78M12CDT-TR` (~8.7k DigiKey, Mouser), `6N137` (DigiKey/Mouser/LCSC multi-source), `PTV09A-4015F` (DigiKey/Mouser), `B3F-4050` (DigiKey/Mouser), `SJ-3566AN` (DigiKey/Mouser), `USB4105-GF-A` (DigiKey/Mouser), `MFP 1620` (DigiKey active, TME EU), `SY6280AAC` (>100k LCSC), `CH340K` (~24k LCSC), `MT3608` (~40k LCSC).
 - **Watchlist / Flagged:**
-  - `NJM4556AD` (`Baseboard U11`): **NRND** on DigiKey (`~1,400+` stock remaining).
+  - `NJM4556AD` (`Baseboard U11`): **User-Approved** (`NRND` on DigiKey, `~1,400+` active stock remaining).
   - `SN74AHCT541PWR` (`Voice U2`): DigiKey fluctuating / factory lead-time depending on reel pack; Mouser shows active stock (alternative TI `SN74AHCT541` TSSOP packs also available).
 
 ---

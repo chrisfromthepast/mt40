@@ -28,11 +28,12 @@
 | `D2` | `SS34 (40V Schottky)` | `Diode_SMD:D_SMC` | MT3608 Boost Rectifier | `BOOST_SW -> +15V_RAW` |
 | `R8` | `240k 1%` | `Resistor_SMD:R_0805_2012Metric` | MT3608 FB Top (15.0V set) | `+15V_RAW <-> BOOST_FB` |
 | `R9` | `10k 1%` | `Resistor_SMD:R_0805_2012Metric` | MT3608 FB Bot | `BOOST_FB <-> DGND` |
-| `C7` | `22uF (X7R >=25V)` | `Capacitor_SMD:C_1210_3225Metric` | MT3608 Output Bulk | `+15V_RAW <-> DGND` |
+| `C7` | `10uF (X7R 50V)` | `Capacitor_SMD:C_1210_3225Metric` | MT3608 Output Bulk A | `+15V_RAW <-> DGND` |
+| `C36` | `10uF (X7R 50V)` | `Capacitor_SMD:C_1210_3225Metric` | MT3608 Output Bulk B (Parallel) | `+15V_RAW <-> DGND` |
 | `L2` | `22uH` | `Inductor_SMD:L_Sunlord_SWPA6045S` | Analog Pi-Filter Choke | `+15V_RAW <-> +15V_FILT` |
-| `C8` | `100uF >=25V Pol` | `Capacitor_SMD:CP_Elec_6.3x7.7` | Pi-Filter Bulk >=25V | `(+)=+15V_FILT / (-)=AGND` |
+| `C8` | `100uF 50V Pol` | `Capacitor_SMD:CP_Elec_8x10` | Pi-Filter Bulk 50V | `(+)=+15V_FILT / (-)=AGND` |
 | `U5` | `L78M12CDT-TR` | `Package_TO_SOT_SMD:TO-252-2` | 500 mA Analog +12V Regulator (D3) | `+15V_FILT -> +12V_ANA` |
-| `C9` | `330nF (X7R >=25V)` | `Capacitor_SMD:C_0805_2012Metric` | L78M12 Input Bypass | `+15V_FILT <-> AGND` |
+| `C9` | `330nF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | L78M12 Input Bypass | `+15V_FILT <-> AGND` |
 | `C10` | `100nF (X7R >=25V)` | `Capacitor_SMD:C_0805_2012Metric` | L78M12 Output HF Bypass | `+12V_ANA <-> AGND` |
 | `C11` | `100uF >=25V Pol` | `Capacitor_SMD:CP_Elec_6.3x7.7` | L78M12 Output Bulk >=25V | `(+)=+12V_ANA / (-)=AGND` |
 | `U6` | `SY6280AAC` | `Package_TO_SOT_SMD:SOT-23-5` | USB Host 523mA Power Switch (D4) | `+5V_MAIN -> +5V_HOST_VBUS` |
@@ -46,7 +47,7 @@
 | `C14` | `22uF (X7R >=10V)` | `Capacitor_SMD:C_1210_3225Metric` | ESP32 Bulk Decoupling | `+3.3V_DIG <-> DGND` |
 | `C15` | `100nF (X7R)` | `Capacitor_SMD:C_0805_2012Metric` | ESP32 HF Decoupling | `+3.3V_DIG <-> DGND` |
 | `R12` | `10k` | `Resistor_SMD:R_0805_2012Metric` | ESP32 EN Pull-up | `+3.3V_DIG <-> ESP_EN` |
-| `C16` | `1uF (X7R)` | `Capacitor_SMD:C_0805_2012Metric` | ESP32 EN RC Delay | `ESP_EN <-> DGND` |
+| `C16` | `1uF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | ESP32 EN RC Delay | `ESP_EN <-> DGND` |
 | `R13` | `10k` | `Resistor_SMD:R_0805_2012Metric` | ESP32 IO0 Pull-up | `+3.3V_DIG <-> ESP_IO0` |
 | `SW1` | `SW_Push (RESET)` | `Button_Switch_SMD:SW_SPST_TL3342` | ESP32 Reset Pushbutton | `ESP_EN <-> DGND` |
 | `SW2` | `SW_Push (BOOT)` | `Button_Switch_SMD:SW_SPST_TL3342` | ESP32 Bootloader Pushbutton | `ESP_IO0 <-> DGND` |
@@ -100,11 +101,11 @@
 | `J10` | `Same Sky SJ-3566AN (HP + Isolated SPDT)` | `MT40:Jack_3.5mm_SameSky_SJ-3566AN` | Dual-Mono HP Output + Isolated Speaker Auto-Mute | `1=AGND, 2=HP_L, 3=HP_R, 4=SPK_SD_N, 5=DGND, 6=NC` |
 | `R35` | `22k` | `Resistor_SMD:R_0805_2012Metric` | Speaker Divider Top | `V_SUM <-> SPK_DIV` |
 | `R36` | `10k` | `Resistor_SMD:R_0805_2012Metric` | Speaker Divider Bot | `SPK_DIV <-> AGND` |
-| `C32` | `1.0uF (X7R >=16V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 IN+ Coupling (M3/D7) | `SPK_DIV <-> PAM_INP` |
-| `C33` | `1.0uF (X7R >=16V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 IN- Coupling (M3/D7) | `AGND <-> PAM_INM` |
+| `C32` | `1.0uF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 IN+ Coupling (M3/D7) | `SPK_DIV <-> PAM_INP` |
+| `C33` | `1.0uF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 IN- Coupling (M3/D7) | `AGND <-> PAM_INM` |
 | `R37` | `100k` | `Resistor_SMD:R_0805_2012Metric` | PAM8302 ~SD Pull-Up (Default On) | `+5V_MAIN <-> SPK_SD_N` |
 | `U12` | `PAM8302AADCR` | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | 2.5W Class-D 50mm Speaker Amp (1.0uF inputs) | `M3/D7 fix verified` |
 | `C34` | `10uF (X7R >=10V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 VDD Bulk | `+5V_MAIN <-> DGND` |
-| `C35` | `1.0uF (X7R >=10V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 VDD HF Decoupling | `+5V_MAIN <-> DGND` |
+| `C35` | `1.0uF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 VDD HF Decoupling | `+5V_MAIN <-> DGND` |
 | `J11` | `JST-PH 2-pin Speaker Header` | `Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical` | 50mm Internal Speaker Connector | `1=SPK_OUT_P, 2=SPK_OUT_N` |
 | `J12` | `UI Header 1x05 (Analog Rhythm + Master Vol)` | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | UI Panel Co-Planar Volume Pots Header | `1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM` |

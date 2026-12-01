@@ -383,9 +383,22 @@ def place_r(role: str, val: str, x: float, y: float, net1: str, net2: str, rot: 
     return ref
 
 
-def place_c(role: str, val: str, x: float, y: float, net1: str, net2: str, dielectric: str = "X7R", rot: int = 0) -> str:
-    ref = next_ref("C")
-    if "22uF" in val:
+def place_c(
+    role: str,
+    val: str,
+    x: float,
+    y: float,
+    net1: str,
+    net2: str,
+    dielectric: str = "X7R",
+    rot: int = 0,
+    fp_override: str | None = None,
+    ref_override: str | None = None,
+) -> str:
+    ref = ref_override or next_ref("C")
+    if fp_override:
+        fp = fp_override
+    elif "22uF" in val:
         fp = "Capacitor_SMD:C_1210_3225Metric"
     elif dielectric == "100u":
         fp = "Capacitor_SMD:C_1206_3216Metric"
@@ -410,9 +423,21 @@ def place_c(role: str, val: str, x: float, y: float, net1: str, net2: str, diele
     return ref
 
 
-def place_c_pol(role: str, val: str, x: float, y: float, pos_net: str, neg_net: str, rot: int = 0) -> str:
+def place_c_pol(
+    role: str,
+    val: str,
+    x: float,
+    y: float,
+    pos_net: str,
+    neg_net: str,
+    rot: int = 0,
+    fp_override: str | None = None,
+    rating: str = ">=25V",
+) -> str:
     ref = next_ref("C")
-    if val == "220uF":
+    if fp_override:
+        fp = fp_override
+    elif val == "220uF":
         fp = "Capacitor_SMD:CP_Elec_8x10"
     elif val == "100uF":
         fp = "Capacitor_SMD:CP_Elec_6.3x7.7"
@@ -427,13 +452,13 @@ def place_c_pol(role: str, val: str, x: float, y: float, pos_net: str, neg_net: 
         rot=rot,
         pins=["1", "2"],
         footprint=fp,
-        extra_props={"Rating": ">=25V"},
+        extra_props={"Rating": rating},
     )
     p1x, p1y = pin_world_pos("Device:C_Polarized", 1, "1", x, y, rot)
     p2x, p2y = pin_world_pos("Device:C_Polarized", 1, "2", x, y, rot)
     add_label(pos_net, p1x, p1y)
     add_label(neg_net, p2x, p2y)
-    bom_records.append((ref, f"{val} >=25V Pol", fp, role, f"(+)={pos_net} / (-)={neg_net}"))
+    bom_records.append((ref, f"{val} {rating} Pol", fp, role, f"(+)={pos_net} / (-)={neg_net}"))
     return ref
 
 
@@ -618,15 +643,16 @@ bom_records.append((d2_ref, "SS34 (40V Schottky)", "Diode_SMD:D_SMC", "MT3608 Bo
 
 place_r("MT3608 FB Top (15.0V set)", "240k 1%", 256.0, 82.0, "+15V_RAW", "BOOST_FB")
 place_r("MT3608 FB Bot", "10k 1%", 256.0, 92.0, "BOOST_FB", "DGND")
-place_c("MT3608 Output Bulk", "22uF", 276.0, 68.0, "+15V_RAW", "DGND", "X7R >=25V")
+place_c("MT3608 Output Bulk A", "10uF", 276.0, 68.0, "+15V_RAW", "DGND", "X7R 50V", fp_override="Capacitor_SMD:C_1210_3225Metric")
+place_c("MT3608 Output Bulk B (Parallel)", "10uF", 276.0, 82.0, "+15V_RAW", "DGND", "X7R 50V", fp_override="Capacitor_SMD:C_1210_3225Metric", ref_override="C36")
 place_l("Analog Pi-Filter Choke", "22uH", 292.0, 62.0, "+15V_RAW", "+15V_FILT", rot=90)
-place_c_pol("Pi-Filter Bulk >=25V", "100uF", 306.0, 74.0, "+15V_FILT", "AGND")
+place_c_pol("Pi-Filter Bulk 50V", "100uF", 306.0, 74.0, "+15V_FILT", "AGND", fp_override="Capacitor_SMD:CP_Elec_8x10", rating="50V")
 
 u4_ref = next_ref("U")
 place_sym("Regulator_Linear:L7812", u4_ref, "L78M12CDT-TR (500mA)", 328.0, 72.0, pins=["1", "2", "3"], footprint="Package_TO_SOT_SMD:TO-252-2")
 wire_pins("Regulator_Linear:L7812", 1, 328.0, 72.0, {"1": "+15V_FILT", "2": "AGND", "3": "+12V_ANA"})
 bom_records.append((u4_ref, "L78M12CDT-TR", "Package_TO_SOT_SMD:TO-252-2", "500 mA Analog +12V Regulator (D3)", "+15V_FILT -> +12V_ANA"))
-place_c("L78M12 Input Bypass", "330nF", 346.0, 62.0, "+15V_FILT", "AGND", "X7R >=25V")
+place_c("L78M12 Input Bypass", "330nF", 346.0, 62.0, "+15V_FILT", "AGND", "X7R 50V")
 place_c("L78M12 Output HF Bypass", "100nF", 346.0, 74.0, "+12V_ANA", "AGND", "X7R >=25V")
 place_c_pol("L78M12 Output Bulk >=25V", "100uF", 360.0, 74.0, "+12V_ANA", "AGND")
 
@@ -725,7 +751,7 @@ bom_records.append((u1_ref, "ESP32-S3-WROOM-1-N16R8", "RF_Module:ESP32-S3-WROOM-
 place_c("ESP32 Bulk Decoupling", "22uF", 104.0, 224.0, "+3.3V_DIG", "DGND", "X7R >=10V")
 place_c("ESP32 HF Decoupling", "100nF", 104.0, 234.0, "+3.3V_DIG", "DGND", "X7R")
 place_r("ESP32 EN Pull-up", "10k", 24.0, 224.0, "+3.3V_DIG", "ESP_EN")
-place_c("ESP32 EN RC Delay", "1uF", 24.0, 234.0, "ESP_EN", "DGND", "X7R")
+place_c("ESP32 EN RC Delay", "1uF", 24.0, 234.0, "ESP_EN", "DGND", "X7R 50V")
 place_r("ESP32 IO0 Pull-up", "10k", 24.0, 244.0, "+3.3V_DIG", "ESP_IO0")
 
 sw1_ref = next_ref("SW")
@@ -906,8 +932,8 @@ bom_records.append((j11_ref, "Same Sky SJ-3566AN (HP + Isolated SPDT)", "MT40:Ja
 # U12 PAM8302A Speaker Amp (1.0uF X7R input caps, 22k/10k divider, 10uF+1uF VDD bypass)
 place_r("Speaker Divider Top", "22k", 386.0, 294.0, "V_SUM", "SPK_DIV")
 place_r("Speaker Divider Bot", "10k", 386.0, 304.0, "SPK_DIV", "AGND")
-place_c("PAM8302 IN+ Coupling (M3/D7)", "1.0uF", 404.0, 294.0, "SPK_DIV", "PAM_INP", "X7R >=16V")
-place_c("PAM8302 IN- Coupling (M3/D7)", "1.0uF", 404.0, 304.0, "AGND", "PAM_INM", "X7R >=16V")
+place_c("PAM8302 IN+ Coupling (M3/D7)", "1.0uF", 404.0, 294.0, "SPK_DIV", "PAM_INP", "X7R 50V")
+place_c("PAM8302 IN- Coupling (M3/D7)", "1.0uF", 404.0, 304.0, "AGND", "PAM_INM", "X7R 50V")
 place_r("PAM8302 ~SD Pull-Up (Default On)", "100k", 404.0, 314.0, "+5V_MAIN", "SPK_SD_N")
 
 u12_ref = next_ref("U")
@@ -921,7 +947,7 @@ wire_pins(
 )
 bom_records.append((u12_ref, "PAM8302AADCR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "2.5W Class-D 50mm Speaker Amp (1.0uF inputs)", "M3/D7 fix verified"))
 place_c("PAM8302 VDD Bulk", "10uF", 460.0, 290.0, "+5V_MAIN", "DGND", "X7R >=10V")
-place_c("PAM8302 VDD HF Decoupling", "1.0uF", 474.0, 290.0, "+5V_MAIN", "DGND", "X7R >=10V")
+place_c("PAM8302 VDD HF Decoupling", "1.0uF", 474.0, 290.0, "+5V_MAIN", "DGND", "X7R 50V")
 
 j12_ref = next_ref("J")
 place_sym("Connector_Generic:Conn_01x02", j12_ref, "SPK_50MM_8OHM", 474.0, 308.0, pins=["1", "2"], footprint="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
