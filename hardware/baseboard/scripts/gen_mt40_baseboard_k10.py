@@ -18,6 +18,7 @@ Also generates hardware/baseboard/REFDES_MAP.md mapping sequential KiCad refdes.
 
 from __future__ import annotations
 
+import json
 import math
 import pathlib
 import re
@@ -27,8 +28,16 @@ KICAD_SYM_DIR = pathlib.Path(r"C:\Program Files\KiCad\10.0\share\kicad\symbols")
 OUT_DIR = pathlib.Path(__file__).resolve().parent.parent
 OUT_SCH = OUT_DIR / "MT40_Baseboard.kicad_sch"
 OUT_REFMAP = OUT_DIR / "REFDES_MAP.md"
+UUID_LOCK_PATH = pathlib.Path(__file__).resolve().parent / "symbol_uuids.json"
+UUID_LOCK = json.loads(UUID_LOCK_PATH.read_text(encoding="utf-8"))
 
-ROOT_UUID = str(uuid.uuid4())
+ROOT_UUID = UUID_LOCK["root_uuid"]
+
+
+def sym_uid(ref: str, unit: int) -> str:
+    return UUID_LOCK["symbols"].get(f"{ref}:{unit}") or str(
+        uuid.uuid5(uuid.NAMESPACE_DNS, f"mt40.baseboard.{ref}.{unit}")
+    )
 
 
 def uid() -> str:
@@ -357,7 +366,7 @@ def place_sym(
         f'\t\t(on_board {on_board})\n'
         f'\t\t(dnp no)\n'
         f'\t\t(fields_autoplaced yes)\n'
-        f'\t\t(uuid "{uid()}")\n'
+        f'\t\t(uuid "{sym_uid(ref, unit)}")\n'
         f'\t\t(property "Reference" "{ref}" (at {x + ref_offset[0]:.4f} {y + ref_offset[1]:.4f} 0) (effects (font (size 1.27 1.27))))\n'
         f'\t\t(property "Value" "{val}" (at {x + val_offset[0]:.4f} {y + val_offset[1]:.4f} 0) (effects (font (size 1.27 1.27))))\n'
         f'{fp_line}{extras}\n'
