@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MT40_Local")(type "KiCad")(uri "${KIPRJMOD}/MT40_Local.kicad_sym")(options "")(descr "PDF-verified local MT40 Baseboard symbols"))
+)

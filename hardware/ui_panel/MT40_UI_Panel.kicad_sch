@@ -1,0 +1,3692 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3c1cc160-e3f1-4d6f-b5ea-65f222d852c9")
+	(paper "A3")
+	(title_block
+		(title "Seadubs MT-40 Top-Panel UI PCB (Rev 1)")
+		(rev "1.0")
+		(comment 1 "D6: Knitter MFP 1620 MBB Even/Odd ADC ladder; No LCD; Uniform Z-height")
+		(comment 2 "Co-planar RV1/RV2/RV3 pots, 17-key 5x4 diode matrix, strictly isolated AGND/DGND")
+	)
+	(lib_symbols
+		(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:R_Potentiometer"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "RV"
+			(at -4.445 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R_Potentiometer"
+			(at -2.54 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Potentiometer"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "R"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" "POT"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "resistor variable"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Potentiometer*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_Potentiometer_0_1"
+			(rectangle
+				(start 1.016 2.54)
+				(end -1.016 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508) (xy 1.143 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0) (xy 1.524 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_Potentiometer_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector_Generic:Conn_01x04"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x04"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x04_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector_Generic:Conn_01x05"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x05"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x05_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector_Generic:Conn_01x08"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x08_1_1"
+			(rectangle
+				(start -1.27 8.89)
+				(end 1.27 -11.43)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 7.747)
+				(end 0 7.493)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -10.033)
+				(end 0 -10.287)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 7.62 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -10.16 0)
+				(length 3.81)
+				(name "Pin_8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "MT40_UI_Local:Knitter_MFP1620"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW" (at 0 12.7 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "Knitter_MFP1620" (at 0 -12.7 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MT40:SW_Slide_Knitter_MFP1620" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "docs/datasheets/Knitter_MFP1620.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "Knitter_MFP1620_0_1"
+			(rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
+			(text "MBB 6-Pos" (at 1.27 1.27 0) (effects (font (size 1.016 1.016))))
+			(text "1-2..6-7" (at 1.27 -1.27 0) (effects (font (size 1.016 1.016))))
+		)
+		(symbol "Knitter_MFP1620_1_1"
+			(pin passive line (at -10.16 7.62 0) (length 2.54) (name "P1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 5.08 0) (length 2.54) (name "P2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 2.54 0) (length 2.54) (name "P3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 0 0) (length 2.54) (name "P4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "P5" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 -5.08 0) (length 2.54) (name "P6" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -10.16 -7.62 0) (length 2.54) (name "P7" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+		)
+	)
+	)
+	(text "MT40 Top-Panel UI PCB (Rev 1 — Co-Planar Controls, No LCD, MBB MFP 1620)"
+		(exclude_from_sim no)
+		(at 16.0000 14.0000 0)
+		(effects (font (size 2.8 2.8) (bold yes)) (justify left))
+		(uuid "e155d4ac-2064-40a4-8a07-4dbac56db6d0")
+	)
+	(text "Strictly isolated DGND (matrix/ADC/LED) and AGND (Rhythm Vol / Master Vol pots)"
+		(exclude_from_sim no)
+		(at 16.0000 22.0000 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left))
+		(uuid "e9ba7d7f-e529-423e-8973-bc9d641f6690")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 20.3200 35.5600 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "976edf53-ac43-4edd-9c8c-98a481794a47")
+		(property "Reference" "#FLG1" (at 20.3200 31.7500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PWR_FLAG" (at 20.3200 39.3700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 20.3200 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 20.3200 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "bf4114b0-2388-42a7-969e-912a30946e01"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "#FLG1") (unit 1))))
+	)
+	(label "+3.3V_DIG"
+		(at 20.3200 35.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "bd376373-cdd9-4c13-ae8a-3472d102577f")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 35.5600 35.5600 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "2f9b63bb-5026-4021-a672-3a1342282337")
+		(property "Reference" "#FLG2" (at 35.5600 31.7500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PWR_FLAG" (at 35.5600 39.3700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 35.5600 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 35.5600 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e563a5ce-27eb-4957-9d31-63518e1fee89"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "#FLG2") (unit 1))))
+	)
+	(label "DGND"
+		(at 35.5600 35.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9c2884ef-e829-4cc7-81ce-bdbad4286dda")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 52.0700 35.5600 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "123c7fb9-9df2-4ccf-93f0-24d12842b96f")
+		(property "Reference" "#FLG3" (at 52.0700 31.7500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "PWR_FLAG" (at 52.0700 39.3700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 52.0700 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 52.0700 35.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4629a92f-4b62-46e3-aab1-e8e86998d81e"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "#FLG3") (unit 1))))
+	)
+	(label "AGND"
+		(at 52.0700 35.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7a044e43-9a11-4071-b278-c9715b316dd4")
+	)
+	(text "BASEBOARD INTERCONNECT HEADERS (1:1 PARITY WITH BASEBOARD J6, J7, J8, J13)"
+		(exclude_from_sim no)
+		(at 16.0000 48.0000 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left))
+		(uuid "181a7ad1-65c4-43f0-9c8b-41901c9f652e")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 35.5600 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3ee87644-dd87-4868-b426-24e765af4130")
+		(property "Reference" "J1" (at 35.5600 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "UI_TEMPO_LED" (at 35.5600 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 35.5600 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 35.5600 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "aa9fa4cc-da0d-4403-95dd-272a86e61c22"))
+		(pin "2" (uuid "9ff3514a-1e6f-4502-a031-5b7cddfda5e3"))
+		(pin "3" (uuid "af52f92f-4817-4ca3-b76a-8efe04c59e2f"))
+		(pin "4" (uuid "8a579094-09a0-4e97-a38a-a310bce800c9"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "J1") (unit 1))))
+	)
+	(label "+3.3V_DIG"
+		(at 30.4800 66.0400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "af554448-8b07-4727-bfd3-54b085f0713e")
+	)
+	(label "ADC_TEMPO"
+		(at 30.4800 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "cb822476-ffc8-4942-bc02-455401d0aa62")
+	)
+	(label "BEAT_LED_CONN"
+		(at 30.4800 71.1200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "115273f0-d583-4063-8c07-f216519bd168")
+	)
+	(label "DGND"
+		(at 30.4800 73.6600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1c7b67f4-5bfe-47d3-bf0e-f8f38f12cadd")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 82.5500 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "209b4f24-6cf5-47b4-ac53-05dc7eb8953c")
+		(property "Reference" "J2" (at 82.5500 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "UI_RHYTHM_SW" (at 82.5500 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 82.5500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 82.5500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "02a46c2b-ddbc-4ef7-95b1-fee713fc4c32"))
+		(pin "2" (uuid "c0a0b91a-5581-496f-a593-a16170d609e5"))
+		(pin "3" (uuid "3e8119ec-8bf1-41a1-a10b-f110c5154024"))
+		(pin "4" (uuid "232dc725-ef44-413b-89ee-b5ae704503d0"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "J2") (unit 1))))
+	)
+	(label "+3.3V_DIG"
+		(at 77.4700 66.0400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "967d095a-72b6-48c1-8338-db618f787ede")
+	)
+	(label "ADC_RHYTHM"
+		(at 77.4700 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e9944b3b-a185-444a-9b0d-ae26112a07b1")
+	)
+	(label "DGND"
+		(at 77.4700 71.1200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "887883cb-1b2d-46d8-925f-d06679af2717")
+	)
+	(label "MAT_C4"
+		(at 77.4700 73.6600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ddcf5185-eb68-470e-b23c-7a0ee55a9d2e")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 132.0800 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "93c2a71b-067f-4012-b4d6-83d641fec981")
+		(property "Reference" "J3" (at 132.0800 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "UI_MATRIX_R0_C3" (at 132.0800 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical" (at 132.0800 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 132.0800 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5a5edd14-72e5-4769-8eb7-c002419d57de"))
+		(pin "2" (uuid "7a2189e7-a936-4784-8caf-9a7fd1534e1a"))
+		(pin "3" (uuid "3c35bf86-5d67-460e-9100-7f1dddec0d60"))
+		(pin "4" (uuid "f58009d9-2019-4d6c-afef-89e32d4d1037"))
+		(pin "5" (uuid "f13776ad-805f-4fd4-96b7-53fb3ce2b111"))
+		(pin "6" (uuid "60cf4634-027b-48bc-b851-03c4bc8e0f33"))
+		(pin "7" (uuid "8e5efd66-05e7-4b68-98e6-6fcefcfd0f27"))
+		(pin "8" (uuid "3fc93abc-3987-43b0-b00e-3c95f205ff86"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "J3") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 127.0000 60.9600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ba6c3aca-8d90-4cd9-8223-c0fa538a8662")
+	)
+	(label "MAT_R1"
+		(at 127.0000 63.5000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "5a9e9795-8c82-486e-b355-5a4ea5f02efb")
+	)
+	(label "MAT_R2"
+		(at 127.0000 66.0400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "802065bf-9c2c-4674-a658-6108284342be")
+	)
+	(label "MAT_R3"
+		(at 127.0000 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b5e7f2e7-1b51-42a8-b62b-15529afb8386")
+	)
+	(label "MAT_C0"
+		(at 127.0000 71.1200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "663396fa-581b-4184-bdfa-934f782a8675")
+	)
+	(label "MAT_C1"
+		(at 127.0000 73.6600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "27921f89-772c-43fa-b27c-3e86674ecad8")
+	)
+	(label "MAT_C2"
+		(at 127.0000 76.2000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "86d03417-5bf0-4ce4-92d9-50d62347c2b9")
+	)
+	(label "MAT_C3"
+		(at 127.0000 78.7400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "dc3002c0-a68b-4691-8e93-429751f189e2")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x05")
+		(at 184.1500 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fde17f12-aefb-4cc4-ab71-090d46667057")
+		(property "Reference" "J4" (at 184.1500 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "UI_ANALOG_VOLS" (at 184.1500 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical" (at 184.1500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 184.1500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "82023473-4547-43c2-9b39-dce506936ff8"))
+		(pin "2" (uuid "170c19fc-a75e-49eb-9eb6-895e0151ed89"))
+		(pin "3" (uuid "0dc54d48-82d0-4423-8839-a6c1cab08897"))
+		(pin "4" (uuid "ad4af249-f6b3-4349-8e38-25d745afb620"))
+		(pin "5" (uuid "ad113ef4-b329-4711-bb8b-8f69384b1e35"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "J4") (unit 1))))
+	)
+	(label "DRUM_OUT"
+		(at 179.0700 63.5000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "60087c9e-ffde-4600-b2f3-6cd526791992")
+	)
+	(label "RVOL_WIPER"
+		(at 179.0700 66.0400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8200f846-3325-4ccc-a6c0-1fe3d47aa42e")
+	)
+	(label "AGND"
+		(at 179.0700 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "16ba999d-c210-42e8-b725-f9a6928ddca6")
+	)
+	(label "MVOL_TOP"
+		(at 179.0700 71.1200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "5e7671eb-6c33-45fe-a7d0-f3b7afca7694")
+	)
+	(label "V_SUM"
+		(at 179.0700 73.6600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "0528beb2-b262-499c-a5a6-9f704c967992")
+	)
+	(text "CO-PLANAR POTS & BEAT LED (UNIFORM Z-HEIGHT)"
+		(exclude_from_sim no)
+		(at 16.0000 102.0000 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left))
+		(uuid "733e0ad3-c1d9-440a-9385-e687a43355a5")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 35.5600 121.9200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b9e4c3a3-6890-4e6c-97b7-4cc0b4354671")
+		(property "Reference" "RV1" (at 35.5600 118.1100 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10kA" (at 35.5600 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical" (at 35.5600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 35.5600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e145bbf3-1701-4c64-a00f-57a6c4ecc69b"))
+		(pin "2" (uuid "01685398-c8a9-4141-8ef3-5c96512f64cc"))
+		(pin "3" (uuid "73eccc27-a9c5-45b8-8353-56487d762838"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "RV1") (unit 1))))
+	)
+	(label "DRUM_OUT"
+		(at 35.5600 118.1100 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e9ef76cd-3219-4c19-af32-12a04b62a64b")
+	)
+	(label "RVOL_WIPER"
+		(at 39.3700 121.9200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "62d400d1-dbbf-4ca8-9615-738c53f09efb")
+	)
+	(label "AGND"
+		(at 35.5600 125.7300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6acbb892-5734-471b-ae33-79e6a9b4e06c")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 76.2000 121.9200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fe893ef5-9086-4647-a8d2-348cc2c21669")
+		(property "Reference" "RV2" (at 76.2000 118.1100 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10kA" (at 76.2000 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical" (at 76.2000 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2000 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a834f164-4429-444d-95c4-875aa91705e0"))
+		(pin "2" (uuid "7412a4c4-28ca-4971-9f00-94409e15980e"))
+		(pin "3" (uuid "1e7f2e05-0436-4de5-909c-1649dadadab8"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "RV2") (unit 1))))
+	)
+	(label "MVOL_TOP"
+		(at 76.2000 118.1100 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "42a20c3d-03a8-4bf7-af3d-3c018f8838df")
+	)
+	(label "V_SUM"
+		(at 80.0100 121.9200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "57f34c43-aaba-4ce5-a625-8f3c2b16f9c0")
+	)
+	(label "AGND"
+		(at 76.2000 125.7300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "d6efc299-c584-436a-be33-ae546aa40c0b")
+	)
+	(symbol
+		(lib_id "Device:R_Potentiometer")
+		(at 115.5700 121.9200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "19b1fa63-897c-4df6-a311-0e2c26590613")
+		(property "Reference" "RV3" (at 115.5700 118.1100 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10kB" (at 115.5700 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical" (at 115.5700 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 115.5700 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d25b60a3-1037-411f-85c0-aa957f440d67"))
+		(pin "2" (uuid "9ad74121-b7b6-4c42-b79c-f89d62a11907"))
+		(pin "3" (uuid "6f7b4dd1-5773-4842-ac5d-a010350981c3"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "RV3") (unit 1))))
+	)
+	(label "+3.3V_DIG"
+		(at 115.5700 118.1100 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "998c89d1-c3d9-4634-ae6d-7fda37551b7f")
+	)
+	(label "ADC_TEMPO"
+		(at 119.3800 121.9200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "142e0059-529e-496a-9609-fe137a78b4a0")
+	)
+	(label "DGND"
+		(at 115.5700 125.7300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "51507db1-7765-44ab-9116-b55c71d85960")
+	)
+	(text "RHYTHM SELECTOR: KNITTER MFP 1620 (6-POS MBB SHORTING EVEN/ODD ADC LADDER, D6)"
+		(exclude_from_sim no)
+		(at 16.0000 152.0000 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left))
+		(uuid "3d68815f-6a43-4797-947d-aa701a18f8d7")
+	)
+	(symbol
+		(lib_id "MT40_UI_Local:Knitter_MFP1620")
+		(at 48.2600 177.8000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0057d863-9b48-4854-be6d-77bc2eff42a5")
+		(property "Reference" "SW1" (at 48.2600 173.9900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "Knitter_MFP1620" (at 48.2600 181.6100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MT40:SW_Slide_Knitter_MFP1620" (at 48.2600 177.8000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 48.2600 177.8000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d1666f92-eff6-45e8-a5ea-0e2899011408"))
+		(pin "2" (uuid "3df61025-edb7-493c-86da-c2de897a7882"))
+		(pin "3" (uuid "37cbc3d4-6d39-4eca-9a7d-1b6532190a46"))
+		(pin "4" (uuid "da0c6340-a252-4552-8f01-a58f559037aa"))
+		(pin "5" (uuid "7c268490-c3c1-42dd-8c0b-fe8b2771abc8"))
+		(pin "6" (uuid "d8937a0b-43ae-48e7-aed4-f2cd54f6ce75"))
+		(pin "7" (uuid "d445908f-e191-408e-bd85-6bce608aaa03"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW1") (unit 1))))
+	)
+	(label "DGND"
+		(at 38.1000 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8fad856d-725c-4aa5-ba19-360a0e89efb2")
+	)
+	(label "ADC_RHYTHM"
+		(at 38.1000 172.7200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "4c823753-f677-401b-8459-9cee1fe6d278")
+	)
+	(label "MFP_P3"
+		(at 38.1000 175.2600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b06b457a-850f-41a9-b986-7ef4e2985725")
+	)
+	(label "MFP_P4"
+		(at 38.1000 177.8000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "523aa916-b156-425f-bdcc-32d14a994c1e")
+	)
+	(label "MFP_P5"
+		(at 38.1000 180.3400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f387f20d-4230-4453-8180-787f075e4e06")
+	)
+	(label "MFP_P6"
+		(at 38.1000 182.8800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f8b7ed0c-8777-4cfc-96b3-268992874199")
+	)
+	(label "MFP_P7"
+		(at 38.1000 185.4200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f6a58ead-3d0a-44f7-95d5-f3f5d1061b89")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 86.3600 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9eeb8c5a-01b4-486a-bba0-3f4fc677efcb")
+		(property "Reference" "R1" (at 86.3600 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "33k" (at 86.3600 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 86.3600 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 86.3600 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "88fed51d-352f-4903-8df9-bb3aefd535d9"))
+		(pin "2" (uuid "c6b64567-1a84-4f95-85ad-3ec443b3005a"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R1") (unit 1))))
+	)
+	(label "+3.3V_DIG"
+		(at 86.3600 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f422d6d2-4614-43a1-9278-e9699c77cb0b")
+	)
+	(label "ADC_RHYTHM"
+		(at 86.3600 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6f214986-f32e-4089-ab30-0b943b72166c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 104.1400 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a341b9f1-4c67-4df8-84af-a81a866adb68")
+		(property "Reference" "R2" (at 104.1400 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "6.8k" (at 104.1400 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 104.1400 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 104.1400 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "afc45902-200e-4ed8-a4e6-59e588903df5"))
+		(pin "2" (uuid "49cabd00-99aa-43ac-abd7-e8d004bd67bc"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R2") (unit 1))))
+	)
+	(label "MFP_P3"
+		(at 104.1400 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9d37c745-d8ad-492a-b091-26c5f3725e89")
+	)
+	(label "DGND"
+		(at 104.1400 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "44efed05-bfd9-489f-ba62-3d98928eb231")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 121.9200 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31b47781-3bee-4b00-b34b-5b4a747110bd")
+		(property "Reference" "R3" (at 121.9200 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 121.9200 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 121.9200 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 121.9200 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5f0c92e2-8b14-4bd4-8a15-a606a4531d62"))
+		(pin "2" (uuid "3e9dd2cc-f36a-419d-b11d-2d79449425bf"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R3") (unit 1))))
+	)
+	(label "MFP_P4"
+		(at 121.9200 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e55f5497-b917-4237-8b57-2b2acd820b44")
+	)
+	(label "ADC_RHYTHM"
+		(at 121.9200 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "db7aaa8c-2c1d-4917-8b4b-31f05a24772e")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 139.7000 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5dc032a9-457c-438a-8d2e-944caf698ad2")
+		(property "Reference" "R4" (at 139.7000 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "22k" (at 139.7000 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 139.7000 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7000 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9465e064-e263-45f7-a2fe-dd431232f2f3"))
+		(pin "2" (uuid "e7892691-a837-4641-b3a4-647d3318c258"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R4") (unit 1))))
+	)
+	(label "MFP_P5"
+		(at 139.7000 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "3a1c5646-fb5d-4b5e-ab46-5b911ac2c547")
+	)
+	(label "DGND"
+		(at 139.7000 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b018299d-9279-45c4-aa0a-60e100557eb5")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 157.4800 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "22fdb39a-096f-4080-8bed-3be99b89a462")
+		(property "Reference" "R5" (at 157.4800 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "47k" (at 157.4800 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 157.4800 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 157.4800 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "af79d3da-adf1-418f-9dae-3eacbbdf3107"))
+		(pin "2" (uuid "3e567903-90d9-4636-8a56-6d53a716428e"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R5") (unit 1))))
+	)
+	(label "MFP_P6"
+		(at 157.4800 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "79c78414-d9ed-404c-a82f-e9a7e8ae0072")
+	)
+	(label "ADC_RHYTHM"
+		(at 157.4800 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "71a15a08-cc3e-4cca-b1fd-3690987f792b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 176.5300 166.3700 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "18576dc8-3e18-460f-a847-9e42d327477c")
+		(property "Reference" "R6" (at 176.5300 162.5600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "120k" (at 176.5300 170.1800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 176.5300 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 176.5300 166.3700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "95df2e1f-0928-4560-9bc3-9cfb3f584c48"))
+		(pin "2" (uuid "511c04a6-f886-49bf-95c2-0a65bf9eafff"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "R6") (unit 1))))
+	)
+	(label "MFP_P7"
+		(at 176.5300 162.5600 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ed743fbf-335b-4f33-9804-6f8c59bd4c6a")
+	)
+	(label "DGND"
+		(at 176.5300 170.1800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "49c88da7-41dd-4d73-a247-946a2a43aff7")
+	)
+	(text "17-KEY 5x4 DIODE MATRIX (15 MT-40 BASS KEYS F1..G2 + START/STOP + SYNCHRO/FILL-IN)"
+		(exclude_from_sim no)
+		(at 210.0000 48.0000 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left))
+		(uuid "af00aeab-2eaa-42e3-9a52-a769059a7561")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 223.5200 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1585be58-0b3c-46e7-852d-a9f5f6e012d7")
+		(property "Reference" "SW2" (at 223.5200 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_F1" (at 223.5200 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 223.5200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 223.5200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "8120e931-bbeb-423d-a3c7-7a081e493121"))
+		(pin "2" (uuid "a01f4683-fe3d-41c5-b1ab-67a8bc06e2b3"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW2") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 218.4400 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "5ec863ae-a66d-423f-8344-cd1d0a50cf31")
+	)
+	(label "KEY_F1"
+		(at 228.6000 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "cc1fde72-e55b-4cec-ab22-71296866928c")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 243.8400 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c8c31ce-9e34-447a-b411-02c0449c5295")
+		(property "Reference" "D1" (at 243.8400 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 243.8400 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 243.8400 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 243.8400 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "aa7e5f9f-f0aa-41c4-afbc-15b12a6aad73"))
+		(pin "2" (uuid "c9c1b799-92f8-4010-a33f-724c3a9d8d35"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D1") (unit 1))))
+	)
+	(label "KEY_F1"
+		(at 247.6500 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7b820619-68ec-44b0-b931-de41fa1b0226")
+	)
+	(label "MAT_C0"
+		(at 240.0300 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "53801539-09da-4e92-a5ac-3f9e6bf1e572")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 267.9700 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6248658-b130-42c8-8ae1-38979587afb6")
+		(property "Reference" "SW3" (at 267.9700 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_F#1" (at 267.9700 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 267.9700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "8a0d15fb-4bed-4d3a-b25f-c64fa2ff69d4"))
+		(pin "2" (uuid "b5864b2c-61a8-4ff1-92c0-00040cc8f7a1"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW3") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 262.8900 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "a90ff38a-dc52-432a-93d6-9dc74f9f9838")
+	)
+	(label "KEY_FS1"
+		(at 273.0500 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1f591187-673b-466c-b119-6e05c8a08b63")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 288.2900 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "17d0828b-563d-412c-9c1d-eff43933a57e")
+		(property "Reference" "D2" (at 288.2900 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 288.2900 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 288.2900 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.2900 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "537be638-1174-424f-8079-3ed3aa8f80ea"))
+		(pin "2" (uuid "bad9214c-c72e-4a24-84f8-491860486cbe"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D2") (unit 1))))
+	)
+	(label "KEY_FS1"
+		(at 292.1000 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "802b24b8-2f1f-4a6e-ac9b-c4213ed8589d")
+	)
+	(label "MAT_C1"
+		(at 284.4800 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "07fb9733-9518-4542-80cd-b92aca5a4b92")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 312.4200 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f10808a9-4afd-40eb-8ae5-72a68c21a64c")
+		(property "Reference" "SW4" (at 312.4200 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_G1" (at 312.4200 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 312.4200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 312.4200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2fadadcd-6813-4d4e-aaf8-2954d1071046"))
+		(pin "2" (uuid "ae54243d-6da5-423b-a868-5633c053e594"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW4") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 307.3400 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7727875d-0553-4655-9e05-5f276042f0f2")
+	)
+	(label "KEY_G1"
+		(at 317.5000 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "c4b1fde0-0ae6-4cb1-a84f-f21cf9ceb845")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 331.4700 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "30d06166-d851-4a50-9d3c-4a333bf4c8ce")
+		(property "Reference" "D3" (at 331.4700 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 331.4700 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 331.4700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 331.4700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "74a9c664-dbf4-4b72-918e-1e2ed433fa8f"))
+		(pin "2" (uuid "7c46a0d6-3818-440e-a59c-7c519c6b271a"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D3") (unit 1))))
+	)
+	(label "KEY_G1"
+		(at 335.2800 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "51b0340b-f54d-47b4-a051-053d9f5d71ca")
+	)
+	(label "MAT_C2"
+		(at 327.6600 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "39174214-09f4-4f2f-96ad-7125480d155e")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 355.6000 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3ea2f5f8-7e3b-4064-affb-58ec8142fb26")
+		(property "Reference" "SW5" (at 355.6000 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_G#1" (at 355.6000 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 355.6000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 355.6000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fcb3239c-edf2-4f95-b2bf-ea18a427cf49"))
+		(pin "2" (uuid "b844e3a3-2cba-4971-821a-a3ad8765819b"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW5") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 350.5200 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "07d1edbd-6ae5-4fac-be3d-6aa43963727f")
+	)
+	(label "KEY_GS1"
+		(at 360.6800 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "a6dddc44-dc62-4109-9eb3-be6a82323dfa")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 375.9200 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90127c57-8615-488a-b3ad-bb149c9661f9")
+		(property "Reference" "D4" (at 375.9200 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 375.9200 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 375.9200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 375.9200 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "042429ab-bcd3-4359-8d49-e60d617dc38b"))
+		(pin "2" (uuid "d3bd1243-1e33-4538-8a36-60dca9d3a2e0"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D4") (unit 1))))
+	)
+	(label "KEY_GS1"
+		(at 379.7300 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9da4f7b4-3d47-4576-b05d-351459121990")
+	)
+	(label "MAT_C3"
+		(at 372.1100 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "5afe0491-2e91-4d69-9ddb-5477593fae0c")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 400.0500 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b8d8720c-1f26-4f74-95ab-0f526731eb1e")
+		(property "Reference" "SW6" (at 400.0500 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_A1" (at 400.0500 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 400.0500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 400.0500 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "0a856fd7-015a-462a-b58d-c6d2a2ce5edd"))
+		(pin "2" (uuid "43ff9493-1065-4b4c-a6e9-285f589476e4"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW6") (unit 1))))
+	)
+	(label "MAT_R0"
+		(at 394.9700 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e6b1e3a5-1159-4002-b21b-ed1be9ccc8ff")
+	)
+	(label "KEY_A1"
+		(at 405.1300 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "2bcd6843-9b65-4a08-b2c4-6237add64c08")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 420.3700 68.5800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "49004a34-4003-44a7-aabf-2d348cc3c423")
+		(property "Reference" "D5" (at 420.3700 64.7700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 420.3700 72.3900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 420.3700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 420.3700 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ff53c8ed-111c-4c1b-9c5a-2ac9f82e85fa"))
+		(pin "2" (uuid "bff55ffb-8da1-417f-b33b-32ef248d31f8"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D5") (unit 1))))
+	)
+	(label "KEY_A1"
+		(at 424.1800 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1827e9d1-9647-4b99-8a0b-fdba0fb4760a")
+	)
+	(label "MAT_C4"
+		(at 416.5600 68.5800 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "d8a1278f-ab49-46ab-86df-0cf071fcdc98")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 223.5200 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5f04202a-bc5e-4cfc-8362-c8bd0001c900")
+		(property "Reference" "SW7" (at 223.5200 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_A#1" (at 223.5200 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 223.5200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 223.5200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5fdd3d9a-0a7d-4246-8ec7-4f39c69173e2"))
+		(pin "2" (uuid "09a422fe-fb15-4efb-b5c7-2d01c9c39266"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW7") (unit 1))))
+	)
+	(label "MAT_R1"
+		(at 218.4400 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "4d6fe514-efc5-43d0-93d5-3a4d3a78e6d4")
+	)
+	(label "KEY_AS1"
+		(at 228.6000 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6bb13aa4-f1f1-4b32-89e4-af796fd32f6b")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 243.8400 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69df5062-c2c3-4807-8ebe-d2065549c98f")
+		(property "Reference" "D6" (at 243.8400 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 243.8400 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 243.8400 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 243.8400 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ec6ff17c-d12b-415a-8b6c-572315626616"))
+		(pin "2" (uuid "9d5bf952-d4b4-4515-b2fc-cc7b4877ae63"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D6") (unit 1))))
+	)
+	(label "KEY_AS1"
+		(at 247.6500 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "1116c345-a983-4dca-81e3-41b453a33c53")
+	)
+	(label "MAT_C0"
+		(at 240.0300 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "b0bb22a1-b577-46f1-ac15-ba522d247d42")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 267.9700 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9b04caf-4a38-4eb4-a3a5-11785256486b")
+		(property "Reference" "SW8" (at 267.9700 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_B1" (at 267.9700 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 267.9700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "298caf1d-82c1-4d6e-bd8c-08303183d776"))
+		(pin "2" (uuid "b9c8228b-ca63-404e-9fe4-96b45e74a0ab"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW8") (unit 1))))
+	)
+	(label "MAT_R1"
+		(at 262.8900 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "2ecf2336-9bfc-47ef-bb00-4c774976f78b")
+	)
+	(label "KEY_B1"
+		(at 273.0500 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "d56b5ac3-ae00-4d44-bb19-8ece10ea1603")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 288.2900 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c3ae7ac-3ade-4c85-af39-4806154761da")
+		(property "Reference" "D7" (at 288.2900 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 288.2900 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 288.2900 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.2900 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6df5930f-cc88-44fc-868e-35639c8434ce"))
+		(pin "2" (uuid "3a3157b2-a260-4ffc-8a41-547d09134135"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D7") (unit 1))))
+	)
+	(label "KEY_B1"
+		(at 292.1000 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f793f487-9d1e-4112-9071-eafb729caa17")
+	)
+	(label "MAT_C1"
+		(at 284.4800 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "46de3f59-f2c0-4a88-92f4-d230ef6df354")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 312.4200 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ad613d1d-22aa-45cd-a0e3-17c2ce97455c")
+		(property "Reference" "SW9" (at 312.4200 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_C2" (at 312.4200 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 312.4200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 312.4200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "980eecac-853e-4534-8acc-a2e6d96f65b2"))
+		(pin "2" (uuid "8ab3f907-a5ad-448f-9309-b0d7bd00cc9a"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW9") (unit 1))))
+	)
+	(label "MAT_R1"
+		(at 307.3400 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "2e78a24f-6fa6-410e-8c49-0814915d129d")
+	)
+	(label "KEY_C2"
+		(at 317.5000 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "663b834a-b547-4642-846f-c2039c8f87f4")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 331.4700 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bb94281d-e8c5-49e1-b34c-a9313dc1b907")
+		(property "Reference" "D8" (at 331.4700 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 331.4700 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 331.4700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 331.4700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b0f86cab-d258-4509-a0df-3186d19c3358"))
+		(pin "2" (uuid "a521cbbb-a3bb-4b6a-a037-8a9f84b52f63"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D8") (unit 1))))
+	)
+	(label "KEY_C2"
+		(at 335.2800 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "488ff78c-8f25-414e-92a4-867a6bdcc1f7")
+	)
+	(label "MAT_C2"
+		(at 327.6600 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "92f26f31-c7b0-4a9d-896d-4291783cec4d")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 355.6000 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e44f8eef-0b63-4686-a8b7-cc7e23d4d8a7")
+		(property "Reference" "SW10" (at 355.6000 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_C#2" (at 355.6000 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 355.6000 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 355.6000 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e364d0bd-bd6d-40d1-a846-f43e02ea1ca5"))
+		(pin "2" (uuid "c1d3243d-79bf-4e24-b9a6-33086b669b9d"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW10") (unit 1))))
+	)
+	(label "MAT_R1"
+		(at 350.5200 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ef92d577-43ea-44e5-92b7-a08efa700dbd")
+	)
+	(label "KEY_CS2"
+		(at 360.6800 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "0e26d319-7522-48b4-bdce-ad654feff354")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 375.9200 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a9474837-01ba-4af1-bc0f-9439c25de971")
+		(property "Reference" "D9" (at 375.9200 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 375.9200 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 375.9200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 375.9200 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9ee35841-7ea9-4842-9161-39b4038f6d0e"))
+		(pin "2" (uuid "836aef50-4b5e-455c-8fd4-abb8d957b593"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D9") (unit 1))))
+	)
+	(label "KEY_CS2"
+		(at 379.7300 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9d6f624b-aa32-4a97-93d2-8e03e3b3b145")
+	)
+	(label "MAT_C3"
+		(at 372.1100 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "eafded49-5074-4c70-a660-9b525a2deaeb")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 400.0500 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c070b2d9-8300-4deb-8fd5-b39100f4fc1f")
+		(property "Reference" "SW11" (at 400.0500 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_D2" (at 400.0500 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 400.0500 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 400.0500 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "66518234-7eb5-47f2-8f42-8c9d69af0b97"))
+		(pin "2" (uuid "10bcf75f-74c7-4df6-b650-1cbeed7d65bc"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW11") (unit 1))))
+	)
+	(label "MAT_R1"
+		(at 394.9700 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "48bf7d17-3aa1-4183-bb85-1185b38051c4")
+	)
+	(label "KEY_D2"
+		(at 405.1300 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "2de48d58-057c-4c1c-bc47-a4b55e10db12")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 420.3700 104.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e4df696-7d7f-483a-b476-76592d27434e")
+		(property "Reference" "D10" (at 420.3700 100.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 420.3700 107.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 420.3700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 420.3700 104.1400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b2d6952d-a0cb-46ab-8a70-ff665f18a3e0"))
+		(pin "2" (uuid "b8fa010c-6869-43a5-ad2a-816d6b765b47"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D10") (unit 1))))
+	)
+	(label "KEY_D2"
+		(at 424.1800 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "466f6a86-a37a-4fb9-986a-e7ff5f48222f")
+	)
+	(label "MAT_C4"
+		(at 416.5600 104.1400 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ed9215ed-b183-47f4-af9a-06717b638294")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 223.5200 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9efb2924-e983-4864-a6ff-7c6ba4c9cc14")
+		(property "Reference" "SW12" (at 223.5200 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_D#2" (at 223.5200 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 223.5200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 223.5200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4d5e66a1-3e5f-4ae9-a4aa-05a9d835478c"))
+		(pin "2" (uuid "c2def545-04d1-46f6-879c-82e099563639"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW12") (unit 1))))
+	)
+	(label "MAT_R2"
+		(at 218.4400 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "a5e4dc39-5b1f-4e2b-8382-d94596f3fe04")
+	)
+	(label "KEY_DS2"
+		(at 228.6000 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7d182f6e-99f2-4ce8-9393-36bc865006c8")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 243.8400 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db6ecd78-1dab-463b-bf7f-b62d96461a8a")
+		(property "Reference" "D11" (at 243.8400 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 243.8400 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 243.8400 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 243.8400 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d1206970-39a0-4c91-a2e1-9ecd491b4124"))
+		(pin "2" (uuid "56b92ea3-8b60-4763-a9c5-b05cc54e7309"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D11") (unit 1))))
+	)
+	(label "KEY_DS2"
+		(at 247.6500 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "a0ff4e8e-4f4d-48db-9ce1-a87a633f17b3")
+	)
+	(label "MAT_C0"
+		(at 240.0300 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "d57a799f-4174-4ca1-a933-1138dec18a7f")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 267.9700 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc5262fb-fa85-4bfc-8c3d-02a045f9b4ad")
+		(property "Reference" "SW13" (at 267.9700 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_E2" (at 267.9700 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 267.9700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9897b872-8094-41fd-a816-11006bcd54af"))
+		(pin "2" (uuid "b22b4e56-0488-4967-9427-1093208e790f"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW13") (unit 1))))
+	)
+	(label "MAT_R2"
+		(at 262.8900 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "e0c25f51-fdc0-493f-8318-d3537e119326")
+	)
+	(label "KEY_E2"
+		(at 273.0500 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "a3560fd2-190e-4d2e-8a3d-250bd673ebc9")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 288.2900 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "974ec853-c7ed-4505-a4b1-f6eb6c75379e")
+		(property "Reference" "D12" (at 288.2900 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 288.2900 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 288.2900 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.2900 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ac7b72e4-df12-4bdb-8361-ffaca3171c05"))
+		(pin "2" (uuid "c766ff6e-47d5-4785-80ca-8d255c5e863c"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D12") (unit 1))))
+	)
+	(label "KEY_E2"
+		(at 292.1000 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "9b64a089-8a32-4265-944b-42bac4364c53")
+	)
+	(label "MAT_C1"
+		(at 284.4800 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "028ec773-2f9b-4305-9e62-41fc548262ad")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 312.4200 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "49317a17-8912-435e-a8cd-5e461266cc4b")
+		(property "Reference" "SW14" (at 312.4200 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_F2" (at 312.4200 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 312.4200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 312.4200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "659e1869-d3b3-4c89-b8f1-c6693a2065b7"))
+		(pin "2" (uuid "c2818d9b-5343-460e-bd13-fcd51559bd04"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW14") (unit 1))))
+	)
+	(label "MAT_R2"
+		(at 307.3400 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "51f91533-47a6-4b60-b73d-5d4a18ea26fb")
+	)
+	(label "KEY_F2"
+		(at 317.5000 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "fa34c9e8-da1c-4d0f-b83e-ae1f485423d7")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 331.4700 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "29632b27-d115-4232-95ba-88d4edea346b")
+		(property "Reference" "D13" (at 331.4700 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 331.4700 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 331.4700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 331.4700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "42b96651-aea7-4efd-bbb2-e9463192eabf"))
+		(pin "2" (uuid "0a23a9f4-4d31-46a2-b1a5-541027f96566"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D13") (unit 1))))
+	)
+	(label "KEY_F2"
+		(at 335.2800 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "766c0e88-e2f0-49b1-bd4d-4871068f6ba8")
+	)
+	(label "MAT_C2"
+		(at 327.6600 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "79912e20-46bd-4544-ab73-000808df79f2")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 355.6000 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bbf512af-69a0-496a-8db1-a543d5b2f49f")
+		(property "Reference" "SW15" (at 355.6000 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_F#2" (at 355.6000 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 355.6000 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 355.6000 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5de9e579-a691-4135-a78f-8f1e1375776e"))
+		(pin "2" (uuid "9e35f199-38e2-4fe4-9a9c-0ded99070db4"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW15") (unit 1))))
+	)
+	(label "MAT_R2"
+		(at 350.5200 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7b6802e5-0c07-4600-ad93-975bd7388ac9")
+	)
+	(label "KEY_FS2"
+		(at 360.6800 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6a7393c5-82e9-405c-bdb1-d403f3eaa223")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 375.9200 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aeb0404e-145c-40b5-928c-793a60bc6a3a")
+		(property "Reference" "D14" (at 375.9200 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 375.9200 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 375.9200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 375.9200 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "af16e6d3-8468-4be3-873d-084015cce370"))
+		(pin "2" (uuid "97a872de-c6b3-4163-a01c-92e08a292e30"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D14") (unit 1))))
+	)
+	(label "KEY_FS2"
+		(at 379.7300 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8825cddb-e3bd-449d-83c1-f5c668cad623")
+	)
+	(label "MAT_C3"
+		(at 372.1100 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "cf33336a-3494-4752-95c2-b95bf87fbd08")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 400.0500 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2dcda445-1759-4b4a-847d-445597d7d4f3")
+		(property "Reference" "SW16" (at 400.0500 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_G2" (at 400.0500 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 400.0500 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 400.0500 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "56e58210-27a0-48af-b660-dd0d8333b003"))
+		(pin "2" (uuid "daf87edd-9052-42c1-89b1-fc1c58c16846"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW16") (unit 1))))
+	)
+	(label "MAT_R2"
+		(at 394.9700 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "3603e25f-2e13-4628-a0bb-3a6d9f1d6474")
+	)
+	(label "KEY_G2"
+		(at 405.1300 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "ffcfa2aa-e0ca-4a49-8455-df6732ac8f23")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 420.3700 139.7000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "074695e7-7ec2-44ec-898e-4c58da2c553d")
+		(property "Reference" "D15" (at 420.3700 135.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 420.3700 143.5100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 420.3700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 420.3700 139.7000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d349d751-dd6c-4e9e-940f-b6301de7370d"))
+		(pin "2" (uuid "d5581265-40fa-45b2-be5e-f0bb0d2daa95"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D15") (unit 1))))
+	)
+	(label "KEY_G2"
+		(at 424.1800 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "6c544a11-ef0d-44e1-bf9f-0d35db6f72dc")
+	)
+	(label "MAT_C4"
+		(at 416.5600 139.7000 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "476e4218-b6d4-4ac5-b764-164fcb3c194c")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 223.5200 176.5300 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "55e637f9-3f3d-464a-bbaf-c8eed5ed52c7")
+		(property "Reference" "SW17" (at 223.5200 172.7200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_START_STOP" (at 223.5200 180.3400 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 223.5200 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 223.5200 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "42cbb8ec-a46f-4ba1-a3e6-18204b26fc63"))
+		(pin "2" (uuid "d0a63ac6-6673-41f1-863a-0a302fcb22ce"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW17") (unit 1))))
+	)
+	(label "MAT_R3"
+		(at 218.4400 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "8efcaab5-f1aa-4778-852c-e7c76d216636")
+	)
+	(label "KEY_START_STOP"
+		(at 228.6000 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "d86f3f59-79bd-41fe-98a4-d79669eb3a50")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 243.8400 176.5300 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8730e89-8bad-4eb8-b41f-a833e6890708")
+		(property "Reference" "D16" (at 243.8400 172.7200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 243.8400 180.3400 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 243.8400 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 243.8400 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7c512c29-3073-4618-8cc8-b1ed12edbf38"))
+		(pin "2" (uuid "f7fdb65f-f9ed-49ad-a60f-4a584e65886e"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D16") (unit 1))))
+	)
+	(label "KEY_START_STOP"
+		(at 247.6500 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "34372775-a821-40ee-b3cb-6109ad6fbd93")
+	)
+	(label "MAT_C0"
+		(at 240.0300 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7df21d96-61a1-4085-ad45-be0d2ecee49e")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 267.9700 176.5300 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f7417199-a331-4146-90c7-d31ba41263dd")
+		(property "Reference" "SW18" (at 267.9700 172.7200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "KEY_SYNCHRO_FILL" (at 267.9700 180.3400 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 267.9700 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e13321fb-d206-41fd-8af4-4acb2f978a25"))
+		(pin "2" (uuid "b7f2cb2b-1a52-44fe-99e2-d67037f4971e"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "SW18") (unit 1))))
+	)
+	(label "MAT_R3"
+		(at 262.8900 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "959f7c8e-0487-459d-ae95-ca6eb5a0890a")
+	)
+	(label "KEY_SYNCHRO_FILL"
+		(at 273.0500 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "3fc0c8b4-bde9-4641-9e36-aabf09a24c45")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 288.2900 176.5300 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "76544d7e-521b-4a7d-9ab4-7c800f09b5b0")
+		(property "Reference" "D17" (at 288.2900 172.7200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N4148W" (at 288.2900 180.3400 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 288.2900 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.2900 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "536a9e91-d99a-4ce5-9b21-31f8667afebf"))
+		(pin "2" (uuid "4bb8c08e-8121-42d5-8419-eb5e2be637a9"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D17") (unit 1))))
+	)
+	(label "KEY_SYNCHRO_FILL"
+		(at 292.1000 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "f029b32d-001c-484e-930e-bc17777224d1")
+	)
+	(label "MAT_C1"
+		(at 284.4800 176.5300 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "7a410225-e712-42e1-bf82-12de412cf3fc")
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 156.2100 121.9200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "be415a54-d33e-4743-a38c-94408da6a6b1")
+		(property "Reference" "D18" (at 156.2100 118.1100 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED_Red_3mm" (at 156.2100 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_THT:LED_D3.0mm" (at 156.2100 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 156.2100 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "97cff9d9-7444-436d-9a90-10a2f4d739a4"))
+		(pin "2" (uuid "a40ddda6-74aa-4811-b590-1798e832a758"))
+		(instances (project "MT40_UI_Panel" (path "/" (reference "D18") (unit 1))))
+	)
+	(label "BEAT_LED_CONN"
+		(at 160.0200 121.9200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "c3e444f3-38a1-4d18-9637-77d6d50c9082")
+	)
+	(label "DGND"
+		(at 152.4000 121.9200 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)))
+		(uuid "0cbdd92d-0c2a-463e-a441-2d0355486466")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 24.1300 212.0900 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "917cacc8-961e-4dcc-9331-91cee52b3f5d")
+		(property "Reference" "H1" (at 24.1300 208.2800 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3_3.2mm" (at 24.1300 215.9000 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 24.1300 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 24.1300 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+
+		(instances (project "MT40_UI_Panel" (path "/" (reference "H1") (unit 1))))
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 44.4500 212.0900 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d65ce5b9-82ee-427b-82e2-bf183482ff6f")
+		(property "Reference" "H2" (at 44.4500 208.2800 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3_3.2mm" (at 44.4500 215.9000 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 44.4500 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 44.4500 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+
+		(instances (project "MT40_UI_Panel" (path "/" (reference "H2") (unit 1))))
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 63.5000 212.0900 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "02c33469-4952-4b64-8b90-be6eeaebb83e")
+		(property "Reference" "H3" (at 63.5000 208.2800 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3_3.2mm" (at 63.5000 215.9000 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 63.5000 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5000 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+
+		(instances (project "MT40_UI_Panel" (path "/" (reference "H3") (unit 1))))
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 83.8200 212.0900 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "324a8bdd-341c-480c-8275-7bfdc2b9ad6d")
+		(property "Reference" "H4" (at 83.8200 208.2800 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3_3.2mm" (at 83.8200 215.9000 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 83.8200 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 83.8200 212.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+
+		(instances (project "MT40_UI_Panel" (path "/" (reference "H4") (unit 1))))
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

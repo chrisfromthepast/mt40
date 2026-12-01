@@ -1,0 +1,97 @@
+* MT40 Rev 1 Baseboard Analog Audio Stage (KiCad 10 ngspice)
+* Verifies: D1 (AC-coupled U1B @ 0/50/100% RHYTHM VOL, NJM4556A V_REF bias), D7 (220uF+15R+10k HP, 1.0uF PAM8302A), signed polarity.
+
+.subckt OPAMP_TL072 inp inm vcc vee out
+G1 0 n1 inp inm 1e-3
+R1 n1 0 100Meg
+C1 n1 0 53p
+Ebuf n2 0 n1 0 1.0
+Bhi vlim_hi 0 V = v(vcc) - 1.5
+Blo vlim_lo 0 V = v(vee) + 1.5
+Dhi n2 vlim_hi D_CLAMP
+Dlo vlim_lo n2 D_CLAMP
+Rout n2 out 50
+.ends OPAMP_TL072
+
+.subckt OPAMP_NJM4556A inp inm vcc vee out
+G1 0 n1 inp inm 2e-3
+R1 n1 0 100Meg
+C1 n1 0 40p
+Ebuf n2 0 n1 0 1.0
+Bhi vlim_hi 0 V = v(vcc) - 1.5
+Blo vlim_lo 0 V = v(vee) + 1.8
+Dhi n2 vlim_hi D_CLAMP
+Dlo vlim_lo n2 D_CLAMP
+Rout n2 out 10
+.ends OPAMP_NJM4556A
+
+.model D_CLAMP D(Is=1e-12 N=0.1 Rs=0.1)
+
+* Rails
+V12 ana_12v 0 DC 12.0
+V5 dig_5v 0 DC 5.0
+
+* VREF Generator (+6.00V via U1A + C_VREF 10uF + 100nF)
+R_vref_top ana_12v vref_div 10k
+R_vref_bot vref_div 0 10k
+C_vref vref_div 0 10u
+C_vref_hf vref_div 0 100n
+XU1A vref_div vref ana_12v 0 vref OPAMP_TL072
+R_vref_load vref 0 10Meg
+
+* Simulated Voice Card Rev 1 outputs (0V DC, 55 Hz Bass 2.35Vpp, 120 Hz Drum 3.35Vpp)
+V_bass bass_out 0 SIN(0 1.175 55 0 0)
+R_bass_src bass_out 0 100k
+V_drum drum_out 0 SIN(0 1.675 120 0 0)
+R_drum_src drum_out 0 100k
+
+* RHYTHM VOL Pot (10kA) — default 50%; swept via alter in script (0%, 50%, 100%)
+R_rvol_top drum_out rvol_wiper 5k
+R_rvol_bot rvol_wiper 0 5k
+
+* D1: AC-coupled inputs into U1B Inverting Summer (+6V V_REF)
+C_bass_in bass_sum_r bass_out 10u
+R_sum_bass bass_sum_r u1b_inv 10k
+
+C_drum_in drum_sum_r rvol_wiper 10u
+R_sum_drum drum_sum_r u1b_inv 10k
+
+R_sum_fb u1b_out u1b_inv 10k
+XU1B vref u1b_inv ana_12v 0 u1b_out OPAMP_TL072
+
+* Post-mixer coupling + MASTER VOL (set at 100% for worst-case headroom test)
+C_sum_out u1b_out mvol_top 10u
+R_mvol_bleed mvol_top 0 100k
+R_mvol_top mvol_top v_sum 1
+R_mvol_bot v_sum 0 10k
+
+* 1/4" Line Out
+R_line_ser v_sum line_out 1k
+R_line_pd line_out 0 100k
+
+* NJM4556A Dual-Mono Headphone Amp (D1 AC-coupled + V_REF biased, D7 220uF + 15R + 10k bleed into 32R)
+C_hp_in hp_in_bias v_sum 10u
+R_hp_bias hp_in_bias vref 100k
+
+XU2A hp_in_bias hp_l_out ana_12v 0 hp_l_out OPAMP_NJM4556A
+C_hp_l hp_l_out hp_l_cap 220u
+R_hp_l_ser hp_l_cap hp_l_jack 15
+R_hp_l_bleed hp_l_jack 0 10k
+R_hp_l_load hp_l_jack 0 32
+
+XU2B hp_in_bias hp_r_out ana_12v 0 hp_r_out OPAMP_NJM4556A
+C_hp_r hp_r_out hp_r_cap 220u
+R_hp_r_ser hp_r_cap hp_r_jack 15
+R_hp_r_bleed hp_r_jack 0 10k
+R_hp_r_load hp_r_jack 0 32
+
+* PAM8302A Input Filter + Attenuator (D7: 1.0uF X7R into 10k internal RI -> >9.4 Hz)
+R_spk_top v_sum spk_div 22k
+R_spk_bot spk_div 0 10k
+C_pam_inp spk_div pam_inp 1.0u
+C_pam_inm 0 pam_inm 1.0u
+V_pam_cm pam_cm 0 DC 2.5
+R_pam_ri_p pam_inp pam_cm 10k
+R_pam_ri_m pam_inm pam_cm 10k
+
+.end

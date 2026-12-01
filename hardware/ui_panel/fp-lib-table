@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MT40")(type "KiCad")(uri "${KIPRJMOD}/../libraries/MT40.pretty")(options "")(descr "Project-local PDF-verified MT40 footprints"))
+)
