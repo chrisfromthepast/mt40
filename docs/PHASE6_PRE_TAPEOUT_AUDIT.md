@@ -1,19 +1,19 @@
 # Seadubs MT-40 Desktop Synth — Phase 6 Hostile Pre-Tapeout Audit
 
-**Audit Date:** 2026-12-01 | **Verdict:** **CONDITIONAL GO — SCHEMATICS & BOM UPGRADED (Awaiting User `F8` Forward-Annotation -> Re-Route & Final Gerber Zip)**
+**Audit Date:** 2026-12-01 | **Verdict:** **GO FOR PROTOTYPE TAPE-OUT** *(All 3 boards post-`F8` routed with `0` DRC errors & `0` unconnected items; pending final visual JLCPCB 3D CPL preview check at order time)*
 
-This report executes all 6 verification gates from [pcb-pre-tapeout-audit](file:///C:/Users/Chris%20Williams/.gemini/config/skills/pcb-pre-tapeout-audit/SKILL.md) and [AGENTS.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/AGENTS.md) directly against the **KiCad 10 schematics & routed PCBs**, **exported schematic SPICE netlists**, **local manufacturer PDFs** under [docs/datasheets/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets), and **exported CPL CSVs** under [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit). Hands-on user verification & `F8` checklist: [USER_PREFAB_CHECKLIST.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/USER_PREFAB_CHECKLIST.md). Reproducible scripts: [run_phase6_pre_tapeout_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_phase6_pre_tapeout_audit.py) and [run_mt40_ngspice_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_mt40_ngspice_audit.py).
+This report executes all 6 verification gates from [pcb-pre-tapeout-audit](file:///C:/Users/Chris%20Williams/.gemini/config/skills/pcb-pre-tapeout-audit/SKILL.md) and [AGENTS.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/AGENTS.md) directly against the **final post-`F8` routed KiCad 10 PCBs**, **exported schematic SPICE netlists**, **local manufacturer PDFs** under [docs/datasheets/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets), and **exported CPL CSVs** under [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit). Hands-on user verification & bring-up checklist: [USER_PREFAB_CHECKLIST.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/USER_PREFAB_CHECKLIST.md). Reproducible scripts: [run_phase6_pre_tapeout_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_phase6_pre_tapeout_audit.py) and [run_mt40_ngspice_audit.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/scripts/run_mt40_ngspice_audit.py).
 
 ---
 
 ## Executive Sign-Off & Action Items
 
-| Severity | Item | Resolution / Engineering Impact | Remaining Action Before Order |
+| Severity | Item | Resolution / Engineering Impact | Order / Assembly Action |
 | :---: | :--- | :--- | :--- |
 | **Approved** | **Baseboard `U11` (`NJM4556AD`)** | **User-Approved (`DIP-8`, `~1,400+` DigiKey stock)** despite `NRND` status; `0` electrical/thermal blockers (`191.6 mW` vs `700 mW` limit). | Order `NJM4556AD` directly in DigiKey cart. |
-| **Upgraded** | **`+15 V` Rail All `50 V` & `>= 3×` X7R MLCCs** | Split Baseboard `C7` (`22 µF 25 V`) into parallel **`C7 + C36` (`10 µF 50 V X7R 1210` `CC1210KKX7R9BB106`, `3.33×`)**; upgraded `C8` to **`UWT1H101MNL1GS` (`100 µF 50 V 8×10mm`, `3.33×`)**; upgraded `C16, C32, C33, C35` to **`C0805C105K5RACTU` (`1.0 µF 50 V X7R`, `>= 10×`)**. *(All X7R MLCCs `>= 3.05×–3.20×`.)* | Press **`F8`** -> **Save** in `MT40_Baseboard.kicad_pcb` (see [USER_PREFAB_CHECKLIST.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/USER_PREFAB_CHECKLIST.md)), then re-route & re-export Gerbers/CPL. |
-| **Upgraded** | **Voice Card `100% 50 V C0G/NP0` Signal Path (`19` Caps)** | All `19` Voice Card signal-path ceramic caps locked to explicit **`50 V C0G/NP0`** MPNs (`Murata GRM31C5C1H104JA01L` 1206 for `100 nF`, `KEMET C1206C683J5GACTU`/`C1206C473J5GACTU` 1206, `Murata GRM2195C1H103JA01D` `10 nF`, `KEMET C0805C472`/`332`/`222`). Bass VCA coupling uses parallel **`C6 || C29` (`200 nF C0G`)** after `ngspice` caught `-2.55 dB` drop at `100 nF`. Non-signal `C20` (`/HH_ENV`) locked to `C0805C474K5RACTU` (`50 V X7R`). | Press **`F8`** -> **Save** in `MT40_Analog_Voice_Card.kicad_pcb` (`0805 -> 1206` pads + new `C29`), then re-route & re-export Gerbers/CPL. |
-| **Warning** | **JLCPCB Visual CPL Check** | KiCad CAD `0°` rotations differ by `+90° / -90° / 180°` from JLC tape-and-reel `0°` on several polarized parts (`D2 SS34`, `C11/C13/C24/C25/C26/C27/C30/C31`, `U3/U4/U5/U8/U9..U12`). | Visually verify **every** red dot / cathode bar / `+` chamfer in JLCPCB's 3D PCBA preview after final post-`F8` export. |
+| **Complete** | **`+15 V` Rail All `50 V` & `>= 3×` X7R MLCCs** | Split Baseboard `C7` (`22 µF 25 V`) into side-by-side **`C7 + C36` (`10 µF 50 V X7R 1210` `CC1210KKX7R9BB106`, `3.33×`)** on `In1.Cu /DGND`; upgraded `C8` to **`UWT1H101MNL1GS` (`100 µF 50 V 8×10mm`, `3.33×`)** on `/AGND`; upgraded `C16, C32, C33, C35` to **`C0805C105K5RACTU` (`1.0 µF 50 V X7R`, `>= 10×`)**. *(All `46` MLCCs `>= 3.05×–3.20×`.)* | **Done:** `F8` synced, placed (`0` overlaps), re-routed (`0` DRC errors), CPL updated. |
+| **Complete** | **Voice Card `100% 50 V C0G/NP0` Signal Path (`19` Caps)** | All `19` Voice Card signal-path ceramic caps locked to explicit **`50 V C0G/NP0`** MPNs (`Murata GRM31C5C1H104JA01L` 1206 for `100 nF`, `KEMET C1206C683J5GACTU`/`C1206C473J5GACTU` 1206, `Murata GRM2195C1H103JA01D` `10 nF`, `KEMET C0805C472`/`332`/`222`). Bass VCA coupling uses parallel **`C6 || C29` (`200 nF C0G`)**. Non-signal `C20` (`/HH_ENV`) locked to `C0805C474K5RACTU` (`50 V X7R`). | **Done:** `F8` synced, `C29` placed beside `C6` (`0` overlaps), re-routed (`0` DRC errors), CPL updated. |
+| **Check at Order** | **JLCPCB Visual CPL Check** | KiCad CAD `0°` rotations differ by `+90° / -90° / 180°` from JLC tape-and-reel `0°` on several polarized parts (`D2 SS34`, `C8/C11/C13/C24..C31`, `U3/U4/U5/U8/U9..U12`). | Visually verify **every** red dot / cathode bar / `+` chamfer in JLCPCB's 3D PCBA preview when uploading final Gerbers + BOM + CPL. |
 
 ---
 
@@ -47,7 +47,7 @@ Automated verification against all `14` ICs (`133` checked pins), `9` `MMBT3904`
 
 ## Gate 2: Signed Polarity (`V(Pad 1) - V(Pad 2)`) & Capacitor Derating Audit
 
-All `19` SMD aluminum electrolytics, `25` diodes/LEDs, and `44` MLCCs were extracted directly from the routed `.kicad_pcb` files and verified against real DC operating points.
+All `19` SMD aluminum electrolytics, `25` diodes/LEDs, and `46` MLCCs were extracted directly from the post-`F8` routed `.kicad_pcb` files and verified against real DC operating points.
 
 ### 2.1 Aluminum Electrolytic Capacitors (`19/19 PASS`, Min Margin `2.92×`)
 
@@ -106,8 +106,8 @@ Netlists were exported directly via `kicad-cli.exe sch export netlist --format s
 ## Gate 4: Isolation, DRC, Power & Thermal Budget
 
 - **Routed KiCad DRC (`kicad-cli pcb drc --refill-zones`):**
-  - **Baseboard:** `0` errors, `0` unconnected (`131` cosmetic/library warnings).
-  - **Voice Card:** `0` errors, `0` unconnected (`19` silk overlap warnings).
+  - **Baseboard:** `0` errors, `0` unconnected (`132` cosmetic/library warnings: `silk_edge_clearance: 21, lib_footprint_mismatch: 1 [U8 ESP32-S3-WROOM-1], silk_overlap: 64, silk_over_copper: 46`).
+  - **Voice Card:** `0` errors, `0` unconnected (`22` silkscreen warnings: `silk_overlap: 20, silk_over_copper: 2`).
   - **UI Panel:** `0` errors, `0` unconnected (`6` silk-over-copper warnings), `0.0000 mm` DXF parity.
 - **Isolation Verified Directly on Routed PCBs:**
   - Baseboard `In1.Cu` splits `DGND` and `AGND` across a `1.0 mm` moat bridged solely at `R1` (`0 Ω` star tie) and steps around `U12` (`PAM8302A`); 4-layer keepout clears `U8`'s antenna (`x = 0..6.5 mm, y = 32..52 mm`).
@@ -122,7 +122,7 @@ Netlists were exported directly via `kicad-cli.exe sch export netlist --format s
 
 ## Gate 5: Exported Pick-and-Place (`CPL`) Orientation & Live BOM Audit
 
-Exported files in [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit): [MT40_Baseboard_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Baseboard_cpl_front.csv) (`106` rows), [MT40_Voice_Card_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Voice_Card_cpl_front.csv) (`95` rows), [MT40_UI_Panel_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_front.csv) (`26` THT/Mech rows), [MT40_UI_Panel_cpl_back.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_back.csv) (`27` rows; `17` SMD diodes + `6` SMD `0805` + `4` THT headers).
+Exported files in [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit): [MT40_Baseboard_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Baseboard_cpl_front.csv) (`107` rows), [MT40_Voice_Card_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Voice_Card_cpl_front.csv) (`96` rows), [MT40_UI_Panel_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_front.csv) (`26` THT/Mech rows), [MT40_UI_Panel_cpl_back.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_back.csv) (`27` rows; `17` SMD diodes + `6` SMD `0805` + `4` THT headers).
 
 ### 5.1 Critical Multi-Pin / Polarized SMD CPL Rotations (KiCad Raw Export Angles)
 

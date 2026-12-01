@@ -4,21 +4,14 @@ Use this hands-on checklist to inspect every board visually in **KiCad 10 (`Pcbn
 
 ---
 
-## 1. Quick KiCad `F8` Forward-Annotation (2 Minutes — Unlocks Final Re-Route & Gerber Zip)
+## 1. KiCad `F8` Forward-Annotation (Completed — All 3 PCBs Re-Routed at `0` DRC Errors)
 
-The **schematics and BOM are now 100% upgraded** per your sign-off (`NJM4556AD` kept, all X7R MLCCs `>= 3×` rated, `+15 V` rail all `50 V`, and `100%` of Voice Card signal-path ceramic capacitors `50 V C0G/NP0`). Per repo rules ([AGENTS.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/AGENTS.md)), scripts never patch `.kicad_pcb` footprints or nets behind KiCad's back — push those updates from Schematic -> PCB in KiCad (`F8`):
+The **schematics, BOM, and routed PCBs are now 100% synced & DRC-clean** per your sign-off (`NJM4556AD` kept, all X7R MLCCs `>= 3×` rated, `+15 V` rail all `50 V`, and `100%` of Voice Card signal-path ceramic capacitors `50 V C0G/NP0`):
 
-- [ ] **UI Panel ([MT40_UI_Panel.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/ui_panel/MT40_UI_Panel.kicad_pcb)):** **No `F8` needed** — zero schematic/footprint changes.
-- [ ] **Analog Voice Card ([MT40_Analog_Voice_Card.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/voice_card/MT40_Analog_Voice_Card.kicad_pcb)):** Open PCB -> press **`F8`** (*Update PCB from Schematic*) -> click **Update PCB** -> **Save (`Ctrl+S`)**.
-  - *Expected `F8` diff:*
-    - `C6, C13, C14, C16, C21, C25`: footprint updates from `C_0805_2012Metric` -> `C_1206_3216Metric` (`100nF 50V C0G`); `C6` value `470n` -> `100n`.
-    - **New `C29` added:** `100n` `C_1206_3216Metric` in parallel with `C6` (`/Q1_C <-> /LPF_IN`, making `200 nF C0G` Bass VCA coupling). Just drop `C29` beside `C6` and save — I will fine-place & re-route cleanly.
-- [ ] **Baseboard ([MT40_Baseboard.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/baseboard/MT40_Baseboard.kicad_pcb)):** Open PCB -> press **`F8`** -> click **Update PCB** -> **Save (`Ctrl+S`)**.
-  - *Expected `F8` diff:*
-    - `C7`: value `22uF` -> `10uF` (`C_1210_3225Metric`, `50V X7R`).
-    - **New `C36` added:** `10uF` `C_1210_3225Metric` (`50V X7R`) in parallel with `C7` (`/+15V_RAW <-> /DGND`). Drop near `C7` / `D2` (`MT3608` boost output) and save.
-    - `C8`: footprint updates from `CP_Elec_6.3x7.7` -> `CP_Elec_8x10` (`100uF 50V`).
-- [ ] **Reply `"F8 saved"`** once saved so we re-run placement/routing, refill zones (`0` DRC errors), and export the final post-`F8` Gerber, BOM, and CPL fabrication zips.
+- [x] **UI Panel ([MT40_UI_Panel.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/ui_panel/MT40_UI_Panel.kicad_pcb)):** Already locked (`0` DRC errors, `0` unconnected).
+- [x] **Analog Voice Card ([MT40_Analog_Voice_Card.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/voice_card/MT40_Analog_Voice_Card.kicad_pcb)):** `F8` applied, `C29` placed beside `C6` (`-90°`), re-routed (`0` DRC errors, `0` unconnected, `96` CPL rows).
+- [x] **Baseboard ([MT40_Baseboard.kicad_pcb](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/baseboard/MT40_Baseboard.kicad_pcb)):** `F8` applied, `C36 + C7` placed side-by-side beneath `U4` (`In1.Cu /DGND`), `C8` (`CP_Elec_8x10`) repositioned over `/AGND`, re-routed (`0` DRC errors, `0` unconnected, `107` CPL rows).
+- [x] **All 3 boards verified post-`F8`!** *(Ready whenever you want final Gerber/Drill/BOM/CPL zip packs exported.)*
 
 ---
 
