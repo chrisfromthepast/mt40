@@ -1,0 +1,60 @@
+(footprint "Potentiometer_Bourns_PTV09A-4_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bourns PTV09A-4 Vertical-Shaft Bushingless 9mm Potentiometer (PTV09A-4015F-A103 / B103). Verified 1:1 against docs/datasheets/Bourns_PTV09.pdf pp. 1-2.")
+	(tags "potentiometer Bourns PTV09A-4 PTV09A-4015F vertical 9mm")
+	(property "Reference" "RV**"
+		(at 0 -14.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PTV09A-4015F"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "docs/datasheets/Bourns_PTV09.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_text user "${REFERENCE}"
+		(at 0 -7 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_rect (start -5.0 -12.5) (end 5.0 -1.5) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_circle (center 0 -7.0) (end 3.0 -7.0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_rect (start -5.15 -12.65) (end 5.15 -1.35) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+	(fp_rect (start -7.0 -13.2) (end 7.0 1.6) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+	(pad "1" thru_hole rect (at -2.5 0) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "2" thru_hole circle (at 0 0) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "3" thru_hole circle (at 2.5 0) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "MP" thru_hole oval (at -5.3 -7.0) (size 2.8 3.2) (drill oval 1.8 2.2) (layers "*.Cu" "*.Mask"))
+	(pad "MP" thru_hole oval (at 5.3 -7.0) (size 2.8 3.2) (drill oval 1.8 2.2) (layers "*.Cu" "*.Mask"))
+	(embedded_fonts no)
+)

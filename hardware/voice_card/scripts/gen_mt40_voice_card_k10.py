@@ -325,10 +325,19 @@ def place_c(
     polarized: bool = False,
     spice_val: str | None = None,
     exclude_sim: str = "no",
+    fp: str | None = None,
 ) -> str:
     ref = next_ref("C")
     lib_id = "Device:C_Polarized" if polarized else "Device:C"
-    fp = "Capacitor_SMD:CP_Elec_5x5.4" if polarized else "Capacitor_SMD:C_0805_2012Metric"
+    if fp is None:
+        if polarized:
+            # Nichicon UWT: 10u/25V (35V UWT1V100MCL1GB) = Ø5x5.4mm; 1u/25V (50V UWT1H010MCL1GB) & 2.2u/25V (50V UWT1H2R2MCL1GB) = Ø4x5.4mm
+            if val.startswith("10u"):
+                fp = "Capacitor_SMD:CP_Elec_5x5.4"
+            else:
+                fp = "Capacitor_SMD:CP_Elec_4x5.4"
+        else:
+            fp = "Capacitor_SMD:C_0805_2012Metric"
     extra = None
     if spice_val:
         extra = {"Sim.Device": "C", "Sim.Params": f"c={spice_val}"}
@@ -556,8 +565,8 @@ place_c("Bass VCA AC coupling", "470n", 355.60, 58.42, "Q1_C", "LPF_IN", rot=90)
 place_r("Bass LPF DC bias to VREF (C3 fix)", "100k", 254.00, 109.22, "LPF_IN", "VREF")
 place_r("Bass LPF R1", "10k", 269.24, 96.52, "LPF_IN", "LPF_N1", rot=90)
 place_r("Bass LPF R2", "10k", 289.56, 96.52, "LPF_N1", "LPF_N2", rot=90)
-place_c("Bass LPF C1 (C0G)", "100n", 279.40, 83.82, "LPF_N1", "BASS_FILT", rot=90)
-place_c("Bass LPF C2 (C0G)", "47n", 299.72, 109.22, "LPF_N2", "VREF")
+place_c("Bass LPF C1 (C0G)", "100n", 279.40, 83.82, "LPF_N1", "BASS_FILT", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
+place_c("Bass LPF C2 (C0G)", "47n", 299.72, 109.22, "LPF_N2", "VREF", fp="Capacitor_SMD:C_1206_3216Metric")
 place_opamp("Bass Sallen-Key LPF", 2, 325.12, 99.06, "LPF_N2", "BASS_FILT", "BASS_FILT")
 place_c("Bass out DC block (+ to BASS_FILT)", "10u/25V", 350.52, 99.06, "BASS_FILT", "BASS_AC", rot=90, polarized=True)
 place_r("Bass out series R", "1k", 368.30, 99.06, "BASS_AC", "BASS_OUT", rot=90)
@@ -567,8 +576,8 @@ place_r("Bass out DC bleed", "100k", 383.54, 109.22, "BASS_OUT", "AGND")
 add_text("4. BRIDGED-T KICK RESONATOR (~59.2 Hz via 68nF C0G, U1C)", 20.32, 114.30)
 place_c("Kick trig diff cap", "10n", 33.02, 134.62, "TRIG_KICK", "K_IN", rot=90)
 place_r("Kick trig series R", "10k", 50.80, 134.62, "K_IN", "K_SUM", rot=90)
-place_c("Kick tank C1 (C0G, M1 fix)", "68n", 71.12, 127.00, "K_SUM", "K_MID", rot=90)
-place_c("Kick tank C2 (C0G, M1 fix)", "68n", 91.44, 127.00, "K_MID", "KICK_OUT", rot=90)
+place_c("Kick tank C1 (C0G, M1 fix)", "68n", 71.12, 127.00, "K_SUM", "K_MID", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
+place_c("Kick tank C2 (C0G, M1 fix)", "68n", 91.44, 127.00, "K_MID", "KICK_OUT", rot=90, fp="Capacitor_SMD:C_1206_3216Metric")
 place_r("Kick tank R_T", "3.3k", 81.28, 142.24, "K_MID", "VREF")
 place_r("Kick tank R_F", "470k", 81.28, 116.84, "K_SUM", "KICK_OUT", rot=90)
 place_opamp("Bridged-T Kick Resonator", 3, 116.84, 134.62, "VREF", "K_SUM", "KICK_OUT")

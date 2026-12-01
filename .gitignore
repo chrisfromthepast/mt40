@@ -29,3 +29,10 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+!docs/MT40_Consolidated_BOM.csv
+!docs/cpl_audit/*.csv
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+*.pyo

@@ -300,7 +300,7 @@ def place_r(role: str, val: str, x: float, y: float, net1: str, net2: str, rot: 
 
 def place_pot(role: str, val: str, x: float, y: float, net1: str, net2: str, net3: str) -> str:
     ref = next_ref("RV")
-    fp = "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
+    fp = "MT40:Potentiometer_Bourns_PTV09A-4_Vertical"
     place_sym("Device:R_Potentiometer", ref, val, x, y, rot=0, pins=["1", "2", "3"], footprint=fp)
     for p, n in [("1", net1), ("2", net2), ("3", net3)]:
         px, py = pin_world_pos("Device:R_Potentiometer", 1, p, x, y, 0)
@@ -327,8 +327,8 @@ place_pwr_flag("+3.3V_DIG", 20.0, 36.0)
 place_pwr_flag("DGND", 36.0, 36.0)
 place_pwr_flag("AGND", 52.0, 36.0)
 
-# --- 1. Baseboard Interconnect Headers (J1..J4 matching Baseboard J6, J7, J8, J13) ---
-add_text("BASEBOARD INTERCONNECT HEADERS (1:1 PARITY WITH BASEBOARD J6, J7, J8, J13)", 16.0, 48.0, 1.8)
+# --- 1. Baseboard Interconnect Headers (J1..J4 matching Baseboard J6, J7, J8, J12) ---
+add_text("BASEBOARD INTERCONNECT HEADERS (1:1 PARITY WITH BASEBOARD J6, J7, J8, J12)", 16.0, 48.0, 1.8)
 
 j1_ref = next_ref("J")
 place_sym("Connector_Generic:Conn_01x04", j1_ref, "UI_TEMPO_LED", 36.0, 68.0, pins=["1", "2", "3", "4"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
@@ -348,13 +348,13 @@ bom_records.append((j3_ref, "UI Header 1x08 (to Baseboard J8)", "Connector_PinHe
 j4_ref = next_ref("J")
 place_sym("Connector_Generic:Conn_01x05", j4_ref, "UI_ANALOG_VOLS", 184.0, 68.0, pins=["1", "2", "3", "4", "5"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
 wire_pins("Connector_Generic:Conn_01x05", 1, 184.0, 68.0, {"1": "DRUM_OUT", "2": "RVOL_WIPER", "3": "AGND", "4": "MVOL_TOP", "5": "V_SUM"})
-bom_records.append((j4_ref, "UI Header 1x05 (to Baseboard J13)", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", "Shielded Analog Volumes Header", "1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM"))
+bom_records.append((j4_ref, "UI Header 1x05 (to Baseboard J12)", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", "Shielded Analog Volumes Header", "1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM"))
 
-# --- 2. Co-Planar Knobs & Beat LED ---
+# --- 2. Co-Planar Knobs & Beat LED (Bourns PTV09A-4 taper: 1=CCW, 2=Wiper, 3=CW) ---
 add_text("CO-PLANAR POTS & BEAT LED (UNIFORM Z-HEIGHT)", 16.0, 102.0, 1.8)
-place_pot("Rhythm Volume Pot (Panel)", "10kA", 36.0, 122.0, "DRUM_OUT", "RVOL_WIPER", "AGND")
-place_pot("Master Volume Pot (Panel)", "10kA", 76.0, 122.0, "MVOL_TOP", "V_SUM", "AGND")
-place_pot("Tempo Pot (Panel)", "10kB", 116.0, 122.0, "+3.3V_DIG", "ADC_TEMPO", "DGND")
+place_pot("Rhythm Volume Pot (Panel)", "10kA", 36.0, 122.0, "AGND", "RVOL_WIPER", "DRUM_OUT")
+place_pot("Master Volume Pot (Panel)", "10kA", 76.0, 122.0, "AGND", "V_SUM", "MVOL_TOP")
+place_pot("Tempo Pot (Panel)", "10kB", 116.0, 122.0, "DGND", "ADC_TEMPO", "+3.3V_DIG")
 
 # LED D1 (placed before matrix diodes -> track RefDes cleanly; we'll place matrix first or name LED explicitly as D18?
 # Wait: sequential D1..D17 for matrix and D18 for Beat LED keeps RefDes intuitive!)
@@ -414,9 +414,9 @@ for idx, (key_name, row_net, col_net) in enumerate(MATRIX_KEYS):
     ky = 68.0 + row_slot * 36.0
     sw_ref = next_ref("SW")
     node_net = f"KEY_{key_name}".replace("#", "S")
-    place_sym("Switch:SW_Push", sw_ref, f"KEY_{key_name}", kx, ky, pins=["1", "2"], footprint="Button_Switch_THT:SW_PUSH_6mm")
+    place_sym("Switch:SW_Push", sw_ref, f"B3F-4050 ({key_name})", kx, ky, pins=["1", "2"], footprint="Button_Switch_THT:SW_SPST_Omron_B3F-40xx")
     wire_pins("Switch:SW_Push", 1, kx, ky, {"1": row_net, "2": node_net})
-    bom_records.append((sw_ref, f"SW_Push ({key_name})", "Button_Switch_THT:SW_PUSH_6mm", f"Matrix Key {key_name}", f"1={row_net}, 2={node_net}"))
+    bom_records.append((sw_ref, f"Omron B3F-4050 ({key_name})", "Button_Switch_THT:SW_SPST_Omron_B3F-40xx", f"Matrix Key {key_name}", f"1={row_net}, 2={node_net}"))
 
     d_ref = next_ref("D")
     dx, dy = kx + 20.0, ky

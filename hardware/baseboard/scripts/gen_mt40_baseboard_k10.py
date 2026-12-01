@@ -125,8 +125,10 @@ def _parse_pins(sexp: str) -> dict[int, dict[str, tuple[float, float]]]:
     return pin_coords
 
 
-def load_vetted_symbol(lib_name: str, sym_name: str) -> tuple[str, dict[int, dict[str, tuple[float, float]]]]:
-    lib_file = KICAD_SYM_DIR / f"{lib_name}.kicad_sym"
+def load_vetted_symbol(
+    lib_name: str, sym_name: str, sym_dir: pathlib.Path = KICAD_SYM_DIR
+) -> tuple[str, dict[int, dict[str, tuple[float, float]]]]:
+    lib_file = sym_dir / f"{lib_name}.kicad_sym"
     raw = _extract_raw_symbol(lib_file, sym_name)
     m_ext = re.search(r'\(extends\s+"([^"]+)"\)', raw)
 
@@ -225,7 +227,7 @@ VETTED_SPECS = [
     ("Connector", "USB_C_Receptacle_USB2.0_16P"),
     ("Connector", "USB_A"),
     ("Connector_Audio", "AudioJack3"),
-    ("Connector_Audio", "AudioJack2"),
+    ("Connector_Audio", "AudioJack2_Switch"),
     ("Connector_Generic", "Conn_02x08_Odd_Even"),
     ("Connector_Generic", "Conn_01x02"),
     ("Connector_Generic", "Conn_01x04"),
@@ -238,10 +240,16 @@ LIB_DATA: dict[str, tuple[str, dict[int, dict[str, tuple[float, float]]]]] = {}
 for _lib, _sym in VETTED_SPECS:
     LIB_DATA[f"{_lib}:{_sym}"] = load_vetted_symbol(_lib, _sym)
 LIB_DATA["MT40_Local:SY6280AAC"] = (SY6280AAC_SEXP, _parse_pins(SY6280AAC_SEXP))
+LIB_DATA["MT40_Local:AudioJack3_IsolatedSPDT"] = load_vetted_symbol(
+    "MT40_Local", "AudioJack3_IsolatedSPDT", OUT_DIR
+)
 
 LIB_SYMBOLS_BLOCK = (
     "\t(lib_symbols\n\t\t"
-    + "\n\t\t".join([LIB_DATA[f"{l}:{s}"][0] for l, s in VETTED_SPECS] + [SY6280AAC_SEXP])
+    + "\n\t\t".join(
+        [LIB_DATA[f"{l}:{s}"][0] for l, s in VETTED_SPECS]
+        + [SY6280AAC_SEXP, LIB_DATA["MT40_Local:AudioJack3_IsolatedSPDT"][0]]
+    )
     + "\n\t)"
 )
 
@@ -377,7 +385,12 @@ def place_r(role: str, val: str, x: float, y: float, net1: str, net2: str, rot: 
 
 def place_c(role: str, val: str, x: float, y: float, net1: str, net2: str, dielectric: str = "X7R", rot: int = 0) -> str:
     ref = next_ref("C")
-    fp = "Capacitor_SMD:C_0805_2012Metric" if dielectric != "100u" else "Capacitor_SMD:C_1206_3216Metric"
+    if "22uF" in val:
+        fp = "Capacitor_SMD:C_1210_3225Metric"
+    elif dielectric == "100u":
+        fp = "Capacitor_SMD:C_1206_3216Metric"
+    else:
+        fp = "Capacitor_SMD:C_0805_2012Metric"
     place_sym(
         "Device:C",
         ref,
@@ -399,7 +412,12 @@ def place_c(role: str, val: str, x: float, y: float, net1: str, net2: str, diele
 
 def place_c_pol(role: str, val: str, x: float, y: float, pos_net: str, neg_net: str, rot: int = 0) -> str:
     ref = next_ref("C")
-    fp = "Capacitor_SMD:CP_Elec_6.3x5.4"
+    if val == "220uF":
+        fp = "Capacitor_SMD:CP_Elec_8x10"
+    elif val == "100uF":
+        fp = "Capacitor_SMD:CP_Elec_6.3x7.7"
+    else:
+        fp = "Capacitor_SMD:CP_Elec_5x5.4"
     place_sym(
         "Device:C_Polarized",
         ref,
@@ -421,7 +439,7 @@ def place_c_pol(role: str, val: str, x: float, y: float, pos_net: str, neg_net: 
 
 def place_l(role: str, val: str, x: float, y: float, net1: str, net2: str, rot: int = 0) -> str:
     ref = next_ref("L")
-    fp = "Inductor_SMD:L_1210_3225Metric"
+    fp = "Inductor_SMD:L_Sunlord_SWPA6045S"
     place_sym("Device:L", ref, val, x, y, rot=rot, pins=["1", "2"], footprint=fp)
     p1x, p1y = pin_world_pos("Device:L", 1, "1", x, y, rot)
     p2x, p2y = pin_world_pos("Device:L", 1, "2", x, y, rot)
@@ -594,9 +612,9 @@ wire_pins("Regulator_Switching:MT3608", 1, 236.0, 76.0, {"1": "BOOST_SW", "2": "
 bom_records.append((u3_ref, "MT3608", "Package_TO_SOT_SMD:SOT-23-6", "Boost Converter (+15V pre-LDO)", "+5V_MAIN -> +15V_PRE"))
 
 d2_ref = next_ref("D")
-place_sym("Device:D_Schottky", d2_ref, "SS34", 262.0, 62.0, rot=180, pins=["1", "2"], footprint="Diode_SMD:D_SMA")
+place_sym("Device:D_Schottky", d2_ref, "SS34", 262.0, 62.0, rot=180, pins=["1", "2"], footprint="Diode_SMD:D_SMC")
 wire_pins("Device:D_Schottky", 1, 262.0, 62.0, {"2": "BOOST_SW", "1": "+15V_RAW"}, rot=180)
-bom_records.append((d2_ref, "SS34 (40V Schottky)", "Diode_SMD:D_SMA", "MT3608 Boost Rectifier", "BOOST_SW -> +15V_RAW"))
+bom_records.append((d2_ref, "SS34 (40V Schottky)", "Diode_SMD:D_SMC", "MT3608 Boost Rectifier", "BOOST_SW -> +15V_RAW"))
 
 place_r("MT3608 FB Top (15.0V set)", "240k 1%", 256.0, 82.0, "+15V_RAW", "BOOST_FB")
 place_r("MT3608 FB Bot", "10k 1%", 256.0, 92.0, "BOOST_FB", "DGND")
@@ -636,9 +654,9 @@ wire_pins("Power_Protection:USBLC6-2SC6", 1, 104.0, 176.0, {"1": "USB_HOST_DP", 
 bom_records.append((u7_ref, "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", "USB-A Host ESD Protection", "USB_HOST_DP/DN"))
 
 j3_ref = next_ref("J")
-place_sym("Connector:USB_A", j3_ref, "USB_A_HOST", 142.0, 176.0, pins=["1", "2", "3", "4", "SH"], footprint="Connector_USB:USB_A_Molex_67643_Horizontal")
+place_sym("Connector:USB_A", j3_ref, "USB_A_HOST", 142.0, 176.0, pins=["1", "2", "3", "4", "SH"], footprint="Connector_USB:USB_A_Wuerth_614004134726_Horizontal")
 wire_pins("Connector:USB_A", 1, 142.0, 176.0, {"1": "+5V_HOST_VBUS", "2": "USB_HOST_DN_CON", "3": "USB_HOST_DP_CON", "4": "DGND", "SH": "DGND"})
-bom_records.append((j3_ref, "USB_A_Host_Receptacle", "Connector_USB:USB_A_Molex_67643_Horizontal", "USB-A MIDI Host Receptacle (D4)", "+5V_HOST_VBUS, USB_HOST_DP/DN"))
+bom_records.append((j3_ref, "Wuerth 614004134726 (USB-A Host)", "Connector_USB:USB_A_Wuerth_614004134726_Horizontal", "USB-A MIDI Host Receptacle (D4)", "+5V_HOST_VBUS, USB_HOST_DP/DN"))
 
 # --- ZONE 3: ESP32-S3-WROOM-1, TRS MIDI (6N137 & CA-033), 16-pin IDC (J1), UI Headers ---
 add_text("MCU, TRS MIDI (CA-033 + 6N137), 16-PIN VOICE IDC (J1) & UI HEADERS", 20.0, 206.0, 2.0)
@@ -757,11 +775,11 @@ wire_pins(
 )
 bom_records.append((j1_ref, "IDC_2x08_Shrouded", "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical", "16-pin Ribbon Bridge to Voice Card", "Pins 1..16 verified 1:1"))
 
-# TRS MIDI In (J8 + D3 + U9 6N137) & TRS MIDI Out (J9 + MMA CA-033)
+# TRS MIDI In (J4 + D3 + U9 6N137) & TRS MIDI Out (J5 + MMA CA-033)
 j8_ref = next_ref("J")
-place_sym("Connector_Audio:AudioJack3", j8_ref, "TRS_MIDI_IN_TYPE_A", 174.0, 228.0, pins=["R", "S", "T"], footprint="Connector_Audio:Jack_3.5mm_PJ320D_Horizontal")
+place_sym("Connector_Audio:AudioJack3", j8_ref, "TRS_MIDI_IN_TYPE_A", 174.0, 228.0, pins=["R", "S", "T"], footprint="Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal")
 wire_pins("Connector_Audio:AudioJack3", 1, 174.0, 228.0, {"R": "MIDI_IN_R", "T": "MIDI_LED_K", "S": None})
-bom_records.append((j8_ref, "TRS 3.5mm MIDI In (Type-A)", "Connector_Audio:Jack_3.5mm_PJ320D_Horizontal", "TRS Type-A MIDI Input", "R, T isolated; S NC"))
+bom_records.append((j8_ref, "Same Sky SJ1-3523N (MIDI In)", "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal", "TRS Type-A MIDI Input", "R, T isolated; S NC"))
 
 place_r("MIDI In Current Limit", "220R", 192.0, 226.0, "MIDI_IN_R", "MIDI_LED_A")
 d3_ref = next_ref("D")
@@ -783,9 +801,9 @@ place_c("6N137 VCC Decoupling", "100nF", 248.0, 220.0, "+5V_MAIN", "DGND", "X7R"
 place_r("6N137 Open-Drain Pull-up", "1k", 248.0, 234.0, "+3.3V_DIG", "MIDI_RX")
 
 j9_ref = next_ref("J")
-place_sym("Connector_Audio:AudioJack3", j9_ref, "TRS_MIDI_OUT_TYPE_A", 174.0, 260.0, pins=["R", "S", "T"], footprint="Connector_Audio:Jack_3.5mm_PJ320D_Horizontal")
+place_sym("Connector_Audio:AudioJack3", j9_ref, "TRS_MIDI_OUT_TYPE_A", 174.0, 260.0, pins=["R", "S", "T"], footprint="Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal")
 wire_pins("Connector_Audio:AudioJack3", 1, 174.0, 260.0, {"R": "MIDI_OUT_R", "T": "MIDI_OUT_T", "S": "DGND"})
-bom_records.append((j9_ref, "TRS 3.5mm MIDI Out (Type-A)", "Connector_Audio:Jack_3.5mm_PJ320D_Horizontal", "TRS Type-A MIDI Output (MMA CA-033)", "R=33R->3V3, T=10R->TX"))
+bom_records.append((j9_ref, "Same Sky SJ1-3523N (MIDI Out)", "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal", "TRS Type-A MIDI Output (MMA CA-033)", "R=33R->3V3, T=10R->TX"))
 place_r("MIDI Out Ring Source (CA-033)", "33R", 200.0, 258.0, "+3.3V_DIG", "MIDI_OUT_R")
 place_r("MIDI Out Tip Sink (CA-033)", "10R", 200.0, 268.0, "MIDI_TX", "MIDI_OUT_T")
 
@@ -842,17 +860,17 @@ place_c_pol("Drum Input Coupling >=25V", "10uF", 304.0, 204.0, "DRUM_SUM_R", "RV
 place_r("Drum Summing Resistor", "10k 1%", 320.0, 204.0, "DRUM_SUM_R", "SUM_INV")
 place_r("Mixer Feedback Resistor", "10k 1%", 352.0, 186.0, "SUM_INV", "U1B_OUT")
 
-# Post-mixer AC coupling + bleed (MASTER VOL pot RV2 relocated to Top-Panel UI PCB via J13)
+# Post-mixer AC coupling + bleed (MASTER VOL pot RV2 relocated to Top-Panel UI PCB via J12)
 place_c_pol("Mixer Out Coupling >=25V", "10uF", 374.0, 186.0, "U1B_OUT", "MVOL_TOP", rot=270)
 place_r("Mixer Out Bleed", "100k", 390.0, 186.0, "MVOL_TOP", "AGND")
 
-# 1/4" Line Out (J10)
+# 1/4" Line Out (J9 — Neutrik NMJ4HCD2 Mono TS Switched Jack)
 place_r("Line Out Series R", "1k", 434.0, 162.0, "V_SUM", "LINE_OUT_TIP")
 place_r("Line Out Bleed", "100k", 450.0, 162.0, "LINE_OUT_TIP", "AGND")
 j10_ref = next_ref("J")
-place_sym("Connector_Audio:AudioJack2", j10_ref, "LINE_OUT_1_4_MONO", 472.0, 162.0, pins=["S", "T"], footprint="Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal")
-wire_pins("Connector_Audio:AudioJack2", 1, 472.0, 162.0, {"T": "LINE_OUT_TIP", "S": "AGND"})
-bom_records.append((j10_ref, "1/4in Line Out Jack", "Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal", "1/4in Mono Line Output", "T=LINE_OUT_TIP, S=AGND"))
+place_sym("Connector_Audio:AudioJack2_Switch", j10_ref, "LINE_OUT_1_4_MONO", 472.0, 162.0, pins=["S", "SN", "T", "TN"], footprint="Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal")
+wire_pins("Connector_Audio:AudioJack2_Switch", 1, 472.0, 162.0, {"T": "LINE_OUT_TIP", "TN": "AGND", "S": "AGND", "SN": None})
+bom_records.append((j10_ref, "Neutrik NMJ4HCD2 (1/4in Mono TS)", "Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal", "1/4in Mono Line Output", "T=LINE_OUT_TIP, TN/S=AGND, SN=NC"))
 
 # U11 NJM4556A Dual-Mono Headphone Amp (AC-coupled + V_REF biased, 220uF + 15R + 10k bleed)
 place_c_pol("HP Input Coupling >=25V", "10uF", 386.0, 228.0, "HP_IN_BIAS", "V_SUM", rot=270)
@@ -879,16 +897,11 @@ place_c_pol("HP Right Out Coupling >=25V", "220uF", 454.0, 244.0, "HP_R_AMP", "H
 place_r("HP Right Build-out R (D7)", "15R", 470.0, 244.0, "HP_R_CAP", "HP_R_JACK")
 place_r("HP Right Anti-Pop Bleed (D7)", "10k", 484.0, 244.0, "HP_R_JACK", "AGND")
 
+# Single unified 3.5mm Stereo HP Jack w/ Isolated SPDT Detect (Same Sky SJ-3566AN -> 4-5 closes on plug)
 j11_ref = next_ref("J")
-place_sym("Connector_Audio:AudioJack3", j11_ref, "HP_OUT_3_5MM", 506.0, 234.0, pins=["R", "S", "T"], footprint="Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal")
-wire_pins("Connector_Audio:AudioJack3", 1, 506.0, 234.0, {"T": "HP_L_JACK", "R": "HP_R_JACK", "S": "AGND"})
-bom_records.append((j11_ref, "3.5mm Switched Stereo HP Jack", "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal", "Dual-Mono Headphone Output", "T=HP_L, R=HP_R, S=AGND"))
-
-# Isolated HP jack detect switch -> PAM8302A ~SD auto-mute (isolated from AGND!)
-j7_ref = next_ref("J")
-place_sym("Connector_Generic:Conn_01x02", j7_ref, "HP_JACK_ISO_SW", 506.0, 260.0, pins=["1", "2"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
-wire_pins("Connector_Generic:Conn_01x02", 1, 506.0, 260.0, {"1": "SPK_SD_N", "2": "DGND"})
-bom_records.append((j7_ref, "Isolated HP Detect Switch (Pads 4-5)", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", "Isolated HP Detect Switch (Mutes Speaker)", "SPK_SD_N <-> DGND (closes on plug)"))
+place_sym("MT40_Local:AudioJack3_IsolatedSPDT", j11_ref, "SJ-3566AN", 506.0, 234.0, pins=["1", "2", "3", "4", "5", "6"], footprint="MT40:Jack_3.5mm_SameSky_SJ-3566AN")
+wire_pins("MT40_Local:AudioJack3_IsolatedSPDT", 1, 506.0, 234.0, {"1": "AGND", "2": "HP_L_JACK", "3": "HP_R_JACK", "4": "SPK_SD_N", "5": "DGND", "6": None})
+bom_records.append((j11_ref, "Same Sky SJ-3566AN (HP + Isolated SPDT)", "MT40:Jack_3.5mm_SameSky_SJ-3566AN", "Dual-Mono HP Output + Isolated Speaker Auto-Mute", "1=AGND, 2=HP_L, 3=HP_R, 4=SPK_SD_N, 5=DGND, 6=NC"))
 
 # U12 PAM8302A Speaker Amp (1.0uF X7R input caps, 22k/10k divider, 10uF+1uF VDD bypass)
 place_r("Speaker Divider Top", "22k", 386.0, 294.0, "V_SUM", "SPK_DIV")
@@ -915,7 +928,7 @@ place_sym("Connector_Generic:Conn_01x02", j12_ref, "SPK_50MM_8OHM", 474.0, 308.0
 wire_pins("Connector_Generic:Conn_01x02", 1, 474.0, 308.0, {"1": "SPK_OUT_P", "2": "SPK_OUT_N"})
 bom_records.append((j12_ref, "JST-PH 2-pin Speaker Header", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", "50mm Internal Speaker Connector", "1=SPK_OUT_P, 2=SPK_OUT_N"))
 
-# Shielded 5-pin UI Panel Analog Volume Header (J13 -> UI Panel J4: RV1 Rhythm Vol & RV2 Master Vol)
+# Shielded 5-pin UI Panel Analog Volume Header (J12 -> UI Panel J4: RV1 Rhythm Vol & RV2 Master Vol)
 j13_ref = next_ref("J")
 place_sym("Connector_Generic:Conn_01x05", j13_ref, "UI_ANALOG_VOLS", 406.0, 186.0, pins=["1", "2", "3", "4", "5"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
 wire_pins("Connector_Generic:Conn_01x05", 1, 406.0, 186.0, {"1": "DRUM_OUT", "2": "RVOL_WIPER", "3": "AGND", "4": "MVOL_TOP", "5": "V_SUM"})

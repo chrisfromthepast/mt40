@@ -1,0 +1,69 @@
+(footprint "Jack_3.5mm_SameSky_SJ-3566AN"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Same Sky (CUI) SJ-3566AN: 3.5mm TRS stereo jack, right-angle THT, isolated SPDT detect switch (pins 4-5-6). Verified 1:1 against docs/datasheets/SameSky_SJ-3566AN.pdf p. 2.")
+	(tags "audio jack 3.5mm TRS stereo isolated switch SPDT SameSky CUI SJ-3566AN")
+	(property "Reference" "J**"
+		(at 7.5 -7.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SJ-3566AN"
+		(at 7.5 7.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "docs/datasheets/SameSky_SJ-3566AN.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_text user "${REFERENCE}"
+		(at 8 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_rect (start 0 -6.0) (end 15.8 6.0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_rect (start -3.3 -3.0) (end 0 3.0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_rect (start -0.15 -6.15) (end 15.95 6.15) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+	(fp_rect (start -3.55 -6.4) (end 16.2 6.4) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+	(fp_line (start 0 -6.4) (end 0 6.4) (stroke (width 0.12) (type solid)) (layer "Dwgs.User"))
+	(pad "1" thru_hole oval (at 3.5 0) (size 1.4 2.3) (drill oval 0.6 1.5) (layers "*.Cu" "*.Mask"))
+	(pad "2" thru_hole oval (at 8.5 5.0) (size 2.3 1.4) (drill oval 1.5 0.6) (layers "*.Cu" "*.Mask"))
+	(pad "3" thru_hole oval (at 8.5 -5.0) (size 2.3 1.4) (drill oval 1.5 0.6) (layers "*.Cu" "*.Mask"))
+	(pad "4" thru_hole circle (at 13.5 -2.5) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "5" thru_hole circle (at 13.5 0) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "6" thru_hole circle (at 13.5 2.5) (size 1.8 1.8) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 1.0 -5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 1.0 5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 3.5 -5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 3.5 5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 8.5 0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 13.5 -5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 13.5 5.0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(embedded_fonts no)
+)

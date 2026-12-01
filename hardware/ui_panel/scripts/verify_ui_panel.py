@@ -104,7 +104,7 @@ def main() -> None:
     ui_syms, ui_labels = _parse_sch_symbols(UI_SCH)
 
     print("\n=== 2. BASEBOARD <-> UI PANEL HEADER PARITY ===")
-    header_pairs = [("J6", "J1"), ("J7", "J2"), ("J8", "J3"), ("J13", "J4")]
+    header_pairs = [("J6", "J1"), ("J7", "J2"), ("J8", "J3"), ("J12", "J4")]
     for bb_ref, ui_ref in header_pairs:
         bp = bb_syms[bb_ref]["pins"]
         up = ui_syms[ui_ref]["pins"]
