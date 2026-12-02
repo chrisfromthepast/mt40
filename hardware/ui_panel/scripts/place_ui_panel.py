@@ -49,8 +49,8 @@ def main() -> None:
 
     # 3. 3x Bourns PTV09A-4 Vertical Pots (shaft at (0, -7.0) -> place origin at (cx, cy + 7.0))
     place_fp(board, "RV3", 149.0, 30.0 + 7.0, 0.0, back=False)  # TEMPO (10kB)
-    place_fp(board, "RV1", 177.0, 30.0 + 7.0, 0.0, back=False)  # RHYTHM VOL (10kA)
-    place_fp(board, "RV2", 205.0, 30.0 + 7.0, 0.0, back=False)  # MASTER VOL (10kA)
+    place_fp(board, "RV1", 177.0, 30.0 + 7.0, 0.0, back=False)  # BLEND (50kB)
+    place_fp(board, "RV2", 205.0, 30.0 + 7.0, 0.0, back=False)  # OUTPUT (10kA)
 
     # 4. Tempo Beat LED D18 (centered at (104.0, 41.0) over transport bracket; LED center at (+1.27, 0))
     place_fp(board, "D18", 104.0 - 1.27, 41.0, 0.0, back=False)

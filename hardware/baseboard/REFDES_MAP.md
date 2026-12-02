@@ -71,17 +71,14 @@
 | `R20` | `10k 1%` | `Resistor_SMD:R_0805_2012Metric` | VREF Bot Divider | `VREF_DIV <-> AGND` |
 | `C20` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | VREF Filter Cap >=25V | `(+)=VREF_DIV / (-)=AGND` |
 | `C21` | `100nF (X7R >=25V)` | `Capacitor_SMD:C_0805_2012Metric` | VREF HF Filter Cap | `VREF_DIV <-> AGND` |
-| `U10` | `TL072CDR` | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | V_REF (+6V) & AC-Coupled Summing Mixer | `D1 fix verified in ngspice` |
+| `U10` | `TL072CDR` | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | V_REF (+6V) & Non-Inv Blend Unity Buffer | `50kB crossfade + unity buffer verified in ngspice` |
 | `C22` | `100nF (X7R >=25V)` | `Capacitor_SMD:C_0805_2012Metric` | TL072 Local Bypass HF | `+12V_ANA <-> AGND` |
 | `C23` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | TL072 Local Bulk >=25V | `(+)=+12V_ANA / (-)=AGND` |
 | `R21` | `100k` | `Resistor_SMD:R_0805_2012Metric` | BASS_OUT Bleed | `BASS_OUT <-> AGND` |
-| `C24` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | Bass Input Coupling >=25V | `(+)=BASS_SUM_R / (-)=BASS_OUT` |
-| `R22` | `10k 1%` | `Resistor_SMD:R_0805_2012Metric` | Bass Summing Resistor | `BASS_SUM_R <-> SUM_INV` |
 | `R23` | `100k` | `Resistor_SMD:R_0805_2012Metric` | DRUM_OUT Bleed | `DRUM_OUT <-> AGND` |
-| `R24` | `1M` | `Resistor_SMD:R_0805_2012Metric` | RVOL_WIPER Anti-Float Bleed | `RVOL_WIPER <-> AGND` |
-| `C25` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | Drum Input Coupling >=25V | `(+)=DRUM_SUM_R / (-)=RVOL_WIPER` |
-| `R25` | `10k 1%` | `Resistor_SMD:R_0805_2012Metric` | Drum Summing Resistor | `DRUM_SUM_R <-> SUM_INV` |
-| `R26` | `10k 1%` | `Resistor_SMD:R_0805_2012Metric` | Mixer Feedback Resistor | `SUM_INV <-> U1B_OUT` |
+| `R24` | `1M` | `Resistor_SMD:R_0805_2012Metric` | BLEND_WIPER Anti-Float Bleed | `BLEND_WIPER <-> AGND` |
+| `C25` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | Blend Buffer Input Coupling >=25V | `(+)=BLEND_BIAS / (-)=BLEND_WIPER` |
+| `R25` | `100k 1%` | `Resistor_SMD:R_0805_2012Metric` | Blend Non-Inv Bias to V_REF | `BLEND_BIAS <-> V_REF` |
 | `C26` | `10uF >=25V Pol` | `Capacitor_SMD:CP_Elec_5x5.4` | Mixer Out Coupling >=25V | `(+)=U1B_OUT / (-)=MVOL_TOP` |
 | `R27` | `100k` | `Resistor_SMD:R_0805_2012Metric` | Mixer Out Bleed | `MVOL_TOP <-> AGND` |
 | `R28` | `1k` | `Resistor_SMD:R_0805_2012Metric` | Line Out Series R | `V_SUM <-> LINE_OUT_TIP` |
@@ -108,4 +105,4 @@
 | `C34` | `10uF (X7R >=10V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 VDD Bulk | `+5V_MAIN <-> DGND` |
 | `C35` | `1.0uF (X7R 50V)` | `Capacitor_SMD:C_0805_2012Metric` | PAM8302 VDD HF Decoupling | `+5V_MAIN <-> DGND` |
 | `J11` | `JST-PH 2-pin Speaker Header` | `Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical` | 50mm Internal Speaker Connector | `1=SPK_OUT_P, 2=SPK_OUT_N` |
-| `J12` | `UI Header 1x05 (Analog Rhythm + Master Vol)` | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | UI Panel Co-Planar Volume Pots Header | `1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM` |
+| `J12` | `UI Header 1x06 (Analog Blend + Output)` | `Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical` | UI Panel Co-Planar Blend/Output Pots Header | `1=BASS_OUT, 2=BLEND_WIPER, 3=DRUM_OUT, 4=AGND, 5=MVOL_TOP, 6=V_SUM` |

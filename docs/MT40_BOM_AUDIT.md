@@ -5,9 +5,9 @@
 ## 1. Gate Summary
 
 - **KiCad 10 Schematic ERC:** Voice Card `0` violations | Baseboard `0` violations | UI Panel `0` violations.
-- **Total BOM Component Placements Parsed:** `252` PCB components (`Voice Card`: `96`, `Baseboard`: `107`, `UI Panel`: `49`) across `104` unique PCB BOM line items, plus `12` off-board / enclosure line items.
+- **Total BOM Component Placements Parsed:** `249` PCB components (`Voice Card`: `96`, `Baseboard`: `104`, `UI Panel`: `49`) across `106` unique PCB BOM line items, plus `12` off-board / enclosure line items.
 - **Footprint & Pad-Parity Check:** `0` missing footprints; `0` symbol-pin to footprint-pad mismatches against KiCad 10 `.pretty` and `hardware/libraries/MT40.pretty`.
-- **Signed Polarized Capacitor Audit:** `19` SMD aluminum electrolytics (`1u/25V`, `2.2u/25V`, `10u/25V`, `100u/25V`, `220u/25V`) verified `Pin 1 (+)` to higher DC rail / signal bias and `Pin 2 (-)` toward `GND` or lower-DC output; `0` reverse-polarity violations. (`25V–50V` Nichicon `UWT` ratings provide `>= 2.08x` to `>= 8.3x` margin over the `+12V_ANA` / `+15V_FILT` rails.)
+- **Signed Polarized Capacitor Audit:** `18` SMD aluminum electrolytics (`1u/25V`, `2.2u/25V`, `10u/25V`, `100u/25V`, `220u/25V`) verified `Pin 1 (+)` to higher DC rail / signal bias and `Pin 2 (-)` toward `GND` or lower-DC output; `0` reverse-polarity violations. (`25V–50V` Nichicon `UWT` ratings provide `>= 2.08x` to `>= 8.3x` margin over the `+12V_ANA` / `+15V_FILT` rails.)
 
 ## 2. Critical Catches Resolved Prior to PCB Layout
 
@@ -17,7 +17,7 @@
 4. **1/4-inch Mono Line Out Footprint Parity (`J9`):** Switched from stereo `NMJ6HCD2` to mono switched **Neutrik `NMJ4HCD2`** (`Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal`) paired with `Connector_Audio:AudioJack2_Switch` (`T, S, SN, TN`, with `TN` grounded to mute unplugged cable hum).
 5. **TRS MIDI Footprint Alignment (`J4, J5`):** Switched from generic `PJ320D` to verified **Same Sky `SJ1-3523N`** (`Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal`).
 6. **USB-A Host Footprint Alignment (`J3`):** Switched to DigiKey-stocked **Wuerth `614004134726`** (`Connector_USB:USB_A_Wuerth_614004134726_Horizontal`).
-7. **UI Pots Replacement + CW Taper Fix (`RV1..RV3`):** Replaced unstocked Alpha `RD901F` with upright **Bourns `PTV09A-4015F-A103 / -B103`** (`MT40:Potentiometer_Bourns_PTV09A-4_Vertical` from `Bourns_PTV09.pdf`). Flipped `Pin 1` (CCW -> `GND`) and `Pin 3` (CW -> signal / `+3.3V_DIG`) after checking the `Bourns_PTV09.pdf` p.4 taper curves so clockwise rotation increases volume and tempo.
+7. **UI Pots Replacement + CW Taper + 50kB BLEND Fix (`RV1..RV3`):** Replaced unstocked Alpha `RD901F` with upright **Bourns `PTV09A-4015F-A103 / -B103 / -B503`** (`MT40:Potentiometer_Bourns_PTV09A-4_Vertical` from `Bourns_PTV09.pdf`). Wired `RV1` (`50kB`) as a true passive Bass<->Drums crossfader (`1=BASS_OUT CCW, 2=BLEND_WIPER, 3=DRUM_OUT CW`) feeding `U10B` unity buffer, and verified CW tapers for `RV2` (`10kA` Output) and `RV3` (`10kB` Tempo).
 8. **Tactile Switches + Custom Uniform Keycaps (`SW2..SW18`):** Replaced flat-plunger `B3F-1000` with projected-plunger **Omron `B3F-4050`** (`Button_Switch_THT:SW_SPST_Omron_B3F-40xx`) paired with custom watertight SLA keycaps (`MT40_Keycap_Bass_14x21.stl` x9 Ivory + x6 Matte Black identical `14.0 x 21.0 mm` bass keys in `C-D` `2-3-1` grouping, `MT40_Keycap_Transport_16x11.stl` x1 Burnt Orange `SYNCHRO/FILL` + x1 Warm Gray `START/STOP`) sitting at `10.0 mm` total H above UI PCB (`+1.5 mm` proud of faceplate).
 9. **Electrolytic & MLCC Voltage Derating (`>=3x` X7R, `50V` `+15V` Rail, `100% C0G` Voice Signal Path):** Replaced obsolete Panasonic `EEV-FK` / Nichicon `UWX` parts with active DigiKey-stocked **Nichicon `UWT`** (`4x5.4`, `5x5.4`, `6.3x7.7`, `8x10`), upgraded Baseboard `C8` (`+15V_FILT`) to **`UWT1H101MNL1GS` (`100uF 50V 8x10mm`)**, split Baseboard `C7` (`+15V_RAW`) into parallel **`C7 + C36` (`Yageo CC1210KKX7R9BB106`, `10uF 50V X7R 1210`, `3.33x` margin)**, upgraded all `1.0uF` MLCCs (`C16, C32, C33, C35`) to **`C0805C105K5RACTU` (`50V X7R 0805`)** (`100%` of X7R MLCCs `>= 3.05x–3.20x` or better), and locked explicit **`50V C0G/NP0`** MPNs across all `18` Voice Card signal-path ceramic caps (`Murata GRM31C5C1H104JA01L` 1206 for `100nF`, `KEMET C1206C683J5GACTU` / `C1206C473J5GACTU` 1206 for `68nF`/`47nF`, `Murata GRM2195C1H103JA01D` 0805 for `10nF`, and `KEMET C0805C472J5GACTU`/`332`/`222` 0805 for `4.7nF`/`3.3nF`/`2.2nF`). (`NJM4556AD` `DIP-8` NRND status explicitly reviewed and approved by user.)
 10. **Shallow 50 mm Speaker (`SPK1`):** Verified **PUI Audio `AS05008MR-4-R`** (`7.2 mm` frame depth / `10.6 mm` total depth) stocked at Mouser for desktop enclosure clearance.
@@ -38,8 +38,7 @@
 | Baseboard | `C13` | `UWT1V101MCL1GS (Nichicon)` | `+5V_HOST_VBUS` | `DGND` | PASS |
 | Baseboard | `C20` | `UWT1V100MCL1GB (Nichicon)` | `VREF_DIV` | `AGND` | PASS |
 | Baseboard | `C23` | `UWT1V100MCL1GB (Nichicon)` | `+12V_ANA` | `AGND` | PASS |
-| Baseboard | `C24` | `UWT1V100MCL1GB (Nichicon)` | `BASS_SUM_R` | `BASS_OUT` | PASS |
-| Baseboard | `C25` | `UWT1V100MCL1GB (Nichicon)` | `DRUM_SUM_R` | `RVOL_WIPER` | PASS |
+| Baseboard | `C25` | `UWT1V100MCL1GB (Nichicon)` | `BLEND_BIAS` | `BLEND_WIPER` | PASS |
 | Baseboard | `C26` | `UWT1V100MCL1GB (Nichicon)` | `U1B_OUT` | `MVOL_TOP` | PASS |
 | Baseboard | `C27` | `UWT1V100MCL1GB (Nichicon)` | `HP_IN_BIAS` | `V_SUM` | PASS |
 | Baseboard | `C29` | `UWT1V100MCL1GB (Nichicon)` | `+12V_ANA` | `AGND` | PASS |

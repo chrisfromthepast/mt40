@@ -232,9 +232,11 @@ def map_component_mpn(board: str, comp: dict) -> tuple[str, str, str, str, str]:
     if val in ("SW_RESET", "SW_BOOT", "RESET", "BOOT"):
         return ("TL3342AF160QG (E-Switch)", "Switch - SMD Tact", "5.2x5.2mm Ultra-Low-Profile SMD Tactile", "DigiKey Active", "DigiKey Stock Verified + KiCad Native FP")
     if fp == "MT40:Potentiometer_Bourns_PTV09A-4_Vertical":
-        taper = "A103" if val == "10kA" else "B103"
-        tname = "Audio Log" if val == "10kA" else "Linear"
-        return (f"PTV09A-4015F-{taper} (Bourns)", "Potentiometer", f"9mm Vertical {val} {tname}, 15mm F-Shaft", "DigiKey Active", "Local PDF (Bourns_PTV09.pdf) + Custom MT40 FP")
+        if val == "10kA":
+            return ("PTV09A-4015F-A103 (Bourns)", "Potentiometer", "9mm Vertical 10kA Audio Log, 15mm F-Shaft", "DigiKey Active", "Local PDF (Bourns_PTV09.pdf) + Custom MT40 FP")
+        if val == "50kB":
+            return ("PTV09A-4015F-B503 (Bourns)", "Potentiometer", "9mm Vertical 50kB Linear, 15mm F-Shaft", "DigiKey Active / Mouser 1,000+", "Local PDF (Bourns_PTV09.pdf) + Custom MT40 FP")
+        return ("PTV09A-4015F-B103 (Bourns)", "Potentiometer", f"9mm Vertical {val} Linear, 15mm F-Shaft", "DigiKey Active", "Local PDF (Bourns_PTV09.pdf) + Custom MT40 FP")
 
     # Capacitors
     if fp == "Capacitor_SMD:CP_Elec_8x10":
@@ -413,7 +415,7 @@ def main() -> int:
         ["Off-Board", "Ribbon Cable", "Voice J1 <-> Baseboard J1", "1", "2x08 (16-Pin) IDC Female-to-Female Ribbon", "2.54mm 16P IDC (~100mm)", "Keyed 1:1 Pinout Bridge", "DigiKey/Amazon Commodity", "Phase 2/4 Parity Audited"],
         ["Off-Board", "UI Harness 1x04", "UI J1 <-> Baseboard J6; UI J2 <-> Baseboard J7", "2", "1x04 2.54mm Female-Female Jumper/Housing", "2.54mm 1x4 (~100mm)", "Digital Tempo/LED & Rhythm/MatC4", "DigiKey/Amazon Commodity", "verify_ui_panel.py Audited"],
         ["Off-Board", "UI Harness 1x08", "UI J3 <-> Baseboard J8", "1", "1x08 2.54mm Female-Female Jumper/Housing", "2.54mm 1x8 (~100mm)", "5x4 Matrix Rows/Cols", "DigiKey/Amazon Commodity", "verify_ui_panel.py Audited"],
-        ["Off-Board", "UI Harness 1x05 Shielded", "UI J4 <-> Baseboard J12", "1", "1x05 2.54mm Shielded Cable (Drain=Pin3 AGND)", "2.54mm 1x5 (~120mm)", "Rhythm Vol & Master Vol Analog Audio Lines", "Custom/Assy Harness", "verify_ui_panel.py Audited"],
+        ["Off-Board", "UI Harness 1x06 Shielded", "UI J4 <-> Baseboard J12", "1", "1x06 2.54mm Shielded Cable (Drain=Pin4 AGND)", "2.54mm 1x6 (~120mm)", "Bass/Drum 50kB Blend & Output Analog Audio Lines", "Custom/Assy Harness", "verify_ui_panel.py Audited"],
         ["Off-Board", "Stand-Offs & Fasteners", "For UI Panel H1..H4 <-> FR4 Faceplate", "4", "M3 x 6.5mm Brass Standoffs + M3 Screws", "M3 Threaded", "6.5mm gap clears PTV09A-4 (6.0mm) & sets caps flush", "McMaster/Amazon Commodity", "Omron_B32 + Bourns_PTV09 Stackup"],
         ["Off-Board", "Enclosure", "4-Sided Walnut Collar + Flush FR4 Lid + Bottom Plate", "1", "2.0mm Matte-Black FR4 Lid + 4-Sided CNC Walnut Frame + 2.0mm Bottom Plate", "244x156x36mm outer / 224x136mm FR4", "Uniform 15x22mm + 17x12mm cutouts LOCKED in MT40_FR4_Faceplate_Cutouts.dxf", "JLCPCB + Custom Wood", "MT40_FR4_Faceplate_Cutouts.dxf"],
     ]
@@ -454,7 +456,7 @@ def main() -> int:
         "4. **1/4-inch Mono Line Out Footprint Parity (`J9`):** Switched from stereo `NMJ6HCD2` to mono switched **Neutrik `NMJ4HCD2`** (`Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal`) paired with `Connector_Audio:AudioJack2_Switch` (`T, S, SN, TN`, with `TN` grounded to mute unplugged cable hum).",
         "5. **TRS MIDI Footprint Alignment (`J4, J5`):** Switched from generic `PJ320D` to verified **Same Sky `SJ1-3523N`** (`Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal`).",
         "6. **USB-A Host Footprint Alignment (`J3`):** Switched to DigiKey-stocked **Wuerth `614004134726`** (`Connector_USB:USB_A_Wuerth_614004134726_Horizontal`).",
-        "7. **UI Pots Replacement + CW Taper Fix (`RV1..RV3`):** Replaced unstocked Alpha `RD901F` with upright **Bourns `PTV09A-4015F-A103 / -B103`** (`MT40:Potentiometer_Bourns_PTV09A-4_Vertical` from `Bourns_PTV09.pdf`). Flipped `Pin 1` (CCW -> `GND`) and `Pin 3` (CW -> signal / `+3.3V_DIG`) after checking the `Bourns_PTV09.pdf` p.4 taper curves so clockwise rotation increases volume and tempo.",
+        "7. **UI Pots Replacement + CW Taper + 50kB BLEND Fix (`RV1..RV3`):** Replaced unstocked Alpha `RD901F` with upright **Bourns `PTV09A-4015F-A103 / -B103 / -B503`** (`MT40:Potentiometer_Bourns_PTV09A-4_Vertical` from `Bourns_PTV09.pdf`). Wired `RV1` (`50kB`) as a true passive Bass<->Drums crossfader (`1=BASS_OUT CCW, 2=BLEND_WIPER, 3=DRUM_OUT CW`) feeding `U10B` unity buffer, and verified CW tapers for `RV2` (`10kA` Output) and `RV3` (`10kB` Tempo).",
         "8. **Tactile Switches + Custom Uniform Keycaps (`SW2..SW18`):** Replaced flat-plunger `B3F-1000` with projected-plunger **Omron `B3F-4050`** (`Button_Switch_THT:SW_SPST_Omron_B3F-40xx`) paired with custom watertight SLA keycaps (`MT40_Keycap_Bass_14x21.stl` x9 Ivory + x6 Matte Black identical `14.0 x 21.0 mm` bass keys in `C-D` `2-3-1` grouping, `MT40_Keycap_Transport_16x11.stl` x1 Burnt Orange `SYNCHRO/FILL` + x1 Warm Gray `START/STOP`) sitting at `10.0 mm` total H above UI PCB (`+1.5 mm` proud of faceplate).",
         "9. **Electrolytic & MLCC Voltage Derating (`>=3x` X7R, `50V` `+15V` Rail, `100% C0G` Voice Signal Path):** Replaced obsolete Panasonic `EEV-FK` / Nichicon `UWX` parts with active DigiKey-stocked **Nichicon `UWT`** (`4x5.4`, `5x5.4`, `6.3x7.7`, `8x10`), upgraded Baseboard `C8` (`+15V_FILT`) to **`UWT1H101MNL1GS` (`100uF 50V 8x10mm`)**, split Baseboard `C7` (`+15V_RAW`) into parallel **`C7 + C36` (`Yageo CC1210KKX7R9BB106`, `10uF 50V X7R 1210`, `3.33x` margin)**, upgraded all `1.0uF` MLCCs (`C16, C32, C33, C35`) to **`C0805C105K5RACTU` (`50V X7R 0805`)** (`100%` of X7R MLCCs `>= 3.05x–3.20x` or better), and locked explicit **`50V C0G/NP0`** MPNs across all `18` Voice Card signal-path ceramic caps (`Murata GRM31C5C1H104JA01L` 1206 for `100nF`, `KEMET C1206C683J5GACTU` / `C1206C473J5GACTU` 1206 for `68nF`/`47nF`, `Murata GRM2195C1H103JA01D` 0805 for `10nF`, and `KEMET C0805C472J5GACTU`/`332`/`222` 0805 for `4.7nF`/`3.3nF`/`2.2nF`). (`NJM4556AD` `DIP-8` NRND status explicitly reviewed and approved by user.)",
         "10. **Shallow 50 mm Speaker (`SPK1`):** Verified **PUI Audio `AS05008MR-4-R`** (`7.2 mm` frame depth / `10.6 mm` total depth) stocked at Mouser for desktop enclosure clearance.",

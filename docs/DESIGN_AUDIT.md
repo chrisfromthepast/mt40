@@ -33,7 +33,7 @@ This audit evaluates the 24-page `esp32 mt40 synth` design PDF, [esp32-baseboard
   - `IDC Pin 14 (DRUM_OUT) -> [RHYTHM VOL: 10kA] -> [10kΩ] -> (-) U1B` (`Rf = 10kΩ`, `+ = V_REF = +6V`)
 - **Defect:**
   1. `DRUM_OUT` is AC-coupled on the Voice Card (`C_DOUT = 10µF` after `U1D`), so the top of the `10kA` `RHYTHM VOL` pot sits at `0V DC`, and its bottom lug connects to `GND`. However, `U1B (-)` is held at `+6.0V` (`V_REF`) by feedback. When `RHYTHM VOL` is turned to zero (to "solo the analog bass"), the wiper is at `0V DC`, placing `0V` across the `10kΩ` drum summing resistor into `U1B (-)` (`+6V`). With `Rf = 10kΩ`, `U1B` attempts to output $V_{OUT,DC} = 6\,\text{V} + (6\,\text{V} - 0\,\text{V}) \times \frac{10\text{k}}{10\text{k}} = +12.0\,\text{V}$, slamming `U1B` hard against the positive rail and **muting both drums and bass**! Even at mid-rotation, DC current flows through the pot wiper (causing scratchiness) and shifts `U1B` bias.
-  2. Downstream of `MASTER VOL (10kA)` (referenced to `GND`), `V_SUM` is centered at `0V DC`. The `NJM4556A` headphone amp runs on single-supply `+12V_ANA / GND`, so it **cannot** accept a `0V`-centered `V_SUM` directly without AC coupling + DC re-biasing to `V_REF` (`+6V`).
+  2. Downstream of `OUTPUT (10kA)` (referenced to `GND`), `V_SUM` is centered at `0V DC`. The `NJM4556A` headphone amp runs on single-supply `+12V_ANA / GND`, so it **cannot** accept a `0V`-centered `V_SUM` directly without AC coupling + DC re-biasing to `V_REF` (`+6V`).
 - **Required Fix:**
   - Place an AC coupling capacitor (e.g., `10µF` + bleed/bias or AC-couple after the pot wiper: `Wiper -> [10µF, + toward U1B] -> [10kΩ] -> U1B (-)`, plus `100kΩ` to `GND` on `DRUM_OUT` side) so `U1B` sees infinite DC impedance from the drum pot at every setting. (Also verify `BASS_OUT` has a DC path `100kΩ` to `GND` and its own `10µF` cap before `U1B` summing resistor, since `C_BOUT` on the Voice Card is `10µF` at `+6V` on the Voice Card side and `0V` on `BASS_OUT` — or better, keep `C_BOUT` / `C_DOUT` `100kΩ` pulldowns on the Voice Card AND put coupling caps before `U1B` if mixing DC-referenced pots).
   - AC-couple `V_SUM` into `NJM4556A` (`1µF–10µF` + `100kΩ` bias to `V_REF` on non-inverting unity/gain buffers).
@@ -154,7 +154,7 @@ Results below are measured directly by [simulation/run_ngspice_audit.py](file://
 
 ### Baseboard Analog Audio `ngspice` Verification Results (`MT40_Baseboard_Audio.cir`)
 
-Measured via [simulation/run_baseboard_spice.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/simulation/run_baseboard_spice.py) (Rev 1 Voice Card inputs: `BASS_OUT = 2.35 Vpp @ 55 Hz`, `DRUM_OUT = 3.35 Vpp @ 120 Hz`, `MASTER VOL = 100%`):
+Measured via [simulation/run_baseboard_spice.py](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/simulation/run_baseboard_spice.py) (Rev 1 Voice Card inputs: `BASS_OUT = 2.35 Vpp @ 55 Hz`, `DRUM_OUT = 3.35 Vpp @ 120 Hz`, `OUTPUT = 100%`):
 
 | `RHYTHM VOL` Setting | `.op` `V_REF` / `U1B` / `NJM4556A` / `LINE` / `HP` | `U1B` Swing (`min..max`, `Vpp`) | `1/4"` Line Out (`Vpp`) | `NJM4556A` `32 Ω` HP (`Vpp` / amp swing) | `PAM8302A` Diff In (`Vpp`) | Signed Polarity `min(V+ - V-)` (All 7 Caps) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -52,8 +52,8 @@ NODE_DC_V = {
     "/HP_L_AMP": 6.0,
     "/HP_R_AMP": 6.0,
     "/U1B_OUT": 6.0,
-    "/BASS_SUM_R": 6.0,  # AC-coupled through C24 into virtual-ground/V_REF (~6V DC via 10k-10k? Wait check R22!)
-    "/DRUM_SUM_R": 6.0,
+    "/BLEND_BIAS": 6.0,  # AC-coupled through C25 into U10B non-inv bias (+6V V_REF)
+    "/BLEND_WIPER": 0.0,
     "/BASS_FILT": 6.0,
     "/DM_RAW": 6.0,
     "/HP_L_CAP": 0.0,
@@ -62,7 +62,6 @@ NODE_DC_V = {
     "/BASS_OUT": 0.0,
     "/BASS_AC": 0.0,
     "/DRUM_AC": 0.0,
-    "/RVOL_WIPER": 0.0,
     "/V_SUM": 0.0,
     "/SPK_DIV": 0.0,
     "/PAM_INP": 2.5,     # PAM8302A IN+/IN- internally biased at VDD/2 (~2.5V), DC-coupled C32/C33!
@@ -138,7 +137,7 @@ DATASHEET_EXPECTATIONS = [
     }),
     ("Baseboard", "U10", "TI_TL074.pdf", {
         "1": ("1OUT", "/V_REF"), "2": ("1IN-", "/V_REF"), "3": ("1IN+", "/VREF_DIV"),
-        "4": ("VCC-", "/AGND"), "5": ("2IN+", "/V_REF"), "6": ("2IN-", "/SUM_INV"),
+        "4": ("VCC-", "/AGND"), "5": ("2IN+", "/BLEND_BIAS"), "6": ("2IN-", "/U1B_OUT"),
         "7": ("2OUT", "/U1B_OUT"), "8": ("VCC+", "/+12V_ANA"),
     }),
     ("Baseboard", "U11", "NJR_NJM4556A.pdf", {
@@ -333,7 +332,7 @@ def run_audit() -> None:
         ("Baseboard J6 <-> UI Panel J1 (Tempo/LED)", "Baseboard", "J6", "UI Panel", "J1", ["1", "2", "3", "4"]),
         ("Baseboard J7 <-> UI Panel J2 (Rhythm/C4)", "Baseboard", "J7", "UI Panel", "J2", ["1", "2", "3", "4"]),
         ("Baseboard J8 <-> UI Panel J3 (Matrix)", "Baseboard", "J8", "UI Panel", "J3", [str(i) for i in range(1, 9)]),
-        ("Baseboard J12 <-> UI Panel J4 (Analog Vols)", "Baseboard", "J12", "UI Panel", "J4", ["1", "2", "3", "4", "5"]),
+        ("Baseboard J12 <-> UI Panel J4 (Analog Blend/Vols)", "Baseboard", "J12", "UI Panel", "J4", ["1", "2", "3", "4", "5", "6"]),
     ]
     parity_results = []
     for label, b1, r1, b2, r2, pins in parity_pairs:

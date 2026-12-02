@@ -240,7 +240,7 @@ VETTED_SPECS = [
     ("Connector_Generic", "Conn_02x08_Odd_Even"),
     ("Connector_Generic", "Conn_01x02"),
     ("Connector_Generic", "Conn_01x04"),
-    ("Connector_Generic", "Conn_01x05"),
+    ("Connector_Generic", "Conn_01x06"),
     ("Connector_Generic", "Conn_01x08"),
     ("power", "PWR_FLAG"),
 ]
@@ -875,27 +875,27 @@ place_sym("Amplifier_Operational:TL072", u10_ref, "TL072", 328.0, 156.0, unit=1,
 wire_pins("Amplifier_Operational:TL072", 1, 328.0, 156.0, {"3": "VREF_DIV", "2": "V_REF", "1": "V_REF"})
 
 place_sym("Amplifier_Operational:TL072", u10_ref, "TL072", 328.0, 186.0, unit=2, pins=["5", "6", "7"], footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-wire_pins("Amplifier_Operational:TL072", 2, 328.0, 186.0, {"5": "V_REF", "6": "SUM_INV", "7": "U1B_OUT"})
+wire_pins("Amplifier_Operational:TL072", 2, 328.0, 186.0, {"5": "BLEND_BIAS", "6": "U1B_OUT", "7": "U1B_OUT"})
 
 place_sym("Amplifier_Operational:TL072", u10_ref, "TL072", 328.0, 214.0, unit=3, pins=["4", "8"], footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
 wire_pins("Amplifier_Operational:TL072", 3, 328.0, 214.0, {"8": "+12V_ANA", "4": "AGND"})
-bom_records.append((u10_ref, "TL072CDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "V_REF (+6V) & AC-Coupled Summing Mixer", "D1 fix verified in ngspice"))
+bom_records.append((u10_ref, "TL072CDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "V_REF (+6V) & Non-Inv Blend Unity Buffer", "50kB crossfade + unity buffer verified in ngspice"))
 
 place_c("TL072 Local Bypass HF", "100nF", 350.0, 214.0, "+12V_ANA", "AGND", "X7R >=25V")
 place_c_pol("TL072 Local Bulk >=25V", "10uF", 364.0, 214.0, "+12V_ANA", "AGND")
 
-# Bass & Drum AC-coupled inputs + RHYTHM VOL pot (fixes C1)
+# Bass & Drum AC-coupled into 50kB passive crossfade BLEND pot (RV1 on UI Panel) -> U10B unity buffer
 place_r("BASS_OUT Bleed", "100k", 274.0, 184.0, "BASS_OUT", "AGND")
-place_c_pol("Bass Input Coupling >=25V", "10uF", 290.0, 184.0, "BASS_SUM_R", "BASS_OUT", rot=270)
-place_r("Bass Summing Resistor", "10k 1%", 308.0, 184.0, "BASS_SUM_R", "SUM_INV")
+ref_counters["C"] = ref_counters.get("C", 0) + 1  # Keep C25..C36 RefDes/UUID lock after retiring C24
+ref_counters["R"] = ref_counters.get("R", 0) + 1  # Keep R23..R37 RefDes/UUID lock after retiring R22
 
 place_r("DRUM_OUT Bleed", "100k", 274.0, 200.0, "DRUM_OUT", "AGND")
-place_r("RVOL_WIPER Anti-Float Bleed", "1M", 288.0, 204.0, "RVOL_WIPER", "AGND")
-place_c_pol("Drum Input Coupling >=25V", "10uF", 304.0, 204.0, "DRUM_SUM_R", "RVOL_WIPER", rot=270)
-place_r("Drum Summing Resistor", "10k 1%", 320.0, 204.0, "DRUM_SUM_R", "SUM_INV")
-place_r("Mixer Feedback Resistor", "10k 1%", 352.0, 186.0, "SUM_INV", "U1B_OUT")
+place_r("BLEND_WIPER Anti-Float Bleed", "1M", 288.0, 204.0, "BLEND_WIPER", "AGND")
+place_c_pol("Blend Buffer Input Coupling >=25V", "10uF", 304.0, 204.0, "BLEND_BIAS", "BLEND_WIPER", rot=270)
+place_r("Blend Non-Inv Bias to V_REF", "100k 1%", 320.0, 204.0, "BLEND_BIAS", "V_REF")
+ref_counters["R"] = ref_counters.get("R", 0) + 1  # Keep R27..R37 RefDes/UUID lock after retiring R26
 
-# Post-mixer AC coupling + bleed (MASTER VOL pot RV2 relocated to Top-Panel UI PCB via J12)
+# Post-mixer AC coupling + bleed (OUTPUT pot RV2 relocated to Top-Panel UI PCB via J12)
 place_c_pol("Mixer Out Coupling >=25V", "10uF", 374.0, 186.0, "U1B_OUT", "MVOL_TOP", rot=270)
 place_r("Mixer Out Bleed", "100k", 390.0, 186.0, "MVOL_TOP", "AGND")
 
@@ -963,11 +963,11 @@ place_sym("Connector_Generic:Conn_01x02", j12_ref, "SPK_50MM_8OHM", 474.0, 308.0
 wire_pins("Connector_Generic:Conn_01x02", 1, 474.0, 308.0, {"1": "SPK_OUT_P", "2": "SPK_OUT_N"})
 bom_records.append((j12_ref, "JST-PH 2-pin Speaker Header", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", "50mm Internal Speaker Connector", "1=SPK_OUT_P, 2=SPK_OUT_N"))
 
-# Shielded 5-pin UI Panel Analog Volume Header (J12 -> UI Panel J4: RV1 Rhythm Vol & RV2 Master Vol)
+# Shielded 6-pin UI Panel Analog Blend/Output Header (J12 -> UI Panel J4: RV1 50kB Blend & RV2 10kA Output)
 j13_ref = next_ref("J")
-place_sym("Connector_Generic:Conn_01x05", j13_ref, "UI_ANALOG_VOLS", 406.0, 186.0, pins=["1", "2", "3", "4", "5"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
-wire_pins("Connector_Generic:Conn_01x05", 1, 406.0, 186.0, {"1": "DRUM_OUT", "2": "RVOL_WIPER", "3": "AGND", "4": "MVOL_TOP", "5": "V_SUM"})
-bom_records.append((j13_ref, "UI Header 1x05 (Analog Rhythm + Master Vol)", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", "UI Panel Co-Planar Volume Pots Header", "1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM"))
+place_sym("Connector_Generic:Conn_01x06", j13_ref, "UI_ANALOG_VOLS", 406.0, 186.0, pins=["1", "2", "3", "4", "5", "6"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+wire_pins("Connector_Generic:Conn_01x06", 1, 406.0, 186.0, {"1": "BASS_OUT", "2": "BLEND_WIPER", "3": "DRUM_OUT", "4": "AGND", "5": "MVOL_TOP", "6": "V_SUM"})
+bom_records.append((j13_ref, "UI Header 1x06 (Analog Blend + Output)", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", "UI Panel Co-Planar Blend/Output Pots Header", "1=BASS_OUT, 2=BLEND_WIPER, 3=DRUM_OUT, 4=AGND, 5=MVOL_TOP, 6=V_SUM"))
 
 # ==============================================================================
 # 4. EMIT .kicad_sch AND REFDES_MAP.md

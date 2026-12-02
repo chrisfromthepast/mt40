@@ -1,5 +1,5 @@
 * MT40 Rev 1 Baseboard Analog Audio Stage (KiCad 10 ngspice)
-* Verifies: D1 (AC-coupled U1B @ 0/50/100% RHYTHM VOL, NJM4556A V_REF bias), D7 (220uF+15R+10k HP, 1.0uF PAM8302A), signed polarity.
+* Verifies: RV1 50kB Bass<->Drums passive crossfade BLEND into U10B unity buffer, AC-coupled NJM4556A V_REF bias, D7 220uF+15R+10k HP, 1.0uF PAM8302A, off-channel isolation, and signed polarity.
 
 .subckt OPAMP_TL072 inp inm vcc vee out
 G1 0 n1 inp inm 1e-3
@@ -39,27 +39,27 @@ C_vref_hf vref_div 0 100n
 XU1A vref_div vref ana_12v 0 vref OPAMP_TL072
 R_vref_load vref 0 10Meg
 
-* Simulated Voice Card Rev 1 outputs (0V DC, 55 Hz Bass 2.35Vpp, 120 Hz Drum 3.35Vpp)
-V_bass bass_out 0 SIN(0 1.175 55 0 0)
-R_bass_src bass_out 0 100k
-V_drum drum_out 0 SIN(0 1.675 120 0 0)
-R_drum_src drum_out 0 100k
+* Simulated Voice Card Rev 1 outputs with real 1.0k series R (0V DC, 55 Hz Bass 4.15Vpp max, 120 Hz Drum 3.35Vpp)
+V_bass bass_src 0 SIN(0 2.075 55 0 0)
+R_bass_ser bass_src bass_out 1k
+R_bass_bleed bass_out 0 100k
 
-* RHYTHM VOL Pot (10kA) — default 50%; swept via alter in script (0%, 50%, 100%)
-R_rvol_top drum_out rvol_wiper 5k
-R_rvol_bot rvol_wiper 0 5k
+V_drum drum_src 0 SIN(0 1.675 120 0 0)
+R_drum_ser drum_src drum_out 1k
+R_drum_bleed drum_out 0 100k
 
-* D1: AC-coupled inputs into U1B Inverting Summer (+6V V_REF)
-C_bass_in bass_sum_r bass_out 10u
-R_sum_bass bass_sum_r u1b_inv 10k
+* BLEND Pot (RV1 50kB Linear: Pin1=BASS_OUT CCW, Pin2=BLEND_WIPER, Pin3=DRUM_OUT CW)
+* Default 50% (25k/25k); swept in script across 0%, 50%, 100% + isolation checks
+R_blend_bass bass_out blend_wiper 25k
+R_blend_drum drum_out blend_wiper 25k
+R_wiper_bleed blend_wiper 0 1Meg
 
-C_drum_in drum_sum_r rvol_wiper 10u
-R_sum_drum drum_sum_r u1b_inv 10k
+* Non-inverting AC coupling + VREF bias into U10B Unity Buffer
+C_blend_in blend_bias blend_wiper 10u
+R_blend_bias blend_bias vref 100k
+XU1B blend_bias u1b_out ana_12v 0 u1b_out OPAMP_TL072
 
-R_sum_fb u1b_out u1b_inv 10k
-XU1B vref u1b_inv ana_12v 0 u1b_out OPAMP_TL072
-
-* Post-mixer coupling + MASTER VOL (set at 100% for worst-case headroom test)
+* Post-buffer AC coupling + OUTPUT RV2 (100% CW for worst-case headroom check)
 C_sum_out u1b_out mvol_top 10u
 R_mvol_bleed mvol_top 0 100k
 R_mvol_top mvol_top v_sum 1
@@ -69,7 +69,7 @@ R_mvol_bot v_sum 0 10k
 R_line_ser v_sum line_out 1k
 R_line_pd line_out 0 100k
 
-* NJM4556A Dual-Mono Headphone Amp (D1 AC-coupled + V_REF biased, D7 220uF + 15R + 10k bleed into 32R)
+* NJM4556A Dual-Mono Headphone Amp (AC-coupled + V_REF biased, D7 220uF + 15R + 10k bleed into 32R)
 C_hp_in hp_in_bias v_sum 10u
 R_hp_bias hp_in_bias vref 100k
 

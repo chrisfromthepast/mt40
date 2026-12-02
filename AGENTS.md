@@ -40,3 +40,7 @@ These rules apply unconditionally across `C:\Users\Chris Williams\Documents\GitH
 - **NEVER** silently alter enclosure construction, key/button sizes or uniformity, panel ergonomics, branding, or industrial design from the user's original concept or approved reference mockups. If a mechanical or PCB constraint seems to conflict with an approved visual/ergonomic element, stop and propose options rather than inventing silent changes.
 - Archive every user-uploaded design reference under `docs/reference/` before generating derivative drawings or renders.
 - **NEVER** run `Remove-Item`, `rm`, or `del` on workspace files inside the repository; use the out-of-repo scratch directory for temporary scripts and intermediate files.
+
+## 9. Inclusive Terminology & Clean Panel Text
+- **NEVER** use the words `master` or `slave` anywhere in silkscreen, schematics, BOMs, code, comments, or documentation. Use **`OUTPUT`** for the output level knob and `controller`/`host` / `peripheral`/`target` for serial buses.
+- Do **NOT** print micro-text labels inside narrow orange section divider bars (`RHYTHM`, `VOLUME`) or bass key note names on FR4 panels.

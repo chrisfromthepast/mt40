@@ -11,7 +11,7 @@ This document captures the **Rev 1 Locked Architecture** for the Seadubs MT-40 D
    - Shared reverse-biased E-B avalanche white noise generator + CE buffer (`Q3`, `Q4`, `R_N1 = 68kΩ`)
    - Three biased CE noise drum VCA + 2-pole passive filter channels (Snare, Hi-Hat, Cymbal)
    - 4-channel inverting drum sub-mixer (`U1D`, balanced `R_MK = 68kΩ`)
-3. **Top-Panel UI / Controls** — `15` bass buttons + `2` rhythm buttons (`Start/Stop`, `Synchro/Fill-In`) wired as a `5×4` `1N4148` diode matrix (`17` keys), `10kB` Tempo pot, Beat LED, `10kA` Rhythm Vol pot, `10kA` Master Vol pot, and a **Knitter-Switch `MFP 1620`** 6-position **MBB (shorting)** slide switch ([SW_Slide_Knitter_MFP1620.kicad_mod](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/libraries/MT40.pretty/SW_Slide_Knitter_MFP1620.kicad_mod)) wired as an Even/Odd ADC ladder (`33kΩ` pull-up + `6.8k/10k/22k/47k/120kΩ` -> `0.00..2.76 V` across all 6 detents).
+3. **Top-Panel UI / Controls** — `15` bass buttons + `2` rhythm buttons (`Start/Stop`, `Synchro/Fill-In`) wired as a `5×4` `1N4148` diode matrix (`17` keys), `10kB` Tempo pot, Beat LED, `50kB` Blend pot, `10kA` Output pot, and a **Knitter-Switch `MFP 1620`** 6-position **MBB (shorting)** slide switch ([SW_Slide_Knitter_MFP1620.kicad_mod](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/hardware/libraries/MT40.pretty/SW_Slide_Knitter_MFP1620.kicad_mod)) wired as an Even/Odd ADC ladder (`33kΩ` pull-up + `6.8k/10k/22k/47k/120kΩ` -> `0.00..2.76 V` across all 6 detents).
 
 ---
 
@@ -66,7 +66,7 @@ IDC Pin 13 (BASS_OUT) ────────────────[10µF]─
                                                         ├──► (-) U1B (Inverting Summer, Rf=10kΩ, +=V_REF)
 IDC Pin 14 (DRUM_OUT) ──[RHYTHM VOL: 10kA]──[10µF]─[10kΩ]──┘      │
                                                                   ▼
-                                                   [10µF]──[MASTER VOL: 10kA]──► V_SUM
+                                                   [10µF]──[OUTPUT: 10kA]──────► V_SUM
                                                                                   │
    ┌──────────────────────────────────────────────────────────────────────────────┼──────────────────┐
    ▼                                                                              ▼                  ▼

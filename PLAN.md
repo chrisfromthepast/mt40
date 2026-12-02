@@ -8,7 +8,7 @@ This plan tracks the complete path from the Rev 0 design transcript to verified,
 
 | ID | Topic | Rev 1 Locked Design | Audit Issue Resolved | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **D1** | **Baseboard Mixer Coupling** | AC-couple `RHYTHM VOL (10kA)` wiper (`10µF` -> `10kΩ`) & `BASS_OUT` (`10µF`) into `U1B (-)` (+6V `V_REF`); AC-couple + `V_REF`-bias `NJM4556A` | **`C1`** (Eliminates `+12V` rail saturation & bass muting) | **LOCKED (Rev 1)** |
+| **D1** | **Baseboard Blend & Mixer Coupling** | True passive **`50kB` linear Bass↔Drums `BLEND`** crossfader (`RV1` `PTV09A-4015F-B503` via `1×6` shielded `J12/J4`) AC-coupled (`C25 10µF` -> `R25 100k` to `+6V V_REF`) into `U10B` unity buffer (`-34.3 dB` off-side isolation); AC-couple + `V_REF`-bias `NJM4556A` | **`C1` + True Crossfade Blend** (Eliminates `+12V` saturation & gives Bass-to-Drums sweep) | **LOCKED (Rev 1)** |
 | **D2** | **Voice Card Logic Buffer** | Replace `CD4050B` with `SN74AHCT541` (`V_IH(min)=2.0V` at `5V`, 8-channel flow-through buffering `BASS_PITCH` + all 6 triggers) | **`C2`** (Guarantees `3.3V` ESP32-S3 GPIO recognition) | **LOCKED (Rev 1)** |
 | **D3** | **Analog `+12V` Linear Reg** | Upgrade `78L12` (`100 mA`) to `78M12` (`500 mA`, `TO-252` DPAK) | **`M2`** (Headroom for 32 Ω dual-mono headphones) | **LOCKED (Rev 1)** |
 | **D4** | **USB Host + Flashing Topology** | **USB-A Host** receptacle (`GPIO19/20/21` + `USBLC6-2SC6` + `SY6280AAC` `523mA` + `100µF`); **USB-C #1** for **Power In + Firmware Flashing** (`CH340K` on `UART0` `GPIO43/44` + auto-reset) | **`C5`** (Eliminates USB-C Host `CC` ambiguity & restores USB flashing) | **LOCKED (Rev 1)** — User confirmed rectangular USB-A Host + USB-C Power/CH340K Flashing |

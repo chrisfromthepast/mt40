@@ -1,23 +1,24 @@
 """Generate native KiCad 10 Rev 1 MT40_UI_Panel.kicad_sch from vetted symbols.
 
 Scope (Phase 4 — Co-Planar Top-Panel UI PCB):
-  - Interconnect Headers (1:1 parity with Baseboard J6, J7, J8, J13):
+  - Interconnect Headers (1:1 parity with Baseboard J6, J7, J8, J12):
       * J1 (1x4): +3.3V_DIG, ADC_TEMPO, BEAT_LED_CONN, DGND
       * J2 (1x4): +3.3V_DIG, ADC_RHYTHM, DGND, MAT_C4
       * J3 (1x8): MAT_R0..3, MAT_C0..3
-      * J4 (1x5): DRUM_OUT, RVOL_WIPER, AGND, MVOL_TOP, V_SUM (strictly isolated AGND)
+      * J4 (1x6): BASS_OUT, BLEND_WIPER, DRUM_OUT, AGND, MVOL_TOP, V_SUM (strictly isolated AGND)
   - Rhythm Pattern Selector (D6):
       * SW1 = Knitter-Switch MFP 1620 (MT40:SW_Slide_Knitter_MFP1620, verified 1:1 from PDF)
       * Even/Odd MBB ADC ladder (33k pull-up + 6.8k/10k/22k/47k/120k -> 0.00..2.76 V)
-  - Tempo & Volume Controls (Co-Planar for Uniform Z-Height):
-      * RV1 (10kA Rhythm Vol), RV2 (10kA Master Vol), RV3 (10kB Tempo), D18 (3mm Red Beat LED)
+  - Tempo, Blend & Output Controls (Co-Planar for Uniform Z-Height):
+      * RV1 (50kB Bass<->Drums Blend), RV2 (10kA Output), RV3 (10kB Tempo), D18 (3mm Red Beat LED)
   - 17-Key 5x4 Diode Matrix (SW2..SW18 + D1..D17 1N4148W):
-      * 15 MT-40 Bass Keys (F1..G2) + START/STOP + SYNCHRO/FILL-IN
+      * 15 Uniform FOURTY Bass Keys + START/STOP + SYNCHRO/FILL-IN
   - Mechanical: H1..H4 M3 Mounting Holes
 """
 
 from __future__ import annotations
 
+import json
 import math
 import pathlib
 import re
@@ -28,8 +29,16 @@ OUT_DIR = pathlib.Path(__file__).resolve().parent.parent
 LOCAL_SYM_LIB = OUT_DIR / "MT40_UI_Local.kicad_sym"
 OUT_SCH = OUT_DIR / "MT40_UI_Panel.kicad_sch"
 OUT_REFMAP = OUT_DIR / "REFDES_MAP.md"
+UUID_LOCK_PATH = pathlib.Path(__file__).resolve().parent / "symbol_uuids.json"
+UUID_LOCK = json.loads(UUID_LOCK_PATH.read_text(encoding="utf-8"))
 
-ROOT_UUID = str(uuid.uuid4())
+ROOT_UUID = UUID_LOCK["root_uuid"]
+
+
+def sym_uid(ref: str, unit: int) -> str:
+    return UUID_LOCK["symbols"].get(f"{ref}:{unit}") or str(
+        uuid.uuid5(uuid.NAMESPACE_DNS, f"mt40.ui_panel.{ref}.{unit}")
+    )
 
 
 def uid() -> str:
@@ -174,7 +183,7 @@ VETTED_SPECS = [
     ("Switch", "SW_Push"),
     ("Mechanical", "MountingHole"),
     ("Connector_Generic", "Conn_01x04"),
-    ("Connector_Generic", "Conn_01x05"),
+    ("Connector_Generic", "Conn_01x06"),
     ("Connector_Generic", "Conn_01x08"),
     ("power", "PWR_FLAG"),
 ]
@@ -269,7 +278,7 @@ def place_sym(
         f'\t\t(in_bom {in_bom})\n'
         f'\t\t(on_board {on_board})\n'
         f'\t\t(dnp no)\n'
-        f'\t\t(uuid "{uid()}")\n'
+        f'\t\t(uuid "{sym_uid(ref, unit)}")\n'
         f'\t\t(property "Reference" "{ref}" (at {x:.4f} {y - 3.81:.4f} 0) (effects (font (size 1.27 1.27))))\n'
         f'\t\t(property "Value" "{val}" (at {x:.4f} {y + 3.81:.4f} 0) (effects (font (size 1.27 1.27))))\n'
         f'{fp_line}\n'
@@ -321,7 +330,7 @@ def place_pwr_flag(net: str, x: float, y: float) -> None:
 # ==============================================================================
 
 add_text("MT40 Top-Panel UI PCB (Rev 1 — Co-Planar Controls, No LCD, MBB MFP 1620)", 16.0, 14.0, 2.8)
-add_text("Strictly isolated DGND (matrix/ADC/LED) and AGND (Rhythm Vol / Master Vol pots)", 16.0, 22.0, 1.8)
+add_text("Strictly isolated DGND (matrix/ADC/LED) and AGND (Blend / Output pots)", 16.0, 22.0, 1.8)
 
 place_pwr_flag("+3.3V_DIG", 20.0, 36.0)
 place_pwr_flag("DGND", 36.0, 36.0)
@@ -346,14 +355,14 @@ wire_pins("Connector_Generic:Conn_01x08", 1, 132.0, 68.0, {"1": "MAT_R0", "2": "
 bom_records.append((j3_ref, "UI Header 1x08 (to Baseboard J8)", "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical", "5x4 Key Matrix Header", "MAT_R0..3, MAT_C0..3"))
 
 j4_ref = next_ref("J")
-place_sym("Connector_Generic:Conn_01x05", j4_ref, "UI_ANALOG_VOLS", 184.0, 68.0, pins=["1", "2", "3", "4", "5"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
-wire_pins("Connector_Generic:Conn_01x05", 1, 184.0, 68.0, {"1": "DRUM_OUT", "2": "RVOL_WIPER", "3": "AGND", "4": "MVOL_TOP", "5": "V_SUM"})
-bom_records.append((j4_ref, "UI Header 1x05 (to Baseboard J12)", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", "Shielded Analog Volumes Header", "1=DRUM_OUT, 2=RVOL_WIPER, 3=AGND, 4=MVOL_TOP, 5=V_SUM"))
+place_sym("Connector_Generic:Conn_01x06", j4_ref, "UI_ANALOG_VOLS", 184.0, 68.0, pins=["1", "2", "3", "4", "5", "6"], footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+wire_pins("Connector_Generic:Conn_01x06", 1, 184.0, 68.0, {"1": "BASS_OUT", "2": "BLEND_WIPER", "3": "DRUM_OUT", "4": "AGND", "5": "MVOL_TOP", "6": "V_SUM"})
+bom_records.append((j4_ref, "UI Header 1x06 (to Baseboard J12)", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", "Shielded Analog Blend/Vols Header", "1=BASS_OUT, 2=BLEND_WIPER, 3=DRUM_OUT, 4=AGND, 5=MVOL_TOP, 6=V_SUM"))
 
 # --- 2. Co-Planar Knobs & Beat LED (Bourns PTV09A-4 taper: 1=CCW, 2=Wiper, 3=CW) ---
 add_text("CO-PLANAR POTS & BEAT LED (UNIFORM Z-HEIGHT)", 16.0, 102.0, 1.8)
-place_pot("Rhythm Volume Pot (Panel)", "10kA", 36.0, 122.0, "AGND", "RVOL_WIPER", "DRUM_OUT")
-place_pot("Master Volume Pot (Panel)", "10kA", 76.0, 122.0, "AGND", "V_SUM", "MVOL_TOP")
+place_pot("Bass/Drum Blend Pot (Panel)", "50kB", 36.0, 122.0, "BASS_OUT", "BLEND_WIPER", "DRUM_OUT")
+place_pot("Output Volume Pot (Panel)", "10kA", 76.0, 122.0, "AGND", "V_SUM", "MVOL_TOP")
 place_pot("Tempo Pot (Panel)", "10kB", 116.0, 122.0, "DGND", "ADC_TEMPO", "+3.3V_DIG")
 
 # LED D1 (placed before matrix diodes -> track RefDes cleanly; we'll place matrix first or name LED explicitly as D18?
