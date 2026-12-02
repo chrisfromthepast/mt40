@@ -109,17 +109,17 @@ def build_dxf() -> str:
         ents += dxf_circle(kx, y_cad(ky), 3.75)
         ents += dxf_circle(kx, y_cad(ky), 7.5, layer="F.SilkS_Ref")
 
-    # 7. Beat LED Hole (Ø3.2 mm for 3 mm LED)
-    ents += dxf_circle(149.0, y_cad(52.0), 1.6)
+    # 7. Beat LED Hole (Ø3.2 mm for 3 mm LED centered above SYNCHRO/FILL-IN & START/STOP bracket)
+    ents += dxf_circle(104.0, y_cad(41.0), 1.6)
 
-    # 8. 15x MT-40 Bass Keycap Cutouts (0.5 mm clearance per side: 19.0x25.0 white, 14.5x19.0 black)
+    # 8. 15x Uniform Bass Keycap Cutouts (C-D, 2-3-1 sharp grouping; all 15 identical 15.0x22.0 mm = 14x21 cap + 0.5 mm gap/side)
     white_x0, key_pitch = 26.0, 21.5
     for i in range(9):
         cx = white_x0 + i * key_pitch
-        ents += dxf_rounded_rect(cx, y_cad(110.0), 19.0, 25.0, 1.5)
-    for pair_idx in (0, 1, 2, 4, 5, 7):
+        ents += dxf_rounded_rect(cx, y_cad(110.0), 15.0, 22.0, 1.5)
+    for pair_idx in (0, 1, 3, 4, 5, 7):
         cx = white_x0 + (pair_idx + 0.5) * key_pitch
-        ents += dxf_rounded_rect(cx, y_cad(86.0), 14.5, 19.0, 1.5)
+        ents += dxf_rounded_rect(cx, y_cad(86.0), 15.0, 22.0, 1.5)
 
     header = [
         "0", "SECTION",

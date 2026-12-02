@@ -1,10 +1,10 @@
-"""Generate watertight binary STL files for custom rectangular MT-40 slip-on keycaps
+"""Generate watertight binary STL files for custom uniform rectangular FOURTY slip-on keycaps
 mounted on Omron B3F-4050 (12x12mm projected plunger) switches.
 
 All mating dimensions are taken directly from:
   - docs/datasheets/Omron_B3F.pdf p. 6 (B3F-4050: 4.3mm body, Ø7.1mm collar, 3.8±0.1mm plunger to 7.3±0.2mm)
   - docs/datasheets/Omron_B32.pdf p. 3 (B32-1300: 10.0±0.4mm total seated height above UI PCB)
-  - hardware/ui_panel/scripts/gen_faceplate_dxf.py (cutouts: 19x25, 14.5x19, 17x12 mm)
+  - hardware/ui_panel/scripts/gen_faceplate_dxf.py (cutouts: 15x22 mm all 15 bass keys, 17x12 mm transport)
 """
 
 from __future__ import annotations
@@ -161,9 +161,8 @@ def verify_and_write_stl(name: str, body_w: float, body_h: float, qty_note: str)
 
 
 def main() -> None:
-    verify_and_write_stl("MT40_Keycap_White_18x24", 18.0, 24.0, "Qty 9 Ivory: F1..G2")
-    verify_and_write_stl("MT40_Keycap_Black_13.5x18", 13.5, 18.0, "Qty 6 Black: F#1..F#2")
-    verify_and_write_stl("MT40_Keycap_Transport_16x11", 16.0, 11.0, "Qty 1 Orange START/STOP + Qty 1 White SYNCHRO/FILL")
+    verify_and_write_stl("MT40_Keycap_Bass_14x21", 14.0, 21.0, "Qty 9 Ivory C..D + Qty 6 Black C#..C# uniform bass keys")
+    verify_and_write_stl("MT40_Keycap_Transport_16x11", 16.0, 11.0, "Qty 1 Burnt Orange SYNCHRO/FILL + Qty 1 Warm Gray START/STOP")
 
 
 if __name__ == "__main__":

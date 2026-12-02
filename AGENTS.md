@@ -35,3 +35,8 @@ These rules apply unconditionally across `C:\Users\Chris Williams\Documents\GitH
 
 ## 7. Respect User Part Choices
 - **NEVER** silently substitute user-chosen chips (`CD4050B`, `78L12`, `MFP 1620`, `PTA2043`, `PAM8302A`, `NJM4556A`, `MT3608`, `SY6280AAC`). Flag electrical, thermal, or supply-chain defects clearly in [docs/DESIGN_AUDIT.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/DESIGN_AUDIT.md) and [PLAN.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/PLAN.md) so the user decides.
+
+## 8. Initial Concept & Approved Reference Design Are Sacrosanct
+- **NEVER** silently alter enclosure construction, key/button sizes or uniformity, panel ergonomics, branding, or industrial design from the user's original concept or approved reference mockups. If a mechanical or PCB constraint seems to conflict with an approved visual/ergonomic element, stop and propose options rather than inventing silent changes.
+- Archive every user-uploaded design reference under `docs/reference/` before generating derivative drawings or renders.
+- **NEVER** run `Remove-Item`, `rm`, or `del` on workspace files inside the repository; use the out-of-repo scratch directory for temporary scripts and intermediate files.
