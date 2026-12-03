@@ -1,0 +1,55 @@
+Comment,Designator,Footprint,Qty,MPN / Part Description,Specs,Mount Type,Distributor / Status
+100uF (UWT1H101MNL1GS),C8,CP_Elec_8x10,1,UWT1H101MNL1GS (Nichicon),100uF 50V 20% SMD Al-Elec 8x10mm (+15V Rail),SMT,DigiKey 493-2226-1-ND Active
+100uF (UWT1V101MCL1GS),"C11,C13",CP_Elec_6.3x7.7,2,UWT1V101MCL1GS (Nichicon),100uF 35V 20% SMD Al-Elec 6.3x7.7mm,SMT,DigiKey 493-2203-1-ND (~708k)
+10uF (UWT1V100MCL1GB),"C20,C23,C25,C26,C27,C29",CP_Elec_5x5.4,6,UWT1V100MCL1GB (Nichicon),10uF 35V 20% SMD Al-Elec 5x5.4mm,SMT,DigiKey 493-2198-1-ND (~78.6k)
+220uF (UWT1E221MNL1GS),"C30,C31",CP_Elec_8x10,2,UWT1E221MNL1GS (Nichicon),220uF 25V 20% SMD Al-Elec 8x10mm,SMT,DigiKey 493-2192-1-ND (~35.8k)
+100nF (CL21B104KBCNNNC),"C1,C2,C5,C10,C15,C17,C18,C19,C21,C22,C28",C_0805_2012Metric,11,CL21B104KBCNNNC (Samsung),100nF 50V +/-10% X7R 0805,SMT,DigiKey 1276-1003-1-ND Active
+10uF (CL21B106KOQNNNE),"C3,C12,C34",C_0805_2012Metric,3,CL21B106KOQNNNE (Samsung),10uF 16V +/-10% X7R 0805 (+5V Rail),SMT,DigiKey 1276-2872-1-ND Active
+330nF (CL21B334KBFNNNE),C9,C_0805_2012Metric,1,CL21B334KBFNNNE (Samsung),330nF 50V +/-10% X7R 0805,SMT,DigiKey 1276-1123-1-ND Active
+1.0uF (C0805C105K5RACTU),"C16,C32,C33,C35",C_0805_2012Metric,4,C0805C105K5RACTU (KEMET),1.0uF 50V +/-10% X7R 0805,SMT,DigiKey Active (~80k-120k+)
+22uF (CL32B226KAJNFNE),"C4,C6,C14",C_1210_3225Metric,3,CL32B226KAJNFNE (Samsung),22uF 25V +/-10% X7R 1210 (+3.3V/+5V Rails),SMT,DigiKey Active
+10uF (CC1210KKX7R9BB106),"C7,C36",C_1210_3225Metric,2,CC1210KKX7R9BB106 (Yageo),10uF 50V +/-10% X7R 1210 (+15V Rail),SMT,DigiKey Active (~60k-80k+)
+SJ1-3523N,"J4,J5",Jack_3.5mm_CUI_SJ1-3523N_Horizontal,2,SJ1-3523N (Same Sky / CUI),3.5mm TRS Audio Jack Horiz Non-Switched,THT,DigiKey Active
+SJ-3566AN,J10,Jack_3.5mm_SameSky_SJ-3566AN,1,SJ-3566AN (Same Sky),3.5mm TRS + Isolated SPDT Detect Switch,THT,DigiKey Active
+NMJ4HCD2,J9,Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal,1,NMJ4HCD2 (Neutrik),1/4in Mono TS Switched Jack Horizontal,THT,DigiKey Active
+Std 2.54mm 04-Pin Header,"J6,J7",PinHeader_1x04_P2.54mm_Vertical,2,Std 2.54mm 04-Pin Header (Board Pair),2.54mm 1x4 Vertical Pin Header,THT,DigiKey/Mouser Commodity
+Std 2.54mm 08-Pin Header,J8,PinHeader_1x08_P2.54mm_Vertical,1,Std 2.54mm 08-Pin Header (Board Pair),2.54mm 1x8 Vertical Pin Header,THT,DigiKey/Mouser Commodity
+Std 2.54mm 06-Pin Header,J12,PinHeader_1x06_P2.54mm_Vertical,1,Std 2.54mm 06-Pin Header (Board Pair),2.54mm 1x6 Vertical Pin Header,THT,DigiKey/Mouser Commodity
+Std 2x08,J1,IDC-Header_2x08_P2.54mm_Vertical,1,Std 2x08 (16P) Box Header 2.54mm,Shrouded 2.54mm 2x8 Vertical IDC Header,THT,DigiKey/Mouser Commodity
+B2B-PH-K-S,J11,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1,B2B-PH-K-S (JST),JST-PH 2-Pin 2.00mm Vertical Header,THT,DigiKey Active
+614004134726,J3,USB_A_Wuerth_614004134726_Horizontal,1,614004134726 (Wuerth Elektronik),USB 2.0 Type-A Horiz THT Receptacle,THT,DigiKey 732-2731-ND Active
+USB4105-GF-A,J2,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,1,USB4105-GF-A (GCT),USB-C 2.0 16P Top-Mnt Horiz Receptacle,SMT,DigiKey Active
+SS34-E3/57T,D2,D_SMC,1,SS34-E3/57T (Vishay),40V 3A Schottky DO-214AB (SMC),SMT,DigiKey Active
+1N4148W,D3,D_SOD-123,1,1N4148W (Diotec / TSC),100V 150mA Fast Switching SOD-123,SMT,DigiKey Active
+SMBJ5.0A-E3/52,D1,D_SMB,1,SMBJ5.0A-E3/52 (Vishay),5V Standoff (9.2V Clamp) DO-214AA (SMB),SMT,DigiKey Active
+MF-NSMF150-2,F1,Fuse_1206_3216Metric,1,MF-NSMF150-2 (Bourns),1.5A Hold 6V Resettable PTC 1206,SMT,DigiKey Active
+MT3608 / B628x,U4,SOT-23-6,1,MT3608 / B628x (Aerosemi),1.2MHz Step-Up SOT-23-6 (Vout=15.0V),SMT,LCSC/DigiKey Active
+PAM8302AADCR,U12,SOIC-8_3.9x4.9mm_P1.27mm,1,PAM8302AADCR (Diodes Inc),2.5W Mono Filterless SOIC-8,SMT,DigiKey/Mouser Active
+USBLC6-2SC6,"U1,U7",SOT-23-6,2,USBLC6-2SC6 (ST),USB 2.0 ESD Protection SOT-23-6,SMT,DigiKey/Mouser Active
+NJM4556AD,U11,DIP-8_W7.62mm,1,NJM4556AD (Nisshinbo),Dual High-Current OpAmp DIP-8 (700mW),THT,DigiKey Active (NRND - User Approved)
+AMS1117-3.3,U3,SOT-223-3_TabPin2,1,AMS1117-3.3 (AMS),+3.3V 1A Linear Reg SOT-223,SMT,DigiKey/LCSC Active
+L78M12CDT-TR,U5,TO-252-2,1,L78M12CDT-TR (ST),+12V 500mA Linear Reg TO-252 (DPAK),SMT,DigiKey/Mouser Active
+SY6280AAC,U6,SOT-23-5,1,SY6280AAC (Silergy),USB Host Switch 523mA SOT-23-5,SMT,LCSC Active
+TL072CDR,U10,SOIC-8_3.9x4.9mm_P1.27mm,1,TL072CDR (TI),"Dual JFET OpAmp SOIC-8, 30V",SMT,DigiKey/Mouser Active
+6N137,U9,DIP-8_W7.62mm,1,6N137 (Vishay/LiteOn/onsemi),"10Mbps High-Speed DIP-8, VE=+5V",THT,DigiKey/Mouser Active
+CH340K,U2,SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm,1,CH340K (WCH),"USB-to-UART SSOP-10-1EP, 3.3V mode",SMT,LCSC/AliExpress Active
+SWPA6045S220MT,"L1,L2",L_Sunlord_SWPA6045S,2,SWPA6045S220MT (Sunlord),22uH +/-20% 1.80A Isat 116mR SMD 6x6mm,SMT,DigiKey Active
+ESP32-S3-WROOM-1-N16R8,U8,ESP32-S3-WROOM-1,1,ESP32-S3-WROOM-1-N16R8,"16MB Flash + 8MB PSRAM, 3.3V VDD_SPI non-V",SMT,DigiKey/Mouser Active
+Std 0805 0R,R1,R_0805_2012Metric,1,Std 0805 0R (1% Thick Film),0R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 5.1k,"R2,R3",R_0805_2012Metric,2,Std 0805 5.1k (1% Thick Film),5.1k 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 1k,"R4,R5,R15,R28",R_0805_2012Metric,4,Std 0805 1k (1% Thick Film),1k 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 10k,"R6,R7,R10,R12,R13,R32,R34,R36",R_0805_2012Metric,8,Std 0805 10k (1% Thick Film),10k 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 240k 1%,R8,R_0805_2012Metric,1,Std 0805 240k 1% (1% Thick Film),240k 1% 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 10k 1%,"R9,R19,R20",R_0805_2012Metric,3,Std 0805 10k 1% (1% Thick Film),10k 1% 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 13k 1%,R11,R_0805_2012Metric,1,Std 0805 13k 1% (1% Thick Film),13k 1% 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 220R,R14,R_0805_2012Metric,1,Std 0805 220R (1% Thick Film),220R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 33R,R16,R_0805_2012Metric,1,Std 0805 33R (1% Thick Film),33R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 10R,R17,R_0805_2012Metric,1,Std 0805 10R (1% Thick Film),10R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 330R,R18,R_0805_2012Metric,1,Std 0805 330R (1% Thick Film),330R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 100k,"R21,R23,R27,R29,R30,R37",R_0805_2012Metric,6,Std 0805 100k (1% Thick Film),100k 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 1M,R24,R_0805_2012Metric,1,Std 0805 1M (1% Thick Film),1M 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 100k 1%,R25,R_0805_2012Metric,1,Std 0805 100k 1% (1% Thick Film),100k 1% 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 15R,"R31,R33",R_0805_2012Metric,2,Std 0805 15R (1% Thick Film),15R 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+Std 0805 22k,R35,R_0805_2012Metric,1,Std 0805 22k (1% Thick Film),22k 1/8W 1% Thick Film 0805,SMT,DigiKey/Yageo Commodity
+TL3342AF160QG,"SW1,SW2",SW_SPST_TL3342,2,TL3342AF160QG (E-Switch),5.2x5.2mm Ultra-Low-Profile SMD Tactile,SMT,DigiKey Active
+MMBT3904-7-F,"Q1,Q2",SOT-23,2,MMBT3904-7-F (Diodes Inc),40V 200mA NPN SOT-23-3,SMT,DigiKey Active

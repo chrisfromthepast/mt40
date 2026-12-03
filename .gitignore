@@ -31,6 +31,7 @@ fp-info-cache
 *.csv
 !docs/MT40_Consolidated_BOM.csv
 !docs/cpl_audit/*.csv
+!fabrication/**/*.csv
 
 # Python bytecode caches
 __pycache__/
