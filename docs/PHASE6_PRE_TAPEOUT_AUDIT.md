@@ -41,7 +41,7 @@ Automated verification against all `14` ICs (`133` checked pins), `9` `MMBT3904`
 | Baseboard | `U12` | `PAM8302AADCR` (`Spk Amp`) | `SOIC-8_3.9x4.9mm_P1.27mm` | [Diodes_PAM8302A.pdf](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets/Diodes_PAM8302A.pdf) | `1..8` | **PASS** |
 
 - **BJT (`MMBT3904`, `SOT-23` `1=B, 2=E, 3=C`):** Baseboard `Q1, Q2` and Voice Card `Q1..Q7` (including reverse-biased avalanche noise source `Q3`: `1=/AGND`, `2=/N_AVAL`, `3=NC`) all match [Diodes_MMBT3904.pdf](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/datasheets/Diodes_MMBT3904.pdf).
-- **Inter-Board Cable Parity (`routed PCBs`):** `Baseboard J1 <-> Voice Card J1` (`16/16` pins), `Baseboard J6 <-> UI J1` (`4/4`), `Baseboard J7 <-> UI J2` (`4/4`), `Baseboard J8 <-> UI J3` (`8/8`), `Baseboard J12 <-> UI J4` (`5/5`) — **`0` mismatches**.
+- **Inter-Board Cable Parity (`routed PCBs`):** `Baseboard J1 <-> Voice Card J1` (`16/16` pins), `Baseboard J6 <-> UI J1` (`4/4`), `Baseboard J7 <-> UI J2` (`4/4`), `Baseboard J8 <-> UI J3` (`8/8`), `Baseboard J12 <-> UI J4` (`6/6`) — **`0` mismatches**.
 
 ---
 
@@ -122,13 +122,14 @@ Netlists were exported directly via `kicad-cli.exe sch export netlist --format s
 
 ## Gate 5: Exported Pick-and-Place (`CPL`) Orientation & Live BOM Audit
 
-Exported files in [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit): [MT40_Baseboard_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Baseboard_cpl_front.csv) (`107` rows), [MT40_Voice_Card_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Voice_Card_cpl_front.csv) (`96` rows), [MT40_UI_Panel_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_front.csv) (`26` THT/Mech rows), [MT40_UI_Panel_cpl_back.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_back.csv) (`27` rows; `17` SMD diodes + `6` SMD `0805` + `4` THT headers).
+Exported files in [docs/cpl_audit/](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit): [MT40_Baseboard_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Baseboard_cpl_front.csv) (`104` rows), [MT40_Voice_Card_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_Voice_Card_cpl_front.csv) (`96` rows), [MT40_UI_Panel_cpl_front.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_front.csv) (`26` THT/Mech rows), [MT40_UI_Panel_cpl_back.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/cpl_audit/MT40_UI_Panel_cpl_back.csv) (`27` rows; `17` SMD diodes + `6` SMD `0805` + `4` THT headers).
 
 ### 5.1 Critical Multi-Pin / Polarized SMD CPL Rotations (KiCad Raw Export Angles)
 
 | Board | RefDes | Package | Raw KiCad `Rot` (`°`) | Polarity / Pin-1 Reference Verified | JLCPCB 3D Preview Action |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| Baseboard | `U1, U4, U6, U7` | `SOT-23-5 / SOT-23-6` | `0.0°` | Pin 1 at Bottom-Left | Verify Pin-1 dot Top-Left vs JLC `0°` (`+90°` if needed) |
+| Baseboard | `U1, U7` | `SOT-23-6` | `-90.0°`, `180.0°` | `U1` Pin 1 faces `J2`, `U7` Pin 1 faces `U8` | Verify Pin-1 dot orientation vs JLC `0°` |
+| Baseboard | `U4, U6` | `SOT-23-6 / SOT-23-5` | `0.0°` | Pin 1 at Bottom-Left | Verify Pin-1 dot Top-Left vs JLC `0°` (`+90°` if needed) |
 | Baseboard | `U2` | `SSOP-10-1EP` | `0.0°` | Pin 1 Left column | Verify Pin-1 vs JLC `-90°/0°` |
 | Baseboard | `U3` | `SOT-223-3` | `90.0°` | Tab = Pin 2 (`+3.3V_DIG`) | Verify Tab orientation in preview |
 | Baseboard | `U5` | `TO-252-2 (DPAK)` | `0.0°` | Tab = Pin 2 (`AGND`) Right | Verify Tab Right vs JLC `180°` |
@@ -157,3 +158,22 @@ The following items were **not** directly measured from primary test hardware or
 2. **Dynamic Switch-Mode Ripple (`MT3608` `U4`):** Simulated steady `+15.0 V` at `+15V_RAW` (`BOOST_FB = 0.600 V`); actual switching ripple vs `L1`/`C7`/`L2` is unsimulated due to lack of vendor encrypted SPICE transient model for Aerosemi `MT3608`.
 3. **Standalone PDFs Not Archived Locally:** `Wuerth 614004134726`, `Neutrik NMJ4HCD2`, `Sunlord SWPA6045S220MT`, `Bourns MF-NSMF150-2`, `PUI AS05008MR-4-R`, `Knitter MFP 1620` text layer (scanned vector CAD PDF verified visually), and generic `0805` passives were checked via distributor listings/native KiCad footprints rather than parsed PDF tables.
 4. **JLCPCB Live Cart & 3D CPL Visual Confirmation:** Assembler `0°` rotation sign conventions must be visually confirmed inside JLCPCB's PCBA placement viewer after uploading Gerbers + BOM + CPL.
+
+---
+
+## Gate 7: High-Speed & Mixed-Signal Layout Inspection (Post-Optimization)
+
+Measured directly on the routed `.kicad_pcb` boards (`MT40_Baseboard.kicad_pcb`: `0` DRC errors, `0` unconnected items):
+
+| Layout Metric (Baseboard) | Before | After | Principle Verified |
+| :--- | :---: | :---: | :--- |
+| `U8.2 (+3.3V_DIG)` -> `C15 (100 nF)` / `C14 (22 µF)` | `22.7 mm` / `24.9 mm` | **`2.53 mm`** / **`4.11 mm`** | Minimal ESL decoupling directly beside ESP32-S3 power pins |
+| `U11.8 (NJM4556 V+)` -> `C28 (100 nF)` | `10.1 mm` | **`3.82 mm`** | High-current headphone driver bypass on supply pin side |
+| `MT3608` `/BOOST_SW` & `/BOOST_FB` | `17.79 mm` / `19.66 mm` | **`13.40 mm`** / **`10.09 mm`** (`0` vias, `F.Cu`) | Tighter `1.2 MHz` switching hot loop over solid `In1.Cu /DGND` |
+| `/USB_FL_DP / DN` (`U1 <-> U2`) | `19.09 / 18.30 mm` (`2` vias, `B.Cu`) | **`19.00 / 21.54 mm`** (**`0` vias**, `F.Cu` over `In1.Cu`) | Eliminated `B.Cu` plane discontinuity on USB-C data pair |
+| `/USB_HOST_DP_CON / DN_CON` (`J3 <-> U7`) | `6.43 / 11.96 mm` (`5.53 mm` skew) | **`10.85 / 10.54 mm`** (**`0.31 mm` skew**, `1` sym via) | Matched ESD stub lengths directly behind USB-A receptacle |
+| `/DGND` return over `In1.Cu /AGND` moat | `31 mm B.Cu` (`U12`) + `2× In2.Cu` (`J10.5`) | **`0 B.Cu` crossings** (`In1.Cu` pockets + `1.0 mm` moat) | Dedicated `In1.Cu /DGND` pockets beneath `U12` Class-D & `J10.5` |
+| `U8` PCB Antenna Keepout (`x=0..6.5, y=32..52`) | `0` intrusions | **`0` intrusions** | All 4 layers clear beneath `ESP32-S3-WROOM-1` antenna |
+
+- **UI Panel (`MT40_UI_Panel.kicad_pcb`):** `0` errors, `0` unconnected items, `0` `AGND`/`DGND` domain crossings across the `4.0 mm` `B.Cu` moat.
+- **Voice Card (`MT40_Analog_Voice_Card.kicad_pcb`):** Solid `B.Cu /AGND` pour beneath voice channels (`C1` `5.3 mm` at `74AHCT541` Pin 20, `C3` `5.0 mm` at `TL074` Pin 4); note `18` secondary net segments cross `B.Cu` on this 2-layer board (low-rate gate triggers & rails, `0` DRC errors).

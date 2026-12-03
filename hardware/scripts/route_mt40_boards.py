@@ -300,8 +300,7 @@ def build_zones_for_board(board: pcbnew.BOARD, board_key: str) -> list[str]:
                 [(0.0, 32.0), (6.5, 32.0), (6.5, 52.0), (0.0, 52.0)],
             )
         )
-        # 2. In1.Cu DGND plane (left half: USB, CH340K, ESP32-S3, MT3608 boost; wraps U8 antenna keepout
-        #    to surround J2 USB-C shield PTH pads completely, and stops at R1 star-ground moat x=57.5)
+        # 2. In1.Cu DGND plane (left half + J10 HP-detect pocket + bottom-right U12 Class-D bay via 1.3mm south trunk)
         blocks.append(
             copper_zone_sexp(
                 net_code("/DGND"),
@@ -310,7 +309,15 @@ def build_zones_for_board(board: pcbnew.BOARD, board_key: str) -> list[str]:
                 [
                     (0.5, 0.5),
                     (57.5, 0.5),
-                    (57.5, 69.5),
+                    (57.5, 11.8),
+                    (71.0, 11.8),
+                    (71.0, 16.5),
+                    (57.5, 16.5),
+                    (57.5, 68.2),
+                    (88.8, 68.2),
+                    (88.8, 54.0),
+                    (99.5, 54.0),
+                    (99.5, 69.5),
                     (0.5, 69.5),
                     (0.5, 52.3),
                     (6.7, 52.3),
@@ -324,8 +331,7 @@ def build_zones_for_board(board: pcbnew.BOARD, board_key: str) -> list[str]:
                 priority=1,
             )
         )
-        # 3. In1.Cu AGND plane (right analog half: L78M12, TL072, NJM4556AD, Line/HP jacks; 1 mm moat at R1;
-        #    exited cleanly around bottom-right U12 PAM8302A Class-D speaker amp)
+        # 3. In1.Cu AGND plane (right analog half: L78M12, TL072, NJM4556AD, Line/HP audio; continuous 1.0mm moat)
         blocks.append(
             copper_zone_sexp(
                 net_code("/AGND"),
@@ -334,10 +340,14 @@ def build_zones_for_board(board: pcbnew.BOARD, board_key: str) -> list[str]:
                 [
                     (58.5, 0.5),
                     (99.5, 0.5),
-                    (99.5, 53.5),
-                    (88.5, 53.5),
-                    (88.5, 69.5),
-                    (58.5, 69.5),
+                    (99.5, 53.0),
+                    (87.8, 53.0),
+                    (87.8, 67.2),
+                    (58.5, 67.2),
+                    (58.5, 17.5),
+                    (72.0, 17.5),
+                    (72.0, 10.8),
+                    (58.5, 10.8),
                 ],
                 clearance=0.25,
                 min_thickness=0.25,
