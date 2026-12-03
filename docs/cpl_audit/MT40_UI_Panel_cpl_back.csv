@@ -19,7 +19,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "J1","UI_TEMPO_LED","PinHeader_1x04_P2.54mm_Vertical",148.000000,-65.500000,90.000000,bottom
 "J2","UI_RHYTHM_SW","PinHeader_1x04_P2.54mm_Vertical",79.000000,-39.000000,90.000000,bottom
 "J3","UI_MATRIX_R0_C3","PinHeader_1x08_P2.54mm_Vertical",118.000000,-14.000000,-90.000000,bottom
-"J4","UI_ANALOG_VOLS","PinHeader_1x05_P2.54mm_Vertical",186.000000,-55.000000,-90.000000,bottom
+"J4","UI_ANALOG_VOLS","PinHeader_1x06_P2.54mm_Vertical",186.000000,-55.000000,-90.000000,bottom
 "R1","33k","R_0805_2012Metric",91.500000,-35.000000,90.000000,bottom
 "R2","6.8k","R_0805_2012Metric",96.500000,-35.000000,-90.000000,bottom
 "R3","10k","R_0805_2012Metric",101.500000,-35.000000,90.000000,bottom

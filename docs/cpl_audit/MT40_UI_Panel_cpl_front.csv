@@ -4,7 +4,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "H2","M3_3.2mm","MountingHole_3.2mm_M3",216.000000,-8.000000,0.000000,top
 "H3","M3_3.2mm","MountingHole_3.2mm_M3",8.000000,-128.000000,0.000000,top
 "H4","M3_3.2mm","MountingHole_3.2mm_M3",216.000000,-128.000000,0.000000,top
-"RV1","10kA","Potentiometer_Bourns_PTV09A-4_Vertical",177.000000,-37.000000,0.000000,top
+"RV1","50kB","Potentiometer_Bourns_PTV09A-4_Vertical",177.000000,-37.000000,0.000000,top
 "RV2","10kA","Potentiometer_Bourns_PTV09A-4_Vertical",205.000000,-37.000000,0.000000,top
 "RV3","10kB","Potentiometer_Bourns_PTV09A-4_Vertical",149.000000,-37.000000,0.000000,top
 "SW1","Knitter_MFP1620","SW_Slide_Knitter_MFP1620",104.000000,-27.000000,0.000000,top
