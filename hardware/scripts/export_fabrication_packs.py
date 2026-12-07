@@ -127,6 +127,41 @@ def natural_ref_key(ref: str) -> tuple[str, int, str]:
     return (m.group(1), int(m.group(2)), m.group(3))
 
 
+# UNI-ROYAL 0805W8F (1% 1/8W Thick Film) JLCPCB Basic MPNs + verified Basic LCSC C-codes
+# Applied ONLY to JLCPCB_SMT BOMs (Cyber City Turnkey keeps Yageo RC0805 MPNs).
+JLC_BASIC_0805_RES: dict[str, tuple[str, str]] = {
+    "0R": ("0805W8F0000T5E", ""),
+    "10R": ("0805W8F100JT5E", "C17415"),
+    "15R": ("0805W8F150JT5E", ""),
+    "33R": ("0805W8F330JT5E", ""),
+    "220R": ("0805W8F2200T5E", ""),
+    "330R": ("0805W8F3300T5E", ""),
+    "470R": ("0805W8F4700T5E", "C17710"),
+    "1k": ("0805W8F1001T5E", "C17513"),
+    "2.2k": ("0805W8F2201T5E", ""),
+    "3.3k": ("0805W8F3301T5E", ""),
+    "4.7k": ("0805W8F4701T5E", ""),
+    "5.1k": ("0805W8F5101T5E", ""),
+    "6.8k": ("0805W8F6801T5E", ""),
+    "10k": ("0805W8F1002T5E", "C17414"),
+    "13k": ("0805W8F1302T5E", ""),
+    "15k": ("0805W8F1502T5E", ""),
+    "22k": ("0805W8F2202T5E", "C17560"),
+    "33k": ("0805W8F3302T5E", ""),
+    "47k": ("0805W8F4702T5E", ""),
+    "56k": ("0805W8F5602T5E", ""),
+    "68k": ("0805W8F6802T5E", ""),
+    "82k": ("0805W8F8202T5E", ""),
+    "100k": ("0805W8F1003T5E", ""),
+    "120k": ("0805W8F1203T5E", ""),
+    "180k": ("0805W8F1803T5E", ""),
+    "220k": ("0805W8F2203T5E", ""),
+    "240k": ("0805W8F2403T5E", ""),
+    "470k": ("0805W8F4703T5E", ""),
+    "1M": ("0805W8F1004T5E", ""),
+}
+
+
 def short_jlc_footprint(fp_full: str) -> str:
     fp = fp_full.split(":")[-1].strip()
     if fp.startswith("R_0805"):
@@ -334,12 +369,17 @@ def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
 
         if mount == "SMT":
             bom_smt_refs.update(refs)
+            jlc_mpn, jlc_lcsc = mpn, lcsc
+            # Map standard 0805 1% thick-film resistors to UNI-ROYAL 0805W8F JLCPCB Basic parts ($0 feeder fee)
+            # (Preserves UI Panel 0.1% thin-film resistors and Voice Card 50V C0G caps untouched.)
+            if row["Category"].strip() == "Resistor - 0805" and comment in JLC_BASIC_0805_RES:
+                jlc_mpn, jlc_lcsc = JLC_BASIC_0805_RES[comment]
             jlc_bom_lines.append([
                 comment,
                 ",".join(refs),
                 fp_short,
-                mpn,
-                lcsc,
+                jlc_mpn,
+                jlc_lcsc,
             ])
 
     # Strict 1:1 parity assertions for BOTH packs

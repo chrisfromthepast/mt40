@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.5*%
-%TF.CreationDate,2026-12-07T09:28:06-05:00*%
+%TF.CreationDate,2026-12-07T12:47:29-05:00*%
 %TF.ProjectId,MT40_Analog_Voice_Card,4d543430-5f41-46e6-916c-6f675f566f69,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-07 09:28:06*
+G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-07 12:47:29*
 %MOMM*%
 %LPD*%
 G01*
