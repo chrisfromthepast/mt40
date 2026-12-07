@@ -370,9 +370,9 @@ def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
         if mount == "SMT":
             bom_smt_refs.update(refs)
             jlc_mpn, jlc_lcsc = mpn, lcsc
-            # Map standard 0805 1% thick-film resistors to UNI-ROYAL 0805W8F JLCPCB Basic parts ($0 feeder fee)
-            # (Preserves UI Panel 0.1% thin-film resistors and Voice Card 50V C0G caps untouched.)
-            if row["Category"].strip() == "Resistor - 0805" and comment in JLC_BASIC_0805_RES:
+            # Map 0805 thick-film and UI Panel ADC ladder resistors to UNI-ROYAL 0805W8F JLCPCB Basic parts ($0 feeder fee)
+            # (Preserves Voice Card 50V C0G caps untouched.)
+            if row["Category"].strip() in ("Resistor - 0805", "Resistor - 0805 0.1%") and comment in JLC_BASIC_0805_RES:
                 jlc_mpn, jlc_lcsc = JLC_BASIC_0805_RES[comment]
             jlc_bom_lines.append([
                 comment,
