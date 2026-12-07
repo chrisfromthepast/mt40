@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "Seadubs Audio",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "pot_tempo", "top": -110, "left": -150, "attrs": { "label": "TEMPO (IO1)" } },
+    { "type": "wokwi-potentiometer", "id": "pot_rhythm", "top": -110, "left": -50, "attrs": { "label": "RHYTHM 6-POS (IO2)" } },
+
+    { "type": "wokwi-led", "id": "led_beat",   "top": -90, "left": 180, "attrs": { "color": "red",    "label": "BEAT (IO18)" } },
+    { "type": "wokwi-led", "id": "led_kick",   "top": -90, "left": 230, "attrs": { "color": "orange", "label": "KICK (IO7)" } },
+    { "type": "wokwi-led", "id": "led_snare",  "top": -90, "left": 280, "attrs": { "color": "yellow", "label": "SNARE (IO15)" } },
+    { "type": "wokwi-led", "id": "led_hat",    "top": -90, "left": 330, "attrs": { "color": "cyan",   "label": "HAT (IO16)" } },
+    { "type": "wokwi-led", "id": "led_cym",    "top": -90, "left": 380, "attrs": { "color": "white",  "label": "CYM (IO17)" } },
+    { "type": "wokwi-led", "id": "led_btrig",  "top": -90, "left": 430, "attrs": { "color": "green",  "label": "BASS TRG (IO5)" } },
+
+    { "type": "wokwi-buzzer", "id": "bz_bass", "top": 10, "left": 260, "attrs": { "volume": "0.3" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn_start", "top": 190, "left": 220, "attrs": { "color": "grey",   "label": "START/STOP" } },
+    { "type": "wokwi-pushbutton", "id": "btn_fill",  "top": 190, "left": 310, "attrs": { "color": "orange", "label": "SYNCHRO/FILL" } },
+    { "type": "wokwi-pushbutton", "id": "btn_c2",    "top": 270, "left": 220, "attrs": { "color": "white",  "label": "BASS C2" } },
+    { "type": "wokwi-pushbutton", "id": "btn_g2",    "top": 270, "left": 310, "attrs": { "color": "white",  "label": "BASS G2" } },
+
+    { "type": "wokwi-resistor", "id": "r_led", "top": -10, "left": 180, "attrs": { "value": "330" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "pot_tempo:VCC", "esp:3V3.1", "red", [] ],
+    [ "pot_tempo:GND", "esp:GND.1", "black", [] ],
+    [ "pot_tempo:SIG", "esp:1", "green", [] ],
+
+    [ "pot_rhythm:VCC", "esp:3V3.1", "red", [] ],
+    [ "pot_rhythm:GND", "esp:GND.1", "black", [] ],
+    [ "pot_rhythm:SIG", "esp:2", "blue", [] ],
+
+    [ "esp:18", "led_beat:A", "red", [] ],
+    [ "esp:7",  "led_kick:A", "orange", [] ],
+    [ "esp:15", "led_snare:A", "yellow", [] ],
+    [ "esp:16", "led_hat:A", "cyan", [] ],
+    [ "esp:17", "led_cym:A", "gray", [] ],
+    [ "esp:5",  "led_btrig:A", "green", [] ],
+
+    [ "led_beat:C",  "r_led:1", "black", [] ],
+    [ "led_kick:C",  "r_led:1", "black", [] ],
+    [ "led_snare:C", "r_led:1", "black", [] ],
+    [ "led_hat:C",   "r_led:1", "black", [] ],
+    [ "led_cym:C",   "r_led:1", "black", [] ],
+    [ "led_btrig:C", "r_led:1", "black", [] ],
+    [ "r_led:2",     "esp:GND.2", "black", [] ],
+
+    [ "esp:4", "bz_bass:2", "purple", [] ],
+    [ "esp:GND.2", "bz_bass:1", "black", [] ],
+
+    [ "btn_start:1.l", "esp:8",  "gray", [] ],
+    [ "btn_start:2.r", "esp:48", "gray", [] ],
+    [ "btn_fill:1.l",  "esp:9",  "orange", [] ],
+    [ "btn_fill:2.r",  "esp:48", "orange", [] ],
+    [ "btn_c2:1.l",    "esp:8",  "white", [] ],
+    [ "btn_c2:2.r",    "esp:12", "white", [] ],
+    [ "btn_g2:1.l",    "esp:10", "white", [] ],
+    [ "btn_g2:2.r",    "esp:13", "white", [] ]
+  ],
+  "dependencies": {}
+}
