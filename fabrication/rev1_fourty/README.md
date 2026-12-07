@@ -51,6 +51,10 @@ Order all 3 bare mechanical plates as **2-Layer FR4, `2.0 mm` thickness, Matte B
 
 ## 4. SLA 3D-Printed Keycaps & Mechanical Reference (`04_Mechanical_FR4_and_Keycaps/`)
 
-- **Uniform Bass Keys (`FOURTY_Keycap_Bass_14x21.stl`):** `9×` Warm Ivory/Off-White + `6×` Matte Black (JLCPCB SLA Resin).
-- **Transport Keys (`FOURTY_Keycap_Transport_16x11.stl`):** `1×` Burnt Orange (`SYNCHRO/FILL`) + `1×` Warm Gray/Ivory (`START/STOP`).
+- **Recommended Cost-Saver for JLC3DP (Sprued Runner Trees — avoids the `\$1/piece` loose-part floor, cuts keycaps to `~\$3.50–\$4.50/synth`):**
+  - **`FOURTY_Keycap_Sprued_Tree_9x_Ivory.stl`** (`56.8 × 77.8 × 5.5 mm`): Order **`1×` per synth** in Warm Ivory/Off-White (`10` trees for 10 synths, `50` trees for 50 synths).
+  - **`FOURTY_Keycap_Sprued_Tree_6x_Black.stl`** (`56.8 × 50.2 × 5.5 mm`): Order **`1×` per synth** in Matte Black (`10` trees for 10 synths, `50` trees for 50 synths).
+  - **`FOURTY_Keycap_Sprued_Tree_10x_Transport.stl`** (`108.0 × 30.2 × 5.5 mm`): Holds `10` transport caps per tree — order **`1×` Burnt Orange + `1×` Warm Gray** per `10` synths (`5×` each for `50` synths).
+  - *Runners attach strictly to the hidden `1.0 mm` underside flange (`5.0 mm` cutter gap between caps) so snip marks are invisible once installed.*
+- **Individual Single-Cap STLs (also included for 1-off prototypes):** `FOURTY_Keycap_Bass_14x21.stl` (`9×` Ivory + `6×` Black) and `FOURTY_Keycap_Transport_16x11.stl` (`1×` Burnt Orange + `1×` Warm Gray).
 - **Consolidated Purchasing BOM:** [FOURTY_Consolidated_BOM.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/05_Purchasing_and_Order_Guide/FOURTY_Consolidated_BOM.csv) (`104` PCB BOM lines / `249` placed components + `12` off-board/hardware lines).

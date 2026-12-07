@@ -15,6 +15,7 @@ import struct
 from collections import Counter
 
 OUT_DIR = pathlib.Path(r"C:\Users\Chris Williams\Documents\GitHub\Mt40\hardware\ui_panel\keycaps")
+FAB_MECH_DIR = pathlib.Path(r"C:\Users\Chris Williams\Documents\GitHub\Mt40\fabrication\rev1_fourty\04_Mechanical_FR4_and_Keycaps")
 
 # B3F-4050 mating pocket geometry (mm, relative to cap bottom seated at 4.5 mm above UI PCB)
 CAP_TOTAL_H = 5.50       # Top sits at 4.5 + 5.5 = 10.0 mm above UI PCB (+1.5 mm proud of 8.5 mm FR4 top)
@@ -160,9 +161,99 @@ def verify_and_write_stl(name: str, body_w: float, body_h: float, qty_note: str)
     return out_path
 
 
+def _box_mesh(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -> tuple[list[tuple[float, float, float]], list[tuple[int, int, int]]]:
+    """Return a closed 2-manifold box with outward-facing CCW normals."""
+    v = [
+        (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),  # 0..3 bottom
+        (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1),  # 4..7 top
+    ]
+    t = [
+        (0, 2, 1), (0, 3, 2),  # bottom (-Z)
+        (4, 5, 6), (4, 6, 7),  # top (+Z)
+        (0, 1, 5), (0, 5, 4),  # front (-Y)
+        (2, 3, 7), (2, 7, 6),  # back (+Y)
+        (1, 2, 6), (1, 6, 5),  # right (+X)
+        (3, 0, 4), (3, 4, 7),  # left (-X)
+    ]
+    return v, t
+
+
+def write_sprued_tree_stl(
+    name: str,
+    body_w: float,
+    body_h: float,
+    cols: int,
+    rows: int,
+    qty_note: str,
+) -> pathlib.Path:
+    """Build a JLC3DP-optimized sprued runner tree connecting cols x rows keycaps
+    strictly along their hidden underside flange (z=0..1.0 mm) for easy flush-cut removal."""
+    base_v, base_t = build_keycap_mesh(body_w, body_h)
+    flange_w = body_w + 2.0 * FLANGE_OVERHANG
+    flange_h = body_h + 2.0 * FLANGE_OVERHANG
+    pitch_x = flange_w + 5.0  # 5.0 mm gap between flanges for easy flush-cutter access
+    pitch_y = flange_h + 5.0
+
+    all_v: list[tuple[float, float, float]] = []
+    all_t: list[tuple[int, int, int]] = []
+
+    def append_mesh(verts: list[tuple[float, float, float]], tris: list[tuple[int, int, int]], dx: float = 0.0, dy: float = 0.0) -> None:
+        off = len(all_v)
+        for vx, vy, vz in verts:
+            all_v.append((vx + dx, vy + dy, vz))
+        for a, b, c in tris:
+            all_t.append((a + off, b + off, c + off))
+
+    xs = [(c - (cols - 1) / 2.0) * pitch_x for c in range(cols)]
+    ys = [(r - (rows - 1) / 2.0) * pitch_y for r in range(rows)]
+
+    # 1. Place all keycaps in grid
+    for cy in ys:
+        for cx in xs:
+            append_mesh(base_v, base_t, cx, cy)
+
+    # 2. Horizontal runner bars along every row (connecting adjacent hidden bottom flanges, z=0..FLANGE_H)
+    gate_w = 1.6  # Y thickness of snip gate (easy single-snip flush cut)
+    for cy in ys:
+        bv, bt = _box_mesh(xs[0] - flange_w / 2.0 + 0.5, xs[-1] + flange_w / 2.0 - 0.5, cy - gate_w / 2.0, cy + gate_w / 2.0, 0.0, FLANGE_H)
+        append_mesh(bv, bt)
+
+    # 3. Vertical spine rails connecting all rows (at left and right columns so tree is rigid during SLA wash)
+    if rows > 1:
+        spine_w = 2.0
+        for cx in (xs[0], xs[-1]):
+            bv, bt = _box_mesh(cx - spine_w / 2.0, cx + spine_w / 2.0, ys[0] - flange_h / 2.0 + 0.5, ys[-1] + flange_h / 2.0 - 0.5, 0.0, FLANGE_H)
+            append_mesh(bv, bt)
+
+    out_path = OUT_DIR / f"{name}.stl"
+    header_txt = f"Seadubs FOURTY Sprued Keycaps {cols}x{rows} ({qty_note}) - mm".encode("ascii")[:80]
+    header = header_txt.ljust(80, b"\x00")
+    with out_path.open("wb") as f:
+        f.write(header)
+        f.write(struct.pack("<I", len(all_t)))
+        for i0, i1, i2 in all_t:
+            v0, v1, v2 = all_v[i0], all_v[i1], all_v[i2]
+            cr = _cross(_sub(v1, v0), _sub(v2, v0))
+            mag = math.sqrt(_dot(cr, cr))
+            nx, ny, nz = cr[0] / mag, cr[1] / mag, cr[2] / mag
+            f.write(struct.pack("<12fH", nx, ny, nz, *v0, *v1, *v2, 0))
+
+    FAB_MECH_DIR.mkdir(parents=True, exist_ok=True)
+    fab_copy = FAB_MECH_DIR / f"{name}.stl"
+    fab_copy.write_bytes(out_path.read_bytes())
+
+    span_x = (xs[-1] - xs[0]) + flange_w
+    span_y = (ys[-1] - ys[0]) + flange_h
+    print(f"PASS {out_path.name}: {cols*rows} caps, {len(all_t)} tris, bbox={span_x:.1f}x{span_y:.1f}x{CAP_TOTAL_H:.1f} mm ({qty_note})")
+    return out_path
+
+
 def main() -> None:
     verify_and_write_stl("MT40_Keycap_Bass_14x21", 14.0, 21.0, "Qty 9 Ivory C..D + Qty 6 Black C#..C# uniform bass keys")
     verify_and_write_stl("MT40_Keycap_Transport_16x11", 16.0, 11.0, "Qty 1 Burnt Orange SYNCHRO/FILL + Qty 1 Warm Gray START/STOP")
+    write_sprued_tree_stl("FOURTY_Keycap_Sprued_Tree_9x_Ivory", 14.0, 21.0, 3, 3, "1 tree/synth in Ivory resin")
+    write_sprued_tree_stl("FOURTY_Keycap_Sprued_Tree_6x_Black", 14.0, 21.0, 3, 2, "1 tree/synth in Matte Black resin")
+    write_sprued_tree_stl("FOURTY_Keycap_Sprued_Tree_10x_Transport", 16.0, 11.0, 5, 2, "10 synths/tree: order 1 Orange + 1 Warm Gray per 10 synths")
 
 
 if __name__ == "__main__":
