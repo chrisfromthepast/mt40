@@ -1,16 +1,23 @@
-"""Export and verify complete Rev 1 Seadubs FOURTY JLCPCB Gerber, Drill, BOM, CPL, and STL fabrication packs.
+"""Export and verify complete Rev 1 Seadubs FOURTY fabrication & PCBA quoting packs
+for BOTH JLCPCB (SMT PCBA) and Cyber City Circuits (Full Turnkey SMT+THT).
 
-Generates everything cleanly under `fabrication/rev1_fourty/` directly from the
-DRC-clean, Phase-6-verified `.kicad_pcb` boards and `docs/MT40_Consolidated_BOM.csv`:
-  - 01_Baseboard_4L/     (100x70 mm 4-layer Gerbers+Drills zip, Top SMT BOM & CPL, Full BOM)
-  - 02_Voice_Card_2L/    (100x55 mm 2-layer Gerbers+Drills zip, Top SMT BOM & CPL, Full BOM)
-  - 03_UI_Panel_2L/      (224x136 mm 2-layer Gerbers+Drills zip, Bottom SMT BOM & CPL, Full BOM)
-  - 04_Mechanical_FR4_and_Keycaps/ (1:1 FR4 DXF cutouts, uniform 14x21mm & 16x11mm SLAs, 2D drawing)
-  - 05_Purchasing_and_Order_Guide/ (Consolidated BOM + order guide README)
+Generates cleanly under `fabrication/rev1_fourty/` directly from the DRC-clean,
+Phase-6-verified `.kicad_pcb` boards and `docs/MT40_Consolidated_BOM.csv`:
+  - 01_Baseboard_4L/
+      - JLCPCB_SMT/              (Gerbers.zip + SMT-only BOM_JLCPCB.csv + SMT-only CPL_JLCPCB.csv, 1:1 = 91 parts)
+      - Turnkey_Full_CyberCity/  (Gerbers.zip + Full SMT+THT BOM_Turnkey_Full.csv + Full Centroid_XY_Full.csv, 1:1 = 104 parts)
+  - 02_Voice_Card_2L/
+      - JLCPCB_SMT/              (1:1 = 95 SMT parts)
+      - Turnkey_Full_CyberCity/  (1:1 = 96 SMT+THT parts)
+  - 03_UI_Panel_2L/
+      - JLCPCB_SMT/              (1:1 = 23 Bottom SMT parts)
+      - Turnkey_Full_CyberCity/  (1:1 = 49 SMT+THT parts)
+  - 04_Mechanical_FR4_and_Keycaps/ (1:1 FR4 DXF cutouts, SLA keycap STLs, 2D drawing)
+  - 05_Purchasing_and_Order_Guide/ (Consolidated BOM + order guide)
 
-Also asserts zip integrity, required Gerber/Excellon extensions, Edge.Cuts bounding-box
-dimensions, 1:1 RefDes parity between SMT BOM & CPL, and containment of all CPL XY centers
-inside the board profile.
+Asserts zip integrity, required Gerber/Excellon extensions, Edge.Cuts bounding-box
+dimensions, 1:1 RefDes parity for BOTH JLCPCB SMT and Cyber City Full Turnkey packs,
+zero generic "Std ..." MPNs, and containment of all XY centers inside the board profile.
 """
 
 from __future__ import annotations
@@ -120,14 +127,47 @@ def natural_ref_key(ref: str) -> tuple[str, int, str]:
     return (m.group(1), int(m.group(2)), m.group(3))
 
 
+def short_jlc_footprint(fp_full: str) -> str:
+    fp = fp_full.split(":")[-1].strip()
+    if fp.startswith("R_0805"):
+        return "0805"
+    if fp.startswith("C_0805"):
+        return "0805"
+    if fp.startswith("C_1206"):
+        return "1206"
+    if fp.startswith("C_1210"):
+        return "1210"
+    if fp.startswith("Fuse_1206"):
+        return "1206"
+    if fp == "D_SOD-123":
+        return "SOD-123"
+    if fp == "D_SMB":
+        return "SMB"
+    if fp == "D_SMC":
+        return "SMC"
+    if fp.startswith("SOIC-8"):
+        return "SOIC-8"
+    if fp.startswith("SOIC-14"):
+        return "SOIC-14"
+    if fp.startswith("TSSOP-20"):
+        return "TSSOP-20"
+    if fp.startswith("SSOP-10"):
+        return "SSOP-10"
+    return fp
+
+
 def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
     bdir = FAB_DIR / cfg["dir_name"]
     gdir = bdir / "gerbers"
-    gdir.mkdir(parents=True, exist_ok=True)
+    jlc_dir = bdir / "JLCPCB_SMT"
+    cc_dir = bdir / "Turnkey_Full_CyberCity"
+    for d in (gdir, jlc_dir, cc_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
     pcb = cfg["pcb"]
     prefix = cfg["prefix"]
 
-    # 1. Export Gerbers & Excellon Drills (absolute origin matching export pos!)
+    # 1. Export Gerbers & Excellon Drills
     run_cli([
         "kicad-cli", "pcb", "export", "gerbers",
         "--layers", cfg["layers"],
@@ -175,7 +215,10 @@ def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
         assert bad is None, f"{prefix}: corrupt zip entry {bad}"
         znames = zf.namelist()
 
-    # 2. Export SMT-only CPL on target SMT side (no bottom-negate-x -> same absolute coordinate frame as Gerbers!)
+    shutil.copyfile(zip_path, jlc_dir / zip_path.name)
+    shutil.copyfile(zip_path, cc_dir / zip_path.name)
+
+    # 2. Export SMT-only CPL (target SMT side) and Full SMT+THT Centroid (both sides)
     raw_cpl_tmp = TMP_DIR / f"{prefix}_raw_smd.csv"
     raw_all_tmp = TMP_DIR / f"{prefix}_raw_all.csv"
     run_cli([
@@ -194,91 +237,130 @@ def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
     ])
 
     smd_rows = list(csv.DictReader(raw_cpl_tmp.open(encoding="utf-8")))
-    all_pos_rows = list(csv.DictReader(raw_all_tmp.open(encoding="utf-8")))
-    smd_refs = {r["Ref"].strip() for r in smd_rows}
-    all_pos_refs = {
-        r["Ref"].strip()
-        for r in all_pos_rows
+    all_pos_rows = [
+        r for r in csv.DictReader(raw_all_tmp.open(encoding="utf-8"))
         if not (r["Package"].startswith("MountingHole") or re.match(r"^H\d+$", r["Ref"].strip()))
-    }
+    ]
+    smd_refs = {r["Ref"].strip() for r in smd_rows}
+    all_pos_refs = {r["Ref"].strip() for r in all_pos_rows}
 
-    cpl_out_path = bdir / f"{prefix}_CPL_JLCPCB.csv"
-    with cpl_out_path.open("w", newline="", encoding="utf-8") as f:
+    # Write JLCPCB SMT CPL (in both JLCPCB_SMT/ and top-level)
+    cpl_rows_out: list[list[str]] = []
+    for r in sorted(smd_rows, key=lambda x: natural_ref_key(x["Ref"])):
+        mx = float(r["PosX"])
+        my = float(r["PosY"])
+        assert (min_x - 2.5) <= mx <= (max_x + 2.5) and (min_y - 2.5) <= my <= (max_y + 2.5), (
+            f"{prefix}: CPL {r['Ref']} ({mx}, {my}) outside Gerber bounds ({min_x}..{max_x}, {min_y}..{max_y})"
+        )
+        cpl_rows_out.append([
+            r["Ref"].strip(),
+            f"{mx:.4f}",
+            f"{my:.4f}",
+            cfg["jlc_layer"],
+            norm_rot(r["Rot"]),
+        ])
+
+    for cpl_path in (jlc_dir / f"{prefix}_CPL_JLCPCB.csv", bdir / f"{prefix}_CPL_JLCPCB.csv"):
+        with cpl_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+            w.writerows(cpl_rows_out)
+
+    # Write Cyber City Full SMT+THT Centroid XY (1:1 with BOM_Turnkey_Full)
+    cc_centroid_rows: list[list[str]] = []
+    for r in sorted(all_pos_rows, key=lambda x: natural_ref_key(x["Ref"])):
+        ref = r["Ref"].strip()
+        mx = float(r["PosX"])
+        my = float(r["PosY"])
+        side = "Top" if r["Side"].strip().lower() == "top" else "Bottom"
+        mount = "SMT" if ref in smd_refs else "THT"
+        cc_centroid_rows.append([
+            ref,
+            r["Val"].strip(),
+            r["Package"].strip(),
+            f"{mx:.4f}",
+            f"{my:.4f}",
+            norm_rot(r["Rot"]),
+            side,
+            mount,
+        ])
+
+    cc_centroid_path = cc_dir / f"{prefix}_Centroid_XY_Full.csv"
+    with cc_centroid_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        for r in sorted(smd_rows, key=lambda x: natural_ref_key(x["Ref"])):
-            mx = float(r["PosX"])
-            my = float(r["PosY"])
-            assert (min_x - 2.5) <= mx <= (max_x + 2.5) and (min_y - 2.5) <= my <= (max_y + 2.5), (
-                f"{prefix}: CPL {r['Ref']} ({mx}, {my}) outside Gerber bounds ({min_x}..{max_x}, {min_y}..{max_y})"
-            )
-            w.writerow([
-                r["Ref"].strip(),
-                f"{mx:.4f}",
-                f"{my:.4f}",
-                cfg["jlc_layer"],
-                norm_rot(r["Rot"]),
-            ])
+        w.writerow(["Designator", "Value", "Package", "Mid X (mm)", "Mid Y (mm)", "Rotation", "Side", "Mount"])
+        w.writerows(cc_centroid_rows)
 
-    # 3. Map every RefDes in Consolidated BOM -> BOM_Full & BOM_SMT_JLCPCB
+    # 3. Build JLCPCB SMT BOM and Cyber City Full Turnkey BOM
     bom_all_refs: set[str] = set()
-    bom_smt_lines: list[list[str]] = []
-    bom_full_lines: list[list[str]] = []
     bom_smt_refs: set[str] = set()
+    jlc_bom_lines: list[list[str]] = []
+    cc_bom_lines: list[list[str]] = []
 
-    for row in bom_rows:
-        refs = [x.strip() for x in row["RefDes"].split(",") if x.strip()]
+    for idx, row in enumerate(bom_rows, start=1):
+        refs = sorted([x.strip() for x in row["RefDes"].split(",") if x.strip()], key=natural_ref_key)
         bom_all_refs.update(refs)
-        fp_short = row["Package / Footprint"].split(":")[-1].strip()
-        mpn = row["MPN / Part Description"].strip()
-        comment = mpn.split("(")[0].strip()
-        # Keep resistor/cap values explicit in Comment alongside MPN for clarity
-        if row["Category"].startswith(("Resistor", "Cap")):
-            val_tok = row["Specs"].split()[0].strip()
-            if val_tok not in comment:
-                comment = f"{val_tok} ({comment})"
+        mfr = row["Manufacturer"].strip()
+        mpn = row["MPN"].strip()
+        lcsc = row["LCSC Part #"].strip()
+        specs = row["Specs"].strip()
+        fp_full = row["Package / Footprint"].strip()
+        fp_short = short_jlc_footprint(fp_full)
+
+        assert mfr and mpn, f"{prefix}: missing Manufacturer/MPN on row {row}"
+        assert not mpn.startswith("Std "), f"{prefix}: generic placeholder MPN '{mpn}'"
+
         mount = "SMT" if all(rf in smd_refs for rf in refs) else "THT"
         if any(rf in smd_refs for rf in refs) and not all(rf in smd_refs for rf in refs):
             raise RuntimeError(f"{prefix}: mixed SMT/THT BOM row {row}")
 
-        bom_full_lines.append([
-            comment,
-            ",".join(sorted(refs, key=natural_ref_key)),
-            fp_short,
+        # Clean Comment for JLCPCB: value for R/C, exact MPN for ICs/diodes/connectors
+        if row["Category"].startswith(("Resistor", "Cap")):
+            comment = specs.split()[0].strip()
+        else:
+            comment = mpn
+
+        cc_bom_lines.append([
+            str(idx),
             str(len(refs)),
+            ",".join(refs),
+            mfr,
             mpn,
-            row["Specs"].strip(),
+            specs,
+            fp_short,
             mount,
-            row["Distributor / Status"].strip(),
+            "No",
         ])
+
         if mount == "SMT":
             bom_smt_refs.update(refs)
-            bom_smt_lines.append([
+            jlc_bom_lines.append([
                 comment,
-                ",".join(sorted(refs, key=natural_ref_key)),
+                ",".join(refs),
                 fp_short,
                 mpn,
-                row["Specs"].strip(),
+                lcsc,
             ])
 
+    # Strict 1:1 parity assertions for BOTH packs
     assert bom_all_refs == all_pos_refs, (
-        f"{prefix}: Full BOM vs PCB Pos mismatch! BOM-only={bom_all_refs - all_pos_refs}, PCB-only={all_pos_refs - bom_all_refs}"
+        f"{prefix}: Full Turnkey BOM vs Centroid mismatch! BOM-only={bom_all_refs - all_pos_refs}, PCB-only={all_pos_refs - bom_all_refs}"
     )
     assert bom_smt_refs == smd_refs, (
-        f"{prefix}: SMT BOM vs SMT CPL mismatch! BOM-only={bom_smt_refs - smd_refs}, CPL-only={smd_refs - bom_smt_refs}"
+        f"{prefix}: JLCPCB SMT BOM vs CPL mismatch! BOM-only={bom_smt_refs - smd_refs}, CPL-only={smd_refs - bom_smt_refs}"
     )
 
-    bom_full_path = bdir / f"{prefix}_BOM_Full.csv"
-    with bom_full_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["Comment", "Designator", "Footprint", "Qty", "MPN / Part Description", "Specs", "Mount Type", "Distributor / Status"])
-        w.writerows(bom_full_lines)
+    for jlc_bom_path in (jlc_dir / f"{prefix}_BOM_JLCPCB.csv", bdir / f"{prefix}_BOM_SMT_JLCPCB.csv"):
+        with jlc_bom_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["Comment", "Designator", "Footprint", "MPN", "LCSC Part #"])
+            w.writerows(jlc_bom_lines)
 
-    bom_smt_path = bdir / f"{prefix}_BOM_SMT_JLCPCB.csv"
-    with bom_smt_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["Comment", "Designator", "Footprint", "MPN / Part Description", "Specs"])
-        w.writerows(bom_smt_lines)
+    for cc_bom_path in (cc_dir / f"{prefix}_BOM_Turnkey_Full.csv", bdir / f"{prefix}_BOM_Full.csv"):
+        with cc_bom_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["Item", "Quantity", "Designator", "Manufacturer", "MPN", "Description", "Package", "Mount", "DNP"])
+            w.writerows(cc_bom_lines)
 
     return {
         "prefix": prefix,
@@ -290,6 +372,8 @@ def export_board_pack(cfg: dict, bom_rows: list[dict[str, str]]) -> dict:
         "smt_parts": len(smd_refs),
         "tht_parts": len(bom_all_refs) - len(smd_refs),
         "jlc_layer": cfg["jlc_layer"],
+        "jlc_lines": len(jlc_bom_lines),
+        "cc_lines": len(cc_bom_lines),
     }
 
 
@@ -311,63 +395,6 @@ def export_mechanical_and_guide(summaries: list[dict]) -> None:
         assert src.is_file(), f"Missing source file: {src}"
         shutil.copyfile(src, dst)
 
-    readme_lines = [
-        "# Seadubs FOURTY — Rev 1 Fabrication & Assembly Pack (`rev1_fourty`)",
-        "",
-        f"**Export Date:** {datetime.date.today().isoformat()} | **Source Gate:** All 3 KiCad 10 PCBs `0` DRC errors, `0` unconnected items, & Phase 6 Pre-Tapeout Audit PASS ([PHASE6_PRE_TAPEOUT_AUDIT.md](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/docs/PHASE6_PRE_TAPEOUT_AUDIT.md)).",
-        "",
-        "---",
-        "",
-        "## 1. PCB & SMT Assembly Upload Matrix (JLCPCB)",
-        "",
-        "| Board Folder | Dimensions | Stackup & Color | SMT Side | Total / SMT / THT Parts | Gerber ZIP | SMT Upload Files |",
-        "| :--- | :---: | :--- | :---: | :---: | :--- | :--- |",
-    ]
-    stackups = {
-        "01_Baseboard_4L": "4-Layer (`JLC04161H`), `1.6 mm`, Lead-Free HASL / ENIG",
-        "02_Voice_Card_2L": "2-Layer FR4, `1.6 mm`, Lead-Free HASL",
-        "03_UI_Panel_2L": "2-Layer FR4, `1.6 mm`, Lead-Free HASL",
-    }
-    for s in summaries:
-        bw, bh = s["bbox_wh"]
-        d = s["dir_name"]
-        p = s["prefix"]
-        readme_lines.append(
-            f"| `{d}/` | `{bw:.1f} × {bh:.1f} mm` | {stackups[d]} | **{s['jlc_layer']}** | `{s['total_parts']}` (`{s['smt_parts']}` SMT + `{s['tht_parts']}` THT) | `{p}_Gerbers.zip` (`{s['zip_files']}` files) | `{p}_BOM_SMT_JLCPCB.csv` + `{p}_CPL_JLCPCB.csv` |"
-        )
-
-    readme_lines.extend([
-        "",
-        "> **CRITICAL JLCPCB 3D Preview Step (Before Paying):** Always inspect JLCPCB's visual 3D PCBA placement preview after uploading each board's BOM + CPL, especially:",
-        "> - **Polarized Aluminum Electrolytics (`C2..C31`):** Verify cathode stripe/polarity vs Pad 1 (`+` chamfered) and Pad 2 (`-`).",
-        "> - **Diodes (`D1..D3` Baseboard, `D1..D4` Voice Card, bottom-side `D1..D17` UI Panel):** Confirm cathode band matches Pad 1 (`K`).",
-        "> - **Rotated ICs (`U1=-90°`, `U7=180°`, `U3=90°`, `U8=90°`):** Confirm Pin-1 dot / antenna / tab orientation in the 3D viewer.",
-        "> - **Full BOM vs SMT BOM:** `*_BOM_SMT_JLCPCB.csv` contains SMT parts only (`1:1` matched to `*_CPL_JLCPCB.csv`). All THT connectors, pots, switches, DIP ICs (`U9 6N137`, `U11 NJM4556AD`), and cables are in `*_BOM_Full.csv` and [FOURTY_Consolidated_BOM.csv](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/05_Purchasing_and_Order_Guide/FOURTY_Consolidated_BOM.csv).",
-        "",
-        "---",
-        "",
-        "## 2. Mechanical Enclosure & JLCPCB 3D Printing (SLA Keycaps)",
-        "",
-        "Inside `04_Mechanical_FR4_and_Keycaps/`:",
-        "- **Uniform Rectangular Bass Keys ([FOURTY_Keycap_Bass_14x21.stl](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/04_Mechanical_FR4_and_Keycaps/FOURTY_Keycap_Bass_14x21.stl)):** Order via JLCPCB 3D Printing (SLA Resin):",
-        "  - **`9×`** Warm Ivory / Off-White (`SW2, SW4, SW6, SW7, SW9, SW11, SW13, SW14, SW16` — lower row `C..D`)",
-        "  - **`6×`** Matte Black (`SW3, SW5, SW8, SW10, SW12, SW15` — upper `2-3-1` sharps/flats row)",
-        "- **Transport Keys ([FOURTY_Keycap_Transport_16x11.stl](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/04_Mechanical_FR4_and_Keycaps/FOURTY_Keycap_Transport_16x11.stl)):** Order via SLA Resin:",
-        "  - **`1×`** Burnt Orange (`SYNCHRO / FILL`, left `SW18`)",
-        "  - **`1×`** Matte Warm Gray / Ivory (`START / STOP`, right `SW17`)",
-        "- **Faceplate Mechanical Reference ([FOURTY_FR4_Faceplate_Cutouts.dxf](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/04_Mechanical_FR4_and_Keycaps/FOURTY_FR4_Faceplate_Cutouts.dxf) + [FOURTY_Panel_Layout_2D.svg](file:///C:/Users/Chris%20Williams/Documents/GitHub/Mt40/fabrication/rev1_fourty/04_Mechanical_FR4_and_Keycaps/FOURTY_Panel_Layout_2D.svg)):** `224.0 × 136.0 × 2.0 mm` (`R = 8 mm`) matte-black FR4 lid inside the `244.0 × 156.0 × 36.0 mm` 4-sided oiled walnut collar (`10.0 mm` walls). *(DXF/SVG reference ready — export as separate matte-black FR4 + orange/white silkscreen Gerbers if ordering plates via PCB fab.)*",
-        "",
-        "---",
-        "",
-        "## 3. Off-Board & Specialty Distributor Shopping Highlights",
-        "",
-        "See `05_Purchasing_and_Order_Guide/FOURTY_Consolidated_BOM.csv` for complete MPNs across all `106` PCB BOM line items (`249` parts) + `12` mechanical/cable lines:",
-        "- **Core Silicone & Audio DIP/SMD (DigiKey/Mouser):** `ESP32-S3-WROOM-1-N16R8` (`U8`), `NJM4556AD` (`U11`, user-approved `DIP-8` + machined `8-pin` DIP socket recommended), `TL072CDR`, `TL074CDR`, `SN74AHCT541PWR`, `PAM8302AADCR`, `L78M12CDT-TR`, `AMS1117-3.3`, `6N137`, `AS05008MR-4-R` (`SPK1` shallow 50 mm speaker).",
-        "- **UI Controls & Hardware:** `1×` Knitter-Switch `MFP 1620` (`3746-MFP1620-ND`), `1×` Bourns `PTV09A-4015F-B503` (`50kB` `BLEND`), `1×` `PTV09A-4015F-A103` (`10kA` `OUTPUT`), `1×` `PTV09A-4015F-B103` (`10kB` `TEMPO`), `3×` `6.0 mm` D-shaft rotary knobs (`~14–15 mm` OD), `17×` Omron `B3F-4050`, `4×` `M3 × 6.5 mm` brass standoffs + `M3` screws.",
-        "- **Inter-Board Cables:** `1×` `2×8` (`16-pin`) 2.54 mm IDC F-F ribbon (`~100 mm`), `2×` `1×4` 2.54 mm harnesses (`J1<->J6`, `J2<->J7`), `1×` `1×8` 2.54 mm harness (`J3<->J8`), `1×` **`1×6` 2.54 mm shielded analog harness** (`UI J4 <-> Baseboard J12`, drain on `Pin 4 AGND`).",
-    ])
-    (FAB_DIR / "README.md").write_text("\n".join(readme_lines) + "\n", encoding="utf-8")
-
 
 def main() -> None:
     if TMP_DIR.exists():
@@ -383,12 +410,13 @@ def main() -> None:
         print(
             f"PACKED {summary['dir_name']}: zip={summary['zip_name']} ({summary['zip_files']} files), "
             f"size={summary['bbox_wh'][0]:.1f}x{summary['bbox_wh'][1]:.1f}mm, "
-            f"parts={summary['total_parts']} ({summary['smt_parts']} SMT / {summary['tht_parts']} THT)"
+            f"JLCPCB_SMT={summary['smt_parts']} parts ({summary['jlc_lines']} lines), "
+            f"CyberCity_Full={summary['total_parts']} parts ({summary['cc_lines']} lines)"
         )
 
     export_mechanical_and_guide(summaries)
     shutil.rmtree(TMP_DIR, ignore_errors=True)
-    print(f"COMPLETE fabrication pack exported and verified at: {FAB_DIR}")
+    print(f"COMPLETE PCB fabrication packs exported and verified at: {FAB_DIR}")
 
 
 if __name__ == "__main__":
